@@ -5,8 +5,8 @@ supports a repeatable **first-chunk margin-ranking signal**, not a demonstrated
 success-rate improvement. Intermediate-context replacement is not a consistent
 repair. Historical decision remains `stop_futility_strong_adverse_signal`.
 
-Final read-only RAM accounting is complete; no further
-model execution is needed.
+Final read-only RAM accounting is complete. No review
+verdict is claimed yet, and no follow-up experiment was launched.
 
 ## Scope and verification
 
