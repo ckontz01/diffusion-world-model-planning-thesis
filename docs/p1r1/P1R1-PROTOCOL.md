@@ -121,3 +121,22 @@ start-level comparison with the historical E11 outcomes).
   Completed episodes are never rerun or overwritten.
 - One smoke test on development data, one main run, one analysis, one independent check
   of the analysis from the raw episode table.
+
+## 8. Frozen values (2026-10-20, before the P4 manifest exists)
+
+Applying section 5 mechanically (`p1r1/calibrate.py`, output `p1r1/FROZEN-CALIBRATION.json`):
+
+- tau\* = 0.25 (development equal-task success 92.3 / 91.0 / 90.3 / 87.7 for temperatures
+  0.25 / 0.5 / 0.75 / 1.0, all below the clipping limit).
+- K_eq = 600 (median decision time: vp_k300 0.172 s; Gaussian 0.148 s at K=300, 0.231 s at
+  K=600, RTX A5000).
+- M\* = 8 components on every task (P1 validation NLL per dimension, M=4 / M=8: PushT
+  -0.424 / -0.464, Reacher 1.395 / 1.393, Cube 0.291 / 0.254).
+
+Development outcomes (seed 6101, 100 P2 starts per task) were recorded descriptively and
+did not change any arm, rule or analysis. Smoke tests found and fixed four implementation
+faults before any held-out data existed: the raw Le-WM cost requires the world info dict
+(as in E11), OGBench's lazy observation-space reset (DTV-EFF1 R3/R4 fix adopted), the Slurm
+export separator for arm lists, and a non-deterministic CUDA categorical draw in the GMM
+sampler (replaced by an exact Gumbel-max draw). Hardware: RTX A5000 (defq); every arm for a
+given start runs in the same job on the same GPU.

@@ -1,0 +1,130 @@
+{
+ "development_partitions_read": [
+  "P1 (validation losses)",
+  "P2 development cohort"
+ ],
+ "evidence": {
+  "descriptive_development_rates": {
+   "gauss_k300": {
+    "cube": 100.0,
+    "pusht": 81.0,
+    "reacher": 76.0
+   },
+   "gauss_mean_k1": {
+    "cube": 100.0,
+    "pusht": 88.0,
+    "reacher": 81.0
+   },
+   "gmm_m4_k300": {
+    "cube": 100.0,
+    "pusht": 88.0,
+    "reacher": 79.0
+   },
+   "gmm_m8_k300": {
+    "cube": 100.0,
+    "pusht": 86.0,
+    "reacher": 80.0
+   },
+   "vp_k1": {
+    "cube": 100.0,
+    "pusht": 89.0,
+    "reacher": 78.0
+   },
+   "vp_k300": {
+    "cube": 100.0,
+    "pusht": 88.0,
+    "reacher": 75.0
+   }
+  },
+  "gmm_mean_validation_nll_per_dim": {
+   "cube": {
+    "4": 0.29120255343019563,
+    "8": 0.25398196747208707
+   },
+   "pusht": {
+    "4": -0.42411633698131695,
+    "8": -0.46449683056696167
+   },
+   "reacher": {
+    "4": 1.395410167358932,
+    "8": 1.3928547908047524
+   }
+  },
+  "temperature_grid": {
+   "0.25": {
+    "boundary_max": {
+     "cube": 0.05965333431959152,
+     "pusht": 0.03333333507180214,
+     "reacher": 0.0
+    },
+    "equal_task": 92.33333333333333,
+    "success": {
+     "cube": 100.0,
+     "pusht": 89.0,
+     "reacher": 88.0
+    },
+    "valid": true
+   },
+   "0.5": {
+    "boundary_max": {
+     "cube": 0.07053333520889282,
+     "pusht": 0.031066667288541794,
+     "reacher": 0.002266666619107127
+    },
+    "equal_task": 91.0,
+    "success": {
+     "cube": 100.0,
+     "pusht": 86.0,
+     "reacher": 87.0
+    },
+    "valid": true
+   },
+   "0.75": {
+    "boundary_max": {
+     "cube": 0.08314666897058487,
+     "pusht": 0.03680000081658363,
+     "reacher": 0.02966666780412197
+    },
+    "equal_task": 90.33333333333333,
+    "success": {
+     "cube": 100.0,
+     "pusht": 84.0,
+     "reacher": 87.0
+    },
+    "valid": true
+   },
+   "1.0": {
+    "boundary_max": {
+     "cube": 0.10277333110570908,
+     "pusht": 0.06000000238418579,
+     "reacher": 0.09266667068004608
+    },
+    "equal_task": 87.66666666666667,
+    "success": {
+     "cube": 100.0,
+     "pusht": 81.0,
+     "reacher": 82.0
+    },
+    "valid": true
+   }
+  },
+  "timing_median_decision_seconds": {
+   "gauss_t050_k1200": 0.4064551694900729,
+   "gauss_t050_k2400": 0.7555889430223033,
+   "gauss_t050_k300": 0.1482543669990264,
+   "gauss_t050_k4800": 1.459598965011537,
+   "gauss_t050_k600": 0.23083495200262405,
+   "vp_k300": 0.1724144879844971
+  }
+ },
+ "gmm_modes": {
+  "cube": 8,
+  "pusht": 8,
+  "reacher": 8
+ },
+ "k_equal_time": 600,
+ "p4_read": false,
+ "rules": "P1R1-PROTOCOL.md section 5",
+ "study": "P1R1",
+ "temperature": 0.25
+}
