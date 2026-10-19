@@ -9,7 +9,7 @@
 #SBATCH --time=06:00:00
 #SBATCH --output=/lustreFS/data/superworld/ckontzias/thesis/logs/p1r1/%x-%A-%a.out
 # Array index -> (task, seed, shard): index = task*3*SHARDS + seed_index*SHARDS + shard.
-# Usage: sbatch --array=0-71%N --export=ALL,P1R1_SRC=<snapshot>,COHORT=<p4|d3|dev>,ARMS=<a,b,...>,SHARDS=8[,LIMIT=n] episodes.sbatch
+# Usage: sbatch --array=0-71%N --export=ALL,P1R1_SRC=<snapshot>,COHORT=<p4|d3|dev>,ARMS=<a+b+...>,SHARDS=8[,LIMIT=n] episodes.sbatch
 set -euo pipefail
 : "${COHORT:?}" "${ARMS:?}" "${SHARDS:?}"
 TASKS=(pusht reacher cube)
@@ -18,6 +18,7 @@ i=${SLURM_ARRAY_TASK_ID}
 TASK=${TASKS[$((i / (3 * SHARDS)))]}
 SEED=${SEEDS[$(((i / SHARDS) % 3))]}
 SHARD=$((i % SHARDS))
+ARMS=${ARMS//+/,}  # sbatch --export splits on commas, so arm lists are passed joined with "+"
 source "${P1R1_SRC}/p1r1/slurm/env.sh"
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || true
 extra=()
