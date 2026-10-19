@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=p1r1-ep
+#SBATCH --account=superworld
+#SBATCH --partition=defq
+#SBATCH --qos=normal
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=6
+#SBATCH --mem=32G
+#SBATCH --time=06:00:00
+#SBATCH --output=/lustreFS/data/superworld/ckontzias/thesis/logs/p1r1/%x-%A-%a.out
+# Array index -> (task, seed, shard): index = task*3*SHARDS + seed_index*SHARDS + shard.
+# Usage: sbatch --array=0-71%N --export=ALL,P1R1_SRC=<snapshot>,COHORT=<p4|d3|dev>,ARMS=<a,b,...>,SHARDS=8[,LIMIT=n] episodes.sbatch
+set -euo pipefail
+: "${COHORT:?}" "${ARMS:?}" "${SHARDS:?}"
+TASKS=(pusht reacher cube)
+SEEDS=(6101 6102 6103)
+i=${SLURM_ARRAY_TASK_ID}
+TASK=${TASKS[$((i / (3 * SHARDS)))]}
+SEED=${SEEDS[$(((i / SHARDS) % 3))]}
+SHARD=$((i % SHARDS))
+source "${P1R1_SRC}/p1r1/slurm/env.sh"
+nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || true
+extra=()
+[ -n "${LIMIT:-}" ] && extra=(--limit "${LIMIT}")
+run_py 1 -m p1r1.worker --cohort "${COHORT}" --task "${TASK}" --seed "${SEED}" --shard "${SHARD}" \
+  --arms "${ARMS}" "${extra[@]}" ${OUTPUT_ROOT:+--output-root "${OUTPUT_ROOT}"}

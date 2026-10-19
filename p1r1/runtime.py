@@ -1,0 +1,317 @@
+"""Fresh-initialization closed-loop episodes for every P1R1 arm.
+
+Environment construction and fresh initialization are DTV-EFF1's
+(dtv_success_cost.native.environment, R3 on PushT, native qpos/qvel on Reacher/Cube),
+called unchanged. Planning components are E11's: the frozen E11 snapshot is first on
+the import path, so samplers, ProposalCEMSolver, checkpoint loaders and the ACID cost
+are byte-identical to the evaluated E11 code. The episode endpoint follows E11: the
+planner always acts from t0, success is the native predicate after any action within
+the 50-action budget, and the t0 predicate is recorded separately.
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+import time
+from pathlib import Path
+
+import h5py
+import numpy as np
+import torch
+
+from p1r1 import spec
+
+KEYS = {
+    "pusht": ("state", "proprio"),
+    "reacher": ("qpos", "qvel"),
+    "cube": ("qpos", "qvel", "privileged_block_0_pos", "privileged_block_0_quat"),
+}
+
+
+def sha(path: Path) -> str:
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def finite_or_none(x):
+    return None if x is None or not math.isfinite(x) else float(x)
+
+
+class CountingCost(torch.nn.Module):
+    """Count calls while delegating exactly to the released Le-WM cost (as E11)."""
+
+    def __init__(self, model):
+        super().__init__()
+        self.model = model
+        self.call_count = 0
+
+    @torch.inference_mode()
+    def get_cost(self, info, candidates):
+        self.call_count += 1
+        return self.model.get_cost(info, candidates)
+
+
+class Runner:
+    def __init__(self, task: str, seed: int, arms: list[str], *, calibration: dict | None = None,
+                 device: str = "cuda") -> None:
+        import stable_worldmodel as swm
+        from sklearn import preprocessing
+
+        import acid_alt_d2_models as d2
+        import evaluate_gdp_cem_e11_d3 as e11eval
+        import evaluate_gdp_cem_e8d_closed_loop as e8d
+        import gdp_cem_e11_specs as e11spec
+
+        self.swm, self.d2 = swm, d2
+        self.task, self.seed, self.device = task, seed, torch.device(device)
+        self.cal = spec.calibration() if calibration is None else calibration
+        self.arm_specs = {a: spec.arm_spec(a, self.cal) for a in arms}
+        families = {s["family"] for s in self.arm_specs.values()}
+        t = e11spec.TASK_SPEC[task]
+        self.record: dict = {"task": task, "seed": seed, "arms": arms, "arm_specs": self.arm_specs}
+
+        # Dataset (identifier rows for this job's starts are read per episode).
+        self.dataset_path = spec.STABLEWM / t["dataset_file"]
+        self.h5 = h5py.File(self.dataset_path, "r")
+        self.group = self.h5["data"] if "data" in self.h5 and hasattr(self.h5["data"], "keys") else self.h5
+
+        # Native action preprocessing, the E11 recipe: one StandardScaler fit on the full
+        # dataset action column in its source dtype, NaN rows removed ("reconstructed preprocessing").
+        values = np.asarray(self.group["action"][()])
+        values = values[~np.isnan(values).any(axis=1)]
+        self.action_scaler = preprocessing.StandardScaler().fit(values)
+        self.record["native_action_scaler"] = {
+            "rows": int(len(values)), "dtype": str(values.dtype),
+            "mean": self.action_scaler.mean_.tolist(), "scale": self.action_scaler.scale_.tolist(),
+        }
+        del values
+        self.transform = {"pixels": e8d.image_transform(224), "goal": e8d.image_transform(224)}
+
+        # Frozen Le-WM, verified against the E11 hash.
+        wm_file = spec.STABLEWM / t["world_model_file"]
+        if sha(wm_file) != t["world_model_sha256"]:
+            raise RuntimeError("world-model checkpoint differs from E11")
+        self.wm = swm.policy.AutoCostModel(t["world_model_policy"], cache_dir=spec.STABLEWM)
+        self.wm = self.wm.to(self.device).eval().requires_grad_(False)
+        if hasattr(self.wm, "interpolate_pos_encoding"):
+            self.wm.interpolate_pos_encoding = True
+        self.record["world_model_sha256"] = t["world_model_sha256"]
+
+        # Proposers: exact E11 checkpoints through E11's own hash-checked loader.
+        self.models: dict = {}
+        if "velocity" in families:
+            m, p, r = e11eval.load_proposal(spec.proposal_summary(task, "vp_true", seed), task=task,
+                                            condition="vp_true", seed=seed, device=self.device)
+            self.models["velocity"] = (m, p)
+            self.record["velocity_checkpoint_sha256"] = r.get("checkpoint_sha256")
+        if "gaussian" in families:
+            m, p, r = e11eval.load_proposal(spec.proposal_summary(task, "gaussian_true", seed), task=task,
+                                            condition="gaussian_true", seed=seed, device=self.device)
+            self.models["gaussian"] = (m, p)
+            self.record["gaussian_checkpoint_sha256"] = r.get("checkpoint_sha256")
+        if "gmm" in families:
+            from p1r1.models import ConditionalGMM
+
+            for arm, s in self.arm_specs.items():
+                if s["family"] != "gmm":
+                    continue
+                modes = s.get("fixed_modes") or int(s["modes_by_task"][task])
+                path = spec.gmm_checkpoint(task, seed, modes)
+                payload = torch.load(path, map_location="cpu", weights_only=False)
+                if payload.get("kind") != "p1r1_gmm_checkpoint" or payload["task"] != task or payload["seed"] != seed \
+                        or payload["modes"] != modes:
+                    raise RuntimeError("GMM checkpoint identity differs")
+                model = ConditionalGMM(modes=modes, **payload["model_config"])
+                model.load_state_dict(payload["ema_state_dict"], strict=True)
+                self.models[("gmm", modes)] = (model.to(self.device).eval().requires_grad_(False), payload)
+                self.record[f"gmm_m{modes}_checkpoint_sha256"] = sha(path)
+        if any(s.get("scorer") == "acid" for s in self.arm_specs.values()):
+            path = spec.acid_checkpoint(task, seed)
+            expected = e11spec.CORE_CHECKPOINT_SHA256[task]["acid"][spec.SEEDS.index(seed)]
+            if sha(path) != expected:
+                raise RuntimeError("ACID scorer checkpoint differs from E11")
+            self.acid, self.acid_payload, _ = d2.load_core_scorer(path, arm="acid", expected_seed=seed, device=self.device)
+            from acid_alternative.action_standardization import validate_planner_action_standardizer
+
+            validate_planner_action_standardizer(
+                np.asarray(self.group["action"][()]), self.action_scaler.mean_, self.action_scaler.scale_,
+                np.asarray(self.acid_payload["planner_primitive_action_mean"], dtype=np.float64),
+                np.asarray(self.acid_payload["planner_primitive_action_std"], dtype=np.float64),
+            )
+            self.record["acid_checkpoint_sha256"] = expected
+
+    # ------------------------------------------------------------------ sources
+    def source(self, row: dict):
+        e, s = row["episode_id"], row["start_step"]
+        if int(self.h5["ep_offset"][e]) + s != row["source_global_row"] or s + spec.GOAL_OFFSET > int(self.h5["ep_len"][e]):
+            raise RuntimeError("source row offset or episode length differs")
+        if row["goal_global_row"] != row["source_global_row"] + spec.GOAL_OFFSET - 1:
+            raise RuntimeError("goal row differs from start+24")
+        data = {k: np.asarray(self.group[k][row["source_global_row"]]) for k in KEYS[self.task]}
+        target = {k: np.asarray(self.group[k][row["goal_global_row"]]) for k in KEYS[self.task]}
+        pixels = np.asarray(self.group["pixels"][row["goal_global_row"]])
+        if pixels.dtype != np.uint8 or pixels.ndim != 3 or pixels.shape[-1] != 3:
+            raise RuntimeError("goal frame interface differs")
+        return data, target, pixels
+
+    # ------------------------------------------------------------------ solvers
+    def solver(self, arm: str, seeds: dict):
+        from gdp_cem_models import GoalConditionedProposalSampler, ProposalCEMSolver
+        from p1r1.models import GMMSampler, TemperedGaussianSampler
+
+        s = self.arm_specs[arm]
+        if s["family"] == "cem":
+            if s["scorer"] == "acid":
+                cost = self.d2.D2CostModel(self.wm, arm="acid", task=self.task, planner_seed=seeds["planner"],
+                                           scorer=self.acid, payload=self.acid_payload, horizon=5,
+                                           record_diagnostics=True).to(self.device)
+            else:
+                cost = CountingCost(self.wm).to(self.device)
+            solver = self.swm.solver.CEMSolver(model=cost, batch_size=1, num_samples=300, var_scale=1.0, n_steps=30,
+                                              topk=30, device=self.device, seed=seeds["planner"])
+            return solver, None, cost
+        cost = CountingCost(self.wm).to(self.device)
+        if s["family"] == "velocity":
+            model, p = self.models["velocity"]
+            sampler = GoalConditionedProposalSampler(
+                self.wm, model, kind="velocity", latent_mean=p["latent_mean"], latent_std=p["latent_std"],
+                action_mean=p["action_mean"], action_std=p["action_std"], robust_low=p["robust_low"],
+                robust_high=p["robust_high"], inference_steps=5, schedule_steps=100, guidance_scale=1.5)
+            stream = seeds["velocity"]
+        elif s["family"] == "gaussian":
+            model, p = self.models["gaussian"]
+            sampler = TemperedGaussianSampler(
+                self.wm, model, kind="gaussian", latent_mean=p["latent_mean"], latent_std=p["latent_std"],
+                action_mean=p["action_mean"], action_std=p["action_std"], robust_low=p["robust_low"],
+                robust_high=p["robust_high"], inference_steps=10, schedule_steps=100, guidance_scale=1.0,
+                temperature=s["temperature"], include_mean=s["include_mean"])
+            stream = seeds["gaussian"]
+        else:
+            modes = s.get("fixed_modes") or int(s["modes_by_task"][self.task])
+            model, p = self.models[("gmm", modes)]
+            sampler = GMMSampler(
+                self.wm, model, latent_mean=p["latent_mean"], latent_std=p["latent_std"],
+                action_mean=p["action_mean"], action_std=p["action_std"], robust_low=p["robust_low"],
+                robust_high=p["robust_high"], inference_steps=10, schedule_steps=100, guidance_scale=1.0)
+            stream = seeds["gmm"]
+        k = int(s["K"])
+        solver = ProposalCEMSolver(cost, proposal_sampler=sampler, proposal_fraction=1.0, refresh_mode="first",
+                                   batch_size=1, num_samples=k, var_scale=1.0, n_steps=1, topk=min(30, k),
+                                   device=self.device, seed=seeds["planner"], proposal_seed=stream,
+                                   return_mode="best", preserve_mean_candidate=False)
+        return solver, sampler, cost
+
+    # ------------------------------------------------------------------ episode
+    def run(self, arm: str, row: dict, cohort: str) -> dict:
+        from dtv_success_cost.episode import success as endpoint
+        from dtv_success_cost.native import environment
+
+        swm = self.swm
+        seeds = spec.episode_seeds(self.task, self.seed, row["eval_index"], cohort)
+        data, target, pixels = self.source(row)
+        began = time.perf_counter()
+        np.random.seed(seeds["environment"])
+        torch.manual_seed(seeds["planner"])
+        torch.cuda.manual_seed_all(seeds["planner"])
+        world, reset = environment(self.task, data, target, seeds["environment"])
+        try:
+            solver, sampler, cost = self.solver(arm, seeds)
+            decision_seconds: list[float] = []
+            original = solver.solve
+
+            def timed(info, init_action=None):
+                torch.cuda.synchronize()
+                t0 = time.perf_counter()
+                out = original(info, init_action=init_action)
+                torch.cuda.synchronize()
+                decision_seconds.append(time.perf_counter() - t0)
+                return out
+
+            solver.solve = timed
+            policy = swm.policy.WorldModelPolicy(
+                solver, swm.PlanConfig(horizon=5, receding_horizon=5, action_block=5),
+                process={"action": self.action_scaler}, transform=self.transform)
+            world.set_policy(policy)
+            construction = time.perf_counter() - began
+            reset()
+            native = world.envs.unwrapped.envs[0].unwrapped
+            self._verify_initial(native, data)
+            initial = self._evidence(native)
+            initial_predicate = endpoint(self.task, initial)
+            if self._native_success(native) != initial_predicate:
+                raise RuntimeError("initial native endpoint disagreement")
+            goal = pixels[None, None]
+            success, reason, actions = False, "budget", 0
+            for step in range(spec.BUDGET):
+                decision = step % spec.CADENCE == 0
+                before = len(decision_seconds)
+                action = policy.get_action({"pixels": world.infos["pixels"], "goal": goal})
+                if (len(decision_seconds) > before) != decision:
+                    raise RuntimeError("planning cadence changed")
+                if not np.isfinite(np.asarray(action)).all():
+                    raise RuntimeError("non-finite delivered action")
+                world.states, world.rewards, terminated, truncated, world.infos = world.envs.step(action)
+                actions = step + 1
+                evidence = self._evidence(native)
+                found = endpoint(self.task, evidence)
+                if found != self._native_success(native):
+                    raise RuntimeError("native success and independent endpoint differ")
+                if found:
+                    success, reason = True, "success"
+                    break
+                if bool(terminated[0]) or bool(truncated[0]):
+                    reason = "terminated" if bool(terminated[0]) else "truncated"
+                    break
+            history = sampler.diagnostic_history if sampler is not None else []
+            k = self.arm_specs[arm].get("K")
+            return {
+                "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
+                "eval_index": row["eval_index"], "episode_id": row["episode_id"], "start_step": row["start_step"],
+                "success": bool(success), "reason": reason, "actions": actions,
+                "initial_predicate": bool(initial_predicate),
+                "decisions": len(decision_seconds), "decision_seconds": decision_seconds,
+                "wm_cost_calls": int(getattr(cost, "call_count", len(decision_seconds) * (30 if k is None else 1))),
+                "candidates_per_decision": 9000 if k is None else int(k),
+                "boundary_fraction_max": max((h["boundary_fraction"] for h in history), default=None),
+                "diversity_min": finite_or_none(min((h["mean_coordinate_std"] for h in history), default=None)),
+                "proposal_calls": len(history),
+                "construction_seconds": construction,
+                "episode_seconds": time.perf_counter() - began,
+                "seeds": seeds,
+            }
+        finally:
+            world.close()
+
+    def _verify_initial(self, native, data):
+        if self.task == "pusht":
+            if not np.array_equal(native._get_obs(), data["state"]):
+                raise RuntimeError("instantaneous PushT source initialization changed")
+        else:
+            d = native.env.physics.data if self.task == "reacher" else native._data
+            if not (np.allclose(d.qpos, data["qpos"], rtol=0, atol=1e-12)
+                    and np.allclose(d.qvel, data["qvel"], rtol=0, atol=1e-12)):
+                raise RuntimeError("source physical initialization changed")
+
+    def _evidence(self, n):
+        if self.task == "pusht":
+            current, target = n._get_obs(), n.goal_state
+        elif self.task == "reacher":
+            current, target = n.env.physics.data.qpos.copy(), n.env.task.target_qpos.copy()
+        else:
+            current = n._data.joint("object_joint_0").qpos[:3].copy()
+            target = n._data.mocap_pos[n._cube_target_mocap_ids[0]].copy()
+        return {"current": np.asarray(current).tolist(), "target": np.asarray(target).tolist()}
+
+    def _native_success(self, n) -> bool:
+        if self.task == "pusht":
+            e = self._evidence(n)
+            return bool(n.eval_state(np.array(e["target"]), np.array(e["current"]))[0])
+        if self.task == "reacher":
+            return n.env.task.get_termination(n.env.physics) is not None
+        return bool(n._success)
+
+    def close(self):
+        self.h5.close()

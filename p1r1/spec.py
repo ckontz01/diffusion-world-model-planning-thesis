@@ -1,0 +1,118 @@
+"""Frozen study constants for P1R1. Artifact paths mirror the E11/E13 launchers exactly."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+REMOTE = Path("/lustreFS/data/superworld/ckontzias/thesis")
+STABLEWM = REMOTE / "data/stablewm"
+STUDY = "P1R1"
+TASKS = ("pusht", "reacher", "cube")
+SEEDS = (6101, 6102, 6103)
+GOAL_OFFSET = 25  # dataset goal row = start + 24, as in E11/E13
+BUDGET = 50  # primitive actions per episode
+CADENCE = 25  # primitive actions per plan (five blocks of five)
+SHARD_SIZE = 50
+P4_PER_TASK = 400
+DEV_PER_TASK = 100
+CALIBRATION = Path(__file__).with_name("FROZEN-CALIBRATION.json")
+
+# Arms. The tuned-Gaussian temperature, its equal-time K and the GMM mode count are
+# read from FROZEN-CALIBRATION.json, fixed on development data before P4 exists.
+BASE_ARMS = {
+    "vp_k1": dict(family="velocity", K=1),
+    "vp_k4": dict(family="velocity", K=4),
+    "vp_k16": dict(family="velocity", K=16),
+    "vp_k64": dict(family="velocity", K=64),
+    "vp_k300": dict(family="velocity", K=300),
+    "gauss_k300": dict(family="gaussian", K=300, temperature=1.0, include_mean=False),
+    "gauss_mean_k1": dict(family="gaussian", K=1, temperature=0.0, include_mean=True),
+    "gmm_k300": dict(family="gmm", K=300),
+    "acid_cem": dict(family="cem", scorer="acid"),
+    "plain_cem": dict(family="cem", scorer=None),
+}
+P4_ARMS = (
+    "vp_k1", "vp_k4", "vp_k16", "vp_k64", "vp_k300",
+    "gauss_k300", "gauss_mean_k1", "gauss_tuned_k300", "gauss_tuned_keq",
+    "gmm_k300", "acid_cem", "plain_cem",
+)
+D3_ARMS = ("vp_k300", "gauss_k300")
+
+
+def calibration() -> dict:
+    return json.loads(CALIBRATION.read_text(encoding="utf-8")) if CALIBRATION.exists() else {}
+
+
+def arm_spec(arm: str, cal: dict | None = None) -> dict:
+    cal = calibration() if cal is None else cal
+    if arm in BASE_ARMS:
+        out = dict(BASE_ARMS[arm])
+    elif arm in ("gauss_tuned_k300", "gauss_tuned_keq"):
+        out = dict(family="gaussian", temperature=float(cal["temperature"]), include_mean=True,
+                   K=300 if arm == "gauss_tuned_k300" else int(cal["k_equal_time"]))
+    elif arm.startswith("gauss_t"):  # development grid, e.g. gauss_t050_k300
+        tau = int(arm.split("_")[1][1:]) / 100.0
+        out = dict(family="gaussian", temperature=tau, include_mean=True, K=int(arm.split("_k")[-1]))
+    elif arm.startswith("gmm_m"):  # development grid, e.g. gmm_m4_k300
+        out = dict(family="gmm", K=int(arm.split("_k")[-1]), fixed_modes=int(arm.split("_")[1][1:]))
+    else:
+        raise KeyError(arm)
+    if out["family"] == "gmm" and "fixed_modes" not in out:
+        out["modes_by_task"] = cal.get("gmm_modes")
+    return out
+
+
+def derived(label: str) -> int:
+    return int.from_bytes(hashlib.sha256(label.encode()).digest()[:8], "little") % (2**31 - 1)
+
+
+def episode_seeds(task: str, seed: int, eval_index: int, cohort: str) -> dict:
+    """Per-start streams. All velocity arms share one stream, so K=1,4,16,64 take the
+    first candidates of the K=300 first-decision bank; the Gaussian arms share another."""
+    key = f"{cohort}|{task}|{seed}|{eval_index}"
+    return {
+        "environment": derived(f"p1r1|environment|{key}"),
+        "planner": derived(f"p1r1|planner|{key}"),
+        "velocity": derived(f"p1r1|velocity|{key}"),
+        "gaussian": derived(f"p1r1|gaussian|{key}"),
+        "gmm": derived(f"p1r1|gmm|{key}"),
+    }
+
+
+def e11_task(task: str) -> dict:
+    import gdp_cem_e11_specs as e11
+
+    return e11.TASK_SPEC[task]
+
+
+def proposal_summary(task: str, condition: str, seed: int) -> Path:
+    """Exact E11 proposal artifacts (run_gdp_cem_e11_evaluate.slurm)."""
+    t = e11_task(task)
+    base = REMOTE / "results/acid-alternative"
+    if seed == 6101:
+        if condition == "gaussian_true":
+            return base / f"gdp-cem-e7p-proposals/{task}/gaussian_true/seed-6101-job-297703-{t['e7_gaussian_index']}/summary.json"
+        return base / f"gdp-cem-e10v-train/{task}/{condition}/seed-6101-job-297778-{t['e10v_indices'][condition]}/summary.json"
+    index = t["e10m_base"] + (seed - 6102) * 3 + {"vp_true": 0, "vp_shuffled_goal": 1, "gaussian_true": 2}[condition]
+    return base / f"gdp-cem-e10m-train/{task}/{condition}/seed-{seed}-job-297788-{index}/summary.json"
+
+
+def acid_checkpoint(task: str, seed: int) -> Path:
+    t = e11_task(task)
+    return REMOTE / f"results/acid-alternative/scorers/{task}/acid/true/seed-{seed}-job-{t['scorer_job']}-{SEEDS.index(seed)}/best.pt"
+
+
+def gmm_checkpoint(task: str, seed: int, modes: int) -> Path:
+    return REMOTE / f"results/p1r1/gmm-train/{task}/m{modes}/seed-{seed}/best.pt"
+
+
+def manifest_dir(cohort: str, task: str) -> Path:
+    if cohort == "d3":
+        return REMOTE / f"manifests/gdp-cem-e11-d3/{task}/job-297834"
+    return REMOTE / f"manifests/p1r1-{cohort}/{task}"
+
+
+def manifest_tsv(cohort: str, task: str) -> Path:
+    name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv"}[cohort]
+    return manifest_dir(cohort, task) / name

@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""One P1R1 job: all requested arms for one (cohort, task, model seed, shard).
+
+Resumable at episode granularity: each episode reseeds every stream from its own
+(cohort, task, seed, start) key, so a restarted job reproduces any unfinished episode
+and never repeats a finished one. Outcomes are appended, never rewritten.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import sys
+import time
+from pathlib import Path
+
+import torch
+
+from p1r1 import cohort as cohorts
+from p1r1 import spec
+
+
+def done_keys(path: Path) -> set:
+    if not path.exists():
+        return set()
+    keys = set()
+    with path.open() as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                r = json.loads(line)
+                keys.add((r["arm"], r["eval_index"]))
+    return keys
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--cohort", choices=("p4", "d3", "dev"), required=True)
+    p.add_argument("--task", choices=spec.TASKS, required=True)
+    p.add_argument("--seed", type=int, choices=spec.SEEDS, required=True)
+    p.add_argument("--shard", type=int, required=True)
+    p.add_argument("--arms", required=True, help="comma-separated arm names")
+    p.add_argument("--limit", type=int, default=None, help="development smoke: first N starts only")
+    p.add_argument("--output-root", type=Path, default=spec.REMOTE / "results/p1r1")
+    a = p.parse_args()
+    arms = [x for x in a.arms.split(",") if x]
+    out = a.output_root / a.cohort / a.task / f"seed-{a.seed}" / f"shard-{a.shard}"
+    out.mkdir(parents=True, exist_ok=True)
+    episodes = out / "episodes.jsonl"
+    rows = cohorts.read(a.cohort, a.task, a.shard)
+    if a.limit is not None:
+        rows = rows[: a.limit]
+    finished = done_keys(episodes)
+    todo = [(r, arm) for r in rows for arm in arms if (arm, r["eval_index"]) not in finished]
+    print(json.dumps({"job": os.environ.get("SLURM_JOB_ID"), "out": str(out), "rows": len(rows),
+                      "arms": arms, "already_done": len(finished), "todo": len(todo)}), flush=True)
+    if not todo:
+        return
+    torch.set_num_threads(4)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.use_deterministic_algorithms(True)
+    from p1r1.runtime import Runner
+
+    t0 = time.perf_counter()
+    runner = Runner(a.task, a.seed, arms)
+    setup = time.perf_counter() - t0
+    record = dict(runner.record, setup_seconds=setup, gpu=torch.cuda.get_device_name(0), host=platform.node(),
+                  python=platform.python_version(), torch=torch.__version__,
+                  slurm_job_id=os.environ.get("SLURM_JOB_ID"), started=time.time())
+    with (out / f"job-{os.environ.get('SLURM_JOB_ID', 'local')}.json").open("w") as f:
+        json.dump(record, f, indent=1, sort_keys=True)
+    with torch.inference_mode(), episodes.open("a") as f:
+        for r, arm in todo:
+            result = runner.run(arm, r, a.cohort)
+            result["gpu"] = record["gpu"]
+            f.write(json.dumps(result, sort_keys=True, allow_nan=False) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+    runner.close()
+    print(json.dumps({"finished": len(todo), "seconds": time.perf_counter() - t0}), flush=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
