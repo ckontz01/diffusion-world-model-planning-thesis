@@ -24,6 +24,7 @@ run_py() {  # run_py <gpu 0|1> <python arguments...>
     PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 \
     PYTHONPATH="${P1R1_SRC}:${E11}:${P1R1_SRC}/cluster/prometheus:${CODE}:${CODE}/third_party/lewm" \
     PYTHONHASHSEED=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 MUJOCO_GL=egl PYOPENGL_PLATFORM=egl \
+    __EGL_VENDOR_LIBRARY_FILENAMES="${P1R1_SRC}/dtv_success_cost_r2/nvidia-egl.json" \
     SDL_VIDEODRIVER=dummy MPLBACKEND=Agg OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 \
     SLURM_JOB_ID="${SLURM_JOB_ID:-}" SLURM_ARRAY_TASK_ID="${SLURM_ARRAY_TASK_ID:-}" TMPDIR="${JOB_TMP}" \
     "${ENV_DIR}/bin/python" "$@"

@@ -207,7 +207,7 @@ class Runner:
     # ------------------------------------------------------------------ episode
     def run(self, arm: str, row: dict, cohort: str) -> dict:
         from dtv_success_cost.episode import success as endpoint
-        from dtv_success_cost.native import environment
+        from dtv_success_cost_r4.native import environment  # the executed DTV-EFF1 lineage (R4)
 
         swm = self.swm
         seeds = spec.episode_seeds(self.task, self.seed, row["eval_index"], cohort)
@@ -238,7 +238,7 @@ class Runner:
             construction = time.perf_counter() - began
             reset()
             native = world.envs.unwrapped.envs[0].unwrapped
-            self._verify_initial(native, data)
+            init_error = self._verify_initial(native, data)
             initial = self._evidence(native)
             initial_predicate = endpoint(self.task, initial)
             if self._native_success(native) != initial_predicate:
@@ -248,7 +248,9 @@ class Runner:
             for step in range(spec.BUDGET):
                 decision = step % spec.CADENCE == 0
                 before = len(decision_seconds)
-                action = policy.get_action({"pixels": world.infos["pixels"], "goal": goal})
+                info = dict(world.infos)  # copy: the policy converts entries in place
+                info["goal"] = goal  # exact dataset goal frame (start+24), as in E11 and DTV-EFF1
+                action = policy.get_action(info)
                 if (len(decision_seconds) > before) != decision:
                     raise RuntimeError("planning cadence changed")
                 if not np.isfinite(np.asarray(action)).all():
@@ -279,6 +281,7 @@ class Runner:
                 "diversity_min": finite_or_none(min((h["mean_coordinate_std"] for h in history), default=None)),
                 "proposal_calls": len(history),
                 "construction_seconds": construction,
+                "initialization_max_abs_error": float(init_error),
                 "episode_seconds": time.perf_counter() - began,
                 "seeds": seeds,
             }
@@ -286,14 +289,16 @@ class Runner:
             world.close()
 
     def _verify_initial(self, native, data):
-        if self.task == "pusht":
-            if not np.array_equal(native._get_obs(), data["state"]):
-                raise RuntimeError("instantaneous PushT source initialization changed")
-        else:
-            d = native.env.physics.data if self.task == "reacher" else native._data
-            if not (np.allclose(d.qpos, data["qpos"], rtol=0, atol=1e-12)
-                    and np.allclose(d.qvel, data["qvel"], rtol=0, atol=1e-12)):
-                raise RuntimeError("source physical initialization changed")
+        if self.task == "pusht":  # DTV-EFF1 R4: exact except the Pymunk CoG round trip (bounded)
+            from dtv_success_cost_r4.initialization import verify_pusht_initialization
+
+            return verify_pusht_initialization(native._get_obs(), data["state"],
+                                               native.block.center_of_gravity)["max_absolute_error"]
+        d = native.env.physics.data if self.task == "reacher" else native._data
+        if not (np.allclose(d.qpos, data["qpos"], rtol=0, atol=1e-12)
+                and np.allclose(d.qvel, data["qvel"], rtol=0, atol=1e-12)):
+            raise RuntimeError("source physical initialization changed")
+        return float(max(np.abs(d.qpos - data["qpos"]).max(), np.abs(d.qvel - data["qvel"]).max()))
 
     def _evidence(self, n):
         if self.task == "pusht":
