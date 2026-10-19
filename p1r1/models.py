@@ -152,15 +152,19 @@ class GMMSampler(GoalConditionedProposalSampler):
         current, goal = context
         before = hashlib.sha256(generator.get_state().cpu().numpy().tobytes()).hexdigest()
         logits, means, log_stds = self.proposal_model(current, goal)
-        batch, _, h, d = means.shape
-        probs = torch.softmax(logits.float(), dim=-1)
-        component = torch.multinomial(probs, count, replacement=True, generator=generator)
+        batch, modes, h, d = means.shape
+        # Exact categorical draw by the Gumbel-max trick: uniform noise and argmax are
+        # deterministic on CUDA, unlike torch.multinomial (cumsum).
+        log_probs = torch.log_softmax(logits.float(), dim=-1)
+        u = torch.rand((batch, count, modes), generator=generator, device=current.device, dtype=torch.float32)
+        gumbel = -torch.log(-torch.log(u.clamp(1e-12, 1.0 - 1e-7)))
+        component = torch.argmax(log_probs[:, None, :] + gumbel, dim=-1)
         noise = torch.randn((batch, count, h, d), generator=generator, device=current.device, dtype=current.dtype)
         index = component[:, :, None, None].expand(-1, -1, h, d)
         value = torch.gather(means, 1, index) + torch.gather(log_stds, 1, index).exp() * noise
         if not torch.isfinite(value).all():
             raise RuntimeError("GMM sample is non-finite")
-        used = torch.bincount(component.reshape(-1), minlength=self.proposal_model.modes)
+        used = torch.bincount(component.reshape(-1).cpu(), minlength=self.proposal_model.modes)
         return _finish(self, value, count, before, generator,
                        {"modes": self.proposal_model.modes,
                         "components_used": int((used > 0).sum().cpu()),
