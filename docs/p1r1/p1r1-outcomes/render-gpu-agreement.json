@@ -1,0 +1,43 @@
+{
+ "confirmation_gpus": [
+  "NVIDIA RTX A5000"
+ ],
+ "control_gpus": [
+  "NVIDIA RTX 6000 Ada Generation"
+ ],
+ "episodes": 200,
+ "per_arm": {
+  "gauss_tuned_k300": {
+   "episodes": 50,
+   "same_actions": 50,
+   "same_decisions": 50,
+   "same_success": 50,
+   "success_confirmation": 48,
+   "success_control": 48
+  },
+  "plain_cem": {
+   "episodes": 50,
+   "same_actions": 37,
+   "same_decisions": 47,
+   "same_success": 50,
+   "success_confirmation": 42,
+   "success_control": 42
+  },
+  "vp_k1": {
+   "episodes": 50,
+   "same_actions": 49,
+   "same_decisions": 49,
+   "same_success": 49,
+   "success_confirmation": 45,
+   "success_control": 44
+  },
+  "vp_k300": {
+   "episodes": 50,
+   "same_actions": 50,
+   "same_decisions": 50,
+   "same_success": 50,
+   "success_confirmation": 47,
+   "success_control": 47
+  }
+ }
+}
