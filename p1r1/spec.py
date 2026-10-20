@@ -54,6 +54,9 @@ OOD_ARMS = (
     "vp_k1", "vp_k16", "vp_k300", "gauss_k300", "gauss_mean_k1", "gauss_tuned_k300", "gmm_k300",
     "plain_cem", "random_k300", "vp_cem", "gauss_tuned_cem", "gmm_cem",
 )
+# Goal-image source control (P1R1-RENDER, docs/p1r1/P1R1-RENDER-PROTOCOL.md): the
+# confirmation cohort's PushT starts with the environment's render of the goal state as the goal image.
+RENDER_ARMS = ("vp_k1", "vp_k300", "gauss_tuned_k300", "plain_cem")
 BASE_ARMS.update({
     "vp_cem": dict(family="velocity", K=300, refine_steps=REFINE_STEPS),
     "gmm_cem": dict(family="gmm", K=300, refine_steps=REFINE_STEPS),

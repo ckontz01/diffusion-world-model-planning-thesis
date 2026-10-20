@@ -43,7 +43,11 @@ def main() -> None:
     p.add_argument("--arms", required=True, help="comma-separated arm names")
     p.add_argument("--limit", type=int, default=None, help="development smoke: first N starts only")
     p.add_argument("--output-root", type=Path, default=spec.REMOTE / "results/p1r1")
+    p.add_argument("--goal-source", choices=("dataset", "render"), default="dataset",
+                   help="P1R1-RENDER: 'render' replaces the dataset goal frame by the environment's render of the goal state")
     a = p.parse_args()
+    if a.goal_source == "render" and (a.task != "pusht" or a.cohort != "p4"):
+        raise SystemExit("P1R1-RENDER covers the PushT confirmation cohort only")
     arms = [x for x in a.arms.split(",") if x]
     out = a.output_root / a.cohort / a.task / f"seed-{a.seed}" / f"shard-{a.shard}"
     out.mkdir(parents=True, exist_ok=True)
@@ -74,7 +78,7 @@ def main() -> None:
         json.dump(record, f, indent=1, sort_keys=True)
     with torch.inference_mode(), episodes.open("a") as f:
         for r, arm in todo:
-            result = runner.run(arm, r, a.cohort)
+            result = runner.run(arm, r, a.cohort, goal_source=a.goal_source)
             result["gpu"] = record["gpu"]
             f.write(json.dumps(result, sort_keys=True, allow_nan=False) + "\n")
             f.flush()

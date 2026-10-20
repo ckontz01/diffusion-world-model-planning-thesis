@@ -261,7 +261,7 @@ class Runner:
         return solver, sampler, cost
 
     # ------------------------------------------------------------------ episode
-    def run(self, arm: str, row: dict, cohort: str) -> dict:
+    def run(self, arm: str, row: dict, cohort: str, goal_source: str = "dataset") -> dict:
         from dtv_success_cost.episode import success as endpoint
         from dtv_success_cost_r4.native import environment  # the executed DTV-EFF1 lineage (R4)
 
@@ -299,7 +299,9 @@ class Runner:
             initial_predicate = endpoint(self.task, initial)
             if self._native_success(native) != initial_predicate:
                 raise RuntimeError("initial native endpoint disagreement")
-            if pixels is None:  # P1R1-OOD: rendered from the goal state on separate fresh physics at reset
+            # P1R1-OOD, and P1R1-RENDER with goal_source="render": the environment's render of the goal
+            # state on separate fresh physics at reset, in place of the dataset goal frame.
+            if pixels is None or goal_source == "render":
                 goal = np.asarray(world.infos["goal"]).copy()
                 if goal.dtype != np.uint8 or goal.shape[:2] != (1, 1) or goal.shape[-1] != 3:
                     raise RuntimeError(f"rendered goal interface differs: {goal.dtype} {goal.shape}")
@@ -336,6 +338,7 @@ class Runner:
                 refine = {"refine_rounds": rounds, "decision_costs": solver.decision_costs}
             return {
                 **refine,
+                **({"goal_source": "render"} if goal_source == "render" else {}),
                 "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
                 "eval_index": row["eval_index"], "episode_id": row.get("episode_id"),
                 "start_step": row.get("start_step"), "reference_index": row.get("reference_index"),
