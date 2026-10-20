@@ -57,3 +57,17 @@ confirmation-cohort episode of the same arm, block and start, and must record
 If the four render effects are practically equivalent to zero and the three contrasts keep their
 familiar values, the write-up reports the control in one sentence. Otherwise it reports the render
 effects and attribute that part of the familiar-to-unfamiliar change to the goal-image source.
+
+## Amendment 1 (2026-10-20, after step 1, before any step-2 episode)
+
+Step 1 found no bitwise-identical goal (`step2_required: true`). At launch every GPU of the `defq`
+partition was allocated to other users' jobs with 16 to 21 hours left, so step 2 runs on the
+`a6000` partition (RTX A6000, QoS `normal-a6000`), not on the RTX A5000s of the confirmation
+cohort. Code, cohort, arms, streams and analysis are unchanged (frozen snapshot
+`p1r1-render-frozen-4e13586fafde`).
+
+GPU-model control (descriptive, no test): one job on the same partition reruns block 6101, shard 0
+(50 starts, the four arms) with the dataset goal frame, to `results/p1r1-render/gpu-control`.
+`p1r1/gpu_agreement.py` compares each episode with the confirmation record of the same arm, block
+and start (success, actions, decisions) and reports the agreement. The write-up reports it with the
+render effects.
