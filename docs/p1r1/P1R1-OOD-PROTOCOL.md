@@ -67,3 +67,17 @@ helps more than on familiar goals (O3 shift positive), and the advantage over CE
 Code: `p1r1/analyze_ood.py` (analysis), `p1r1/verify_ood.py` (independent check: rates and
 points to 1e-9, primary intervals to 0.25 points). Both are fixed in the commit that adds this
 file, before launch. All results are reported whatever their direction.
+
+## Amendment 1 (2026-10-20, after the first launch, before any analysis)
+
+The first launch (Slurm array 319300) stopped when R4's PushT initialization check rejected
+a reference start (array task 1). R4 requires exact non-position fields and a bounded
+block-position round trip (Pymunk stores the body's centre of gravity), and then also exact
+equality after recasting to the source dtype. The recast absorbs the round trip for the
+float32 dataset states it was written for, but not for these float64 requests: the block x
+error was 2.8e-14, inside R4's own bound of 3.4e-13. For reference starts the check now
+applies R4's exact non-position fields and its round-trip bound without the recast clause
+(`p1r1.runtime.verify_reference_pusht`); the independent collection itself validated these
+starts to 1e-10. Nothing else changed. The partial outputs of the first launch were moved
+aside unanalysed (`results/p1r1-ood/aborted-319300`), and every episode was rerun from the
+corrected snapshot.

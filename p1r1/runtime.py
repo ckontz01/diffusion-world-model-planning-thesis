@@ -40,6 +40,30 @@ def finite_or_none(x):
     return None if x is None or not math.isfinite(x) else float(x)
 
 
+def verify_reference_pusht(actual, expected, center_of_gravity) -> float:
+    """R4's PushT contract for float64 reference requests (P1R1-OOD amendment 1).
+
+    R4 requires non-position fields to be exact and bounds the Pymunk body-position round
+    trip of the block, then additionally requires exact equality after recasting to the
+    source dtype. That recast absorbs the round trip for float32 dataset states but not for
+    the float64 reference requests, so it is omitted here; the bound is R4's own.
+    """
+    actual, source = np.asarray(actual, dtype=np.float64), np.asarray(expected)
+    if actual.shape != (7,) or source.shape != (7,) or source.dtype != np.float64 or not np.isfinite(actual).all():
+        raise RuntimeError("reference PushT initialization shape/precision/nonfinite mismatch")
+    if not np.array_equal(np.asarray(center_of_gravity, dtype=np.float64), [0.0, 45.0]):
+        raise RuntimeError("PushT native geometry changed")
+    fixed = [0, 1, 4, 5, 6]
+    if not np.array_equal(actual[fixed], source[fixed]):
+        raise RuntimeError("reference PushT non-position initialization changed")
+    delta = np.abs(actual[2:4] - source[2:4])
+    bound = np.minimum(1e-12, 8 * np.finfo(np.float64).eps
+                       * np.maximum.reduce([np.ones(2), np.abs(source[2:4]), np.full(2, 45.0)]))
+    if np.any(delta > bound):
+        raise RuntimeError("reference PushT block position changed beyond the round-trip bound")
+    return float(delta.max())
+
+
 class CountingCost(torch.nn.Module):
     """Count calls while delegating exactly to the released Le-WM cost (as E11)."""
 
@@ -154,7 +178,7 @@ class Runner:
             with np.load(path, allow_pickle=False) as f:
                 initial, states = f["initial_request"].copy(), f["states"].copy()
             goal = states[spec.INDEP_GOAL_STEP]
-            data = {"state": initial, "proprio": initial[[0, 1, 5, 6]]}
+            data = {"state": initial, "proprio": initial[[0, 1, 5, 6]], "reference": True}
             target = {"state": goal, "proprio": goal[[0, 1, 5, 6]]}
             return data, target, None  # goal image: the environment's render of the goal state
         e, s = row["episode_id"], row["start_step"]
@@ -332,6 +356,8 @@ class Runner:
             world.close()
 
     def _verify_initial(self, native, data):
+        if self.task == "pusht" and data.get("reference"):  # P1R1-OOD amendment 1
+            return verify_reference_pusht(native._get_obs(), data["state"], native.block.center_of_gravity)
         if self.task == "pusht":  # DTV-EFF1 R4: exact except the Pymunk CoG round trip (bounded)
             from dtv_success_cost_r4.initialization import verify_pusht_initialization
 
