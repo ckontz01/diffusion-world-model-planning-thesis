@@ -1,0 +1,93 @@
+{
+ "environment_seed_block": 6101,
+ "fraction_render_gap_below_one_step": 1.0,
+ "goal_frac_pixels_differ": {
+  "mean": 0.0,
+  "p0": 0.0,
+  "p10": 0.0,
+  "p100": 0.0,
+  "p50": 0.0,
+  "p90": 0.0
+ },
+ "goal_identical": 400,
+ "goal_mean_abs": {
+  "mean": 0.0,
+  "p0": 0.0,
+  "p10": 0.0,
+  "p100": 0.0,
+  "p50": 0.0,
+  "p90": 0.0
+ },
+ "goal_same_shape": 400,
+ "image_interfaces": [
+  [
+   "uint8",
+   "(224, 224, 3)",
+   "uint8",
+   "(224, 224, 3)"
+  ]
+ ],
+ "latent": {
+  "latent_goal_render_vs_data": {
+   "mean": 0.0,
+   "p0": 0.0,
+   "p10": 0.0,
+   "p100": 0.0,
+   "p50": 0.0,
+   "p90": 0.0
+  },
+  "latent_goal_vs_one_step_earlier": {
+   "mean": 15.148819164451739,
+   "p0": 0.005035892597476721,
+   "p10": 1.7911652506088223,
+   "p100": 73.60645745720477,
+   "p50": 11.890953342121392,
+   "p90": 32.90099471977545
+  },
+  "latent_start_render_vs_data": {
+   "mean": 0.0,
+   "p0": 0.0,
+   "p10": 0.0,
+   "p100": 0.0,
+   "p50": 0.0,
+   "p90": 0.0
+  },
+  "latent_start_vs_goal_data": {
+   "mean": 276.1599583011069,
+   "p0": 3.3471657152798597,
+   "p10": 66.96032562844668,
+   "p100": 527.6373420262258,
+   "p50": 310.35287290606414,
+   "p90": 410.80791029165124
+  },
+  "latent_start_vs_goal_render": {
+   "mean": 276.1599583011069,
+   "p0": 3.3471657152798597,
+   "p10": 66.96032562844668,
+   "p100": 527.6373420262258,
+   "p50": 310.35287290606414,
+   "p90": 410.80791029165124
+  }
+ },
+ "latent_ratio_goal_render_vs_data_over_start_vs_goal": {
+  "mean": 0.0,
+  "p0": 0.0,
+  "p10": 0.0,
+  "p100": 0.0,
+  "p50": 0.0,
+  "p90": 0.0
+ },
+ "start_identical": 400,
+ "start_mean_abs": {
+  "mean": 0.0,
+  "p0": 0.0,
+  "p10": 0.0,
+  "p100": 0.0,
+  "p50": 0.0,
+  "p90": 0.0
+ },
+ "starts": 400,
+ "step2_required": false,
+ "study": "P1R1-OOD-REACHER goal-image step 1",
+ "task": "reacher"
+}
