@@ -1,0 +1,26 @@
+# Exact scaler decision
+
+**Decision: required native coefficient identity remains unbound. Execute nothing.** Return the single disabled specification `SCALER-RECOVERY.json`; do not substitute training-only statistics or fit under this request. This is a finding about the named retained records and current source examined, not a new exhaustive archival search or a claim that no copy could exist elsewhere.
+
+Both arms consume the same TWO distinct action-coordinate transformations:
+
+1. Original proposer checkpoints contain `latent_mean`, `latent_std`, `action_mean`, `action_std`, `robust_low`, `robust_high`. The native LeWM current/goal embeddings are normalized by the saved proposer latent statistics. The velocity sampler's original five-step guided process and the Gaussian sampler's original one-shot process use their own fixed checkpoint. Their sampled action coordinates are clipped to `(robust_bound - proposer_action_mean) / proposer_action_std`, then mapped back by `planner_action = clipped * proposer_action_std + proposer_action_mean`, with original robust clamp/reshape.
+2. The native Policy consumes the selected planner-space commands and applies its separately fitted `process['action'].inverse_transform`: physical action = native StandardScaler inverse of the planner action. These native statistics are NOT the proposer's `action_mean/std`. The native policy also transforms configured non-pixel info fields: PushT `state` and `proprio` and their goal aliases share the corresponding native processor. Reacher and Cube cache only `action` besides pixels. In this bound JEPA path the network encoder uses pixels, not the carried standardized state/proprio fields; that does not authorize silently dropping the native preprocessing recipe.
+
+Source identities and line ranges are in `BINDING-SOURCES.json`. In particular: `gdp_cem_models.py` lines 549–740, native `policy.py` lines 121–181 and 383–424, and original `evaluate_gdp_cem_e11_d3.py` lines 448–620. `RETAINED-SCALER-RECORDS.json` inventories coefficient-related fields/pointers in the 18 exact recovered training summaries without printing training metrics or loading tensors. None authenticates the native evaluation coefficients numerically.
+
+## Coordinate/lineage caveat discovered
+
+The transition-cache builder casts the raw action column to float32 BEFORE its native-like StandardScaler fit. It stores its mean/scale as float64 `stats/planner_primitive_action_mean` and `stats/planner_primitive_action_std`. Sequence-cache generation copies those fields and the normalized float32 cached actions. Proposer training then fits a DIFFERENT P1-training-only action normalizer over those cached action sequences and saves its mean/std as float32 checkpoint tensors.
+
+The native evaluation loader, in contrast, preserves the HDF5 column dtype, drops rows with any NaN, and fits one native StandardScaler on that whole column. Exact header-only inspection found Reacher `action` is **float64**, whereas the cache path forces float32. Thus even the cache's native-like planner mean/scale cannot be equated to the native evaluation scaler without a demonstrated numerical and execution-lineage mapping. PushT/Cube action columns are float32, but matching input dtype alone still does not establish identical input identities/NaN selection/library/executed coefficient bytes. Cache fields do not supply PushT native state/proprio coefficients.
+
+No checkpoint deserialization, cache-statistic array read, dataset column extraction or fit was done. The new dataset observation was shape/dtype/chunk metadata only. The exact current native scaler implementation was read as source, not invoked. Its dense inverse_transform casts scale/mean to the action array dtype before in-place multiplication/addition; this dtype/order must be retained.
+
+## Reconstruction is not historical authentication
+
+The disabled plan requires the exact datasets, columns, global HDF5 row order, original dtypes, per-column any-NaN row removal, one full-batch StandardScaler fit and pinned implementation/numerical library. No streaming `partial_fit`, float32 recast of Reacher, training-only fit, inf-dropping, sorting or alternative moment formula may replace it. Inf is an error, not another exclusion rule.
+
+Future recovered coefficients must include full mean/var/scale and row-count state, dtype/shape, selected-column and valid-row-mask hashes, full implementation/library/runtime identities, and a fresh-process bitwise reproduction check. A retained historical coefficient record must additionally be execution-bound to the old actual evaluation/input/runtime. Only exact numerical identity to such an authenticated record warrants “historical coefficients authenticated.” Recomputing the same documented recipe without that record warrants **reconstructed preprocessing**, not recovered historical hidden preprocessing. That distinction must be reviewed before making an initialization-only attribution.
+
+The native dataset recipe reads nonselected rows and rows belonging to other/protected partitions of these exact columns. It is not selected-source-only access. The disabled specification discloses this scope and forbids images, outcomes, rewards, other columns and any use of those rows to tune/select models or sources. Nothing in this preparation grants the protected access.
