@@ -96,6 +96,7 @@ class Runner:
         families = {s["family"] for s in self.arm_specs.values()}
         t = e11spec.TASK_SPEC[task]
         self.record: dict = {"task": task, "seed": seed, "arms": arms, "arm_specs": self.arm_specs}
+        self._goal_cache: dict = {}
 
         # Dataset (identifier rows for this job's starts are read per episode).
         self.dataset_path = spec.STABLEWM / t["dataset_file"]
@@ -169,12 +170,18 @@ class Runner:
 
     # ------------------------------------------------------------------ sources
     def source(self, row: dict):
-        if "reference_index" in row:  # P1R1-OOD: independent PushT reference, exact clean start
-            if self.task != "pusht":
-                raise RuntimeError("independent references exist for PushT only")
-            path = spec.INDEP_COLLECTION / row["file"]
+        if "reference_index" in row:  # P1R1-OOD: independent reference, exact clean start
+            if self.task not in ("pusht", "reacher"):
+                raise RuntimeError("independent references exist for PushT and Reacher only")
+            path = spec.indep_collection(self.task) / row["file"]
             if sha(path) != row["sha256"]:
                 raise RuntimeError("independent reference hash differs")
+            if self.task == "reacher":  # P1R1-OOD-REACHER: recorded states after every action
+                with np.load(path, allow_pickle=False) as f:
+                    qpos, qvel = f["qpos"].copy(), f["qvel"].copy()
+                g = spec.INDEP_GOAL_STEP
+                return ({"qpos": qpos[0], "qvel": qvel[0], "reference": True},
+                        {"qpos": qpos[g], "qvel": qvel[g]}, None)
             with np.load(path, allow_pickle=False) as f:
                 initial, states = f["initial_request"].copy(), f["states"].copy()
             goal = states[spec.INDEP_GOAL_STEP]
@@ -302,7 +309,7 @@ class Runner:
             # P1R1-OOD, and P1R1-RENDER with goal_source="render": the environment's render of the goal
             # state on separate fresh physics at reset, in place of the dataset goal frame.
             if pixels is None or goal_source == "render":
-                goal = np.asarray(world.infos["goal"]).copy()
+                goal = self.rendered_goal(world, row, target, seeds)
                 if goal.dtype != np.uint8 or goal.shape[:2] != (1, 1) or goal.shape[-1] != 3:
                     raise RuntimeError(f"rendered goal interface differs: {goal.dtype} {goal.shape}")
             else:
@@ -357,6 +364,37 @@ class Runner:
             }
         finally:
             world.close()
+
+    def rendered_goal(self, world, row: dict, target: dict, seeds: dict) -> np.ndarray:
+        """The environment's render of the goal state, in place of a dataset goal frame.
+
+        PushT renders it at reset on separate fresh physics (pusht_fresh_initialization). Reacher
+        (P1R1-OOD-REACHER) renders it here on a separate fresh environment set to the goal state,
+        through the same path that renders the start. Workers run every arm of a start in turn, so
+        the last start's render is cached; the global NumPy and torch random states are restored.
+        """
+        if self.task == "pusht":
+            return np.asarray(world.infos["goal"]).copy()
+        if self.task != "reacher":
+            raise RuntimeError("rendered goals exist for PushT and Reacher only")
+        key = (row.get("reference_index"), row.get("episode_id"), row.get("start_step"), row["eval_index"])
+        if key not in self._goal_cache:
+            from dtv_success_cost_r4.native import environment
+
+            np_state, torch_state = np.random.get_state(), torch.random.get_rng_state()
+            cuda_state = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+            goal_world, reset = environment(self.task, target, target, seeds["environment"])
+            try:
+                reset()
+                image = np.asarray(goal_world.infos["pixels"]).copy()
+            finally:
+                goal_world.close()
+                np.random.set_state(np_state)
+                torch.random.set_rng_state(torch_state)
+                if cuda_state is not None:
+                    torch.cuda.set_rng_state_all(cuda_state)
+            self._goal_cache = {key: image}
+        return self._goal_cache[key]
 
     def _verify_initial(self, native, data):
         if self.task == "pusht" and data.get("reference"):  # P1R1-OOD amendment 1

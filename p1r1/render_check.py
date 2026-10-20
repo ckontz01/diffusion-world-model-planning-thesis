@@ -37,6 +37,8 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--examples", type=int, default=6)
+    p.add_argument("--task", choices=("pusht", "reacher"), default="pusht")
+    p.add_argument("--device", default="cpu", help="Reacher renders through EGL, so it runs as a GPU job")
     a = p.parse_args()
     from PIL import Image
     from torchvision import tv_tensors
@@ -45,19 +47,20 @@ def main() -> None:
     from p1r1.runtime import Runner
 
     seed = spec.SEEDS[0]
-    runner = Runner("pusht", seed, [], device="cpu")
+    runner = Runner(a.task, seed, [], device=a.device)
     transform = runner.transform["goal"]
 
     def embed(image: np.ndarray) -> torch.Tensor:
         # WorldModelPolicy._prepare_info for one image, then the cost model's encoder.
         x = np.transpose(image[None], (0, 3, 1, 2))
         x = torch.stack([transform(tv_tensors.Image(v)) for v in x])
-        return runner.wm.encode({"pixels": x.reshape(1, 1, *x.shape[1:])})["emb"][0, -1].double()
+        x = x.reshape(1, 1, *x.shape[1:]).to(runner.device)
+        return runner.wm.encode({"pixels": x})["emb"][0, -1].double().cpu()
 
     def dist(u: torch.Tensor, v: torch.Tensor) -> float:
         return float(((u - v) ** 2).sum())
 
-    rows = cohorts.read("p4", "pusht")
+    rows = cohorts.read("p4", a.task)
     if len(rows) != spec.P4_PER_TASK:
         raise RuntimeError("confirmation cohort size differs")
     a.output.mkdir(parents=True, exist_ok=False)
@@ -65,12 +68,12 @@ def main() -> None:
     with torch.inference_mode():
         for row in rows:
             data, target, goal_data = runner.source(row)
-            seeds = spec.episode_seeds("pusht", seed, row["eval_index"], "p4")
+            seeds = spec.episode_seeds(a.task, seed, row["eval_index"], "p4")
             np.random.seed(seeds["environment"])
-            world, reset = environment("pusht", data, target, seeds["environment"])
+            world, reset = environment(a.task, data, target, seeds["environment"])
             try:
                 reset()
-                goal_render = np.asarray(world.infos["goal"])[0, 0].copy()
+                goal_render = runner.rendered_goal(world, row, target, seeds)[0, 0].copy()
                 start_render = np.asarray(world.infos["pixels"])[0, 0].copy()
             finally:
                 world.close()
@@ -103,7 +106,7 @@ def main() -> None:
     lat = lambda k: [r[k] for r in records]
     ratio = [r["latent_goal_render_vs_data"] / r["latent_start_vs_goal_data"] for r in records]
     out = {
-        "study": "P1R1-RENDER step 1", "starts": len(records), "environment_seed_block": seed,
+        "study": "P1R1-RENDER step 1" if a.task == "pusht" else "P1R1-OOD-REACHER goal-image step 1", "task": a.task, "starts": len(records), "environment_seed_block": seed,
         "image_interfaces": [list(map(str, s)) for s in sorted(shapes)],
         "goal_identical": sum(bool(g.get("identical")) for g in gp),
         "goal_same_shape": sum(bool(g["same_shape"]) for g in gp),

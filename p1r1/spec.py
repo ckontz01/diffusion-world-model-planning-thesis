@@ -50,6 +50,17 @@ REFINE_ARMS = ("vp_cem", "gauss_tuned_cem", "gmm_cem", "random_k300")
 # reached by a different controller from uniform clean starts (independent references).
 INDEP_COLLECTION = REMOTE / "experiments/independent-pusht/final-20260906-4a608e5/collection"
 INDEP_GOAL_STEP = 24  # goal = recorded state after 24 controller actions (main protocol: start + 24)
+# P1R1-OOD-REACHER (docs/p1r1/P1R1-OOD-REACHER-PROTOCOL.md): Reacher references from a
+# piecewise-constant random-torque controller, built by p1r1/reacher_ood.py.
+INDEP_ROOT_REACHER = REMOTE / "experiments/independent-reacher/p1r1-ood-reacher-20261021"
+INDEP_COLLECTION_REACHER = INDEP_ROOT_REACHER / "collection"
+
+
+def indep_collection(task: str) -> Path:
+    return {"pusht": INDEP_COLLECTION, "reacher": INDEP_COLLECTION_REACHER}[task]
+
+
+
 OOD_ARMS = (
     "vp_k1", "vp_k16", "vp_k300", "gauss_k300", "gauss_mean_k1", "gauss_tuned_k300", "gmm_k300",
     "plain_cem", "random_k300", "vp_cem", "gauss_tuned_cem", "gmm_cem",
