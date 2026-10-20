@@ -39,6 +39,19 @@ P4_ARMS = (
 )
 D3_ARMS = ("vp_k300", "gauss_k300")
 
+# Refinement study (P1R1-REFINE, docs/p1r1/P1R1-REFINE-PROTOCOL.md), specified
+# after the P4 primary analysis and run on the same P4 starts. Each *_cem arm evaluates
+# exactly the first-round bank of its ranked-once arm (same proposal stream), then 29
+# rounds of the released CEM update (300 samples, 30 elites), and executes the final
+# elite mean. random_k300 is the released CEM first round ranked once.
+REFINE_STEPS = 30
+REFINE_ARMS = ("vp_cem", "gauss_tuned_cem", "gmm_cem", "random_k300")
+BASE_ARMS.update({
+    "vp_cem": dict(family="velocity", K=300, refine_steps=REFINE_STEPS),
+    "gmm_cem": dict(family="gmm", K=300, refine_steps=REFINE_STEPS),
+    "random_k300": dict(family="random", K=300),
+})
+
 
 def calibration() -> dict:
     return json.loads(CALIBRATION.read_text(encoding="utf-8")) if CALIBRATION.exists() else {}
@@ -51,6 +64,11 @@ def arm_spec(arm: str, cal: dict | None = None) -> dict:
     elif arm in ("gauss_tuned_k300", "gauss_tuned_keq"):
         out = dict(family="gaussian", temperature=float(cal["temperature"]), include_mean=True,
                    K=300 if arm == "gauss_tuned_k300" else int(cal["k_equal_time"]))
+    elif arm == "gauss_tuned_cem":
+        out = dict(family="gaussian", temperature=float(cal["temperature"]), include_mean=True, K=300,
+                   refine_steps=REFINE_STEPS)
+    elif arm.endswith("_cem_r1"):  # smoke only: one round, best returned; must reproduce the ranked-once arm
+        out = dict(arm_spec(arm[: -len("_r1")], cal), refine_steps=1)
     elif arm.startswith("gauss_t"):  # development grid, e.g. gauss_t050_k300
         tau = int(arm.split("_")[1][1:]) / 100.0
         out = dict(family="gaussian", temperature=tau, include_mean=True, K=int(arm.split("_k")[-1]))

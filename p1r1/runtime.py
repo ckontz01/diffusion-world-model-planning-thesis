@@ -163,6 +163,16 @@ class Runner:
         from p1r1.models import GMMSampler, TemperedGaussianSampler
 
         s = self.arm_specs[arm]
+        if s["family"] == "random":  # P1R1-REFINE: the released CEM first round, ranked once
+            from p1r1.refine import RefinedProposalCEMSolver
+
+            cost = CountingCost(self.wm).to(self.device)
+            solver = RefinedProposalCEMSolver(cost, proposal_sampler=None, proposal_fraction=0.0, refresh_mode="none",
+                                              batch_size=1, num_samples=int(s["K"]), var_scale=1.0, n_steps=1,
+                                              topk=30, device=self.device, seed=seeds["planner"],
+                                              proposal_seed=seeds["planner"], return_mode="best",
+                                              preserve_mean_candidate=True)
+            return solver, None, cost
         if s["family"] == "cem":
             if s["scorer"] == "acid":
                 cost = self.d2.D2CostModel(self.wm, arm="acid", task=self.task, planner_seed=seeds["planner"],
@@ -198,6 +208,16 @@ class Runner:
                 robust_high=p["robust_high"], inference_steps=10, schedule_steps=100, guidance_scale=1.0)
             stream = seeds["gmm"]
         k = int(s["K"])
+        if s.get("refine_steps"):  # P1R1-REFINE: same first-round bank, then released CEM rounds
+            from p1r1.refine import RefinedProposalCEMSolver
+
+            solver = RefinedProposalCEMSolver(cost, proposal_sampler=sampler, proposal_fraction=1.0,
+                                              refresh_mode="first", batch_size=1, num_samples=k, var_scale=1.0,
+                                              n_steps=int(s["refine_steps"]), topk=30, device=self.device,
+                                              seed=seeds["planner"], proposal_seed=stream,
+                                              return_mode="mean" if int(s["refine_steps"]) > 1 else "best",
+                                              preserve_mean_candidate=False)
+            return solver, sampler, cost
         solver = ProposalCEMSolver(cost, proposal_sampler=sampler, proposal_fraction=1.0, refresh_mode="first",
                                    batch_size=1, num_samples=k, var_scale=1.0, n_steps=1, topk=min(30, k),
                                    device=self.device, seed=seeds["planner"], proposal_seed=stream,
@@ -269,14 +289,19 @@ class Runner:
                     break
             history = sampler.diagnostic_history if sampler is not None else []
             k = self.arm_specs[arm].get("K")
+            rounds = int(self.arm_specs[arm].get("refine_steps") or 1)
+            refine = {}
+            if hasattr(solver, "decision_costs"):  # P1R1-REFINE diagnostics (predicted costs per decision)
+                refine = {"refine_rounds": rounds, "decision_costs": solver.decision_costs}
             return {
+                **refine,
                 "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
                 "eval_index": row["eval_index"], "episode_id": row["episode_id"], "start_step": row["start_step"],
                 "success": bool(success), "reason": reason, "actions": actions,
                 "initial_predicate": bool(initial_predicate),
                 "decisions": len(decision_seconds), "decision_seconds": decision_seconds,
                 "wm_cost_calls": int(getattr(cost, "call_count", len(decision_seconds) * (30 if k is None else 1))),
-                "candidates_per_decision": 9000 if k is None else int(k),
+                "candidates_per_decision": 9000 if k is None else int(k) * rounds,
                 "boundary_fraction_max": max((h["boundary_fraction"] for h in history), default=None),
                 "diversity_min": finite_or_none(min((h["mean_coordinate_std"] for h in history), default=None)),
                 "proposal_calls": len(history),
