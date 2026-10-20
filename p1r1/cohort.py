@@ -126,8 +126,10 @@ def build(cohort: str, task: str, out: Path) -> dict:
 def read(cohort: str, task: str, shard: int | None = None) -> list[dict]:
     with spec.manifest_tsv(cohort, task).open() as f:
         rows = [dict(r) for r in csv.DictReader(f, delimiter="\t")]
+    keys = (("eval_index", "shard_index", "reference_index", "attempt") if cohort.startswith("indep") else
+            ("eval_index", "shard_index", "episode_id", "start_step", "source_global_row", "goal_global_row"))
     for r in rows:
-        for k in ("eval_index", "shard_index", "episode_id", "start_step", "source_global_row", "goal_global_row"):
+        for k in keys:
             r[k] = int(r[k])
     return [r for r in rows if shard is None or r["shard_index"] == shard]
 

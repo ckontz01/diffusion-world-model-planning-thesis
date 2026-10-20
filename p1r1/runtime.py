@@ -145,6 +145,18 @@ class Runner:
 
     # ------------------------------------------------------------------ sources
     def source(self, row: dict):
+        if "reference_index" in row:  # P1R1-OOD: independent PushT reference, exact clean start
+            if self.task != "pusht":
+                raise RuntimeError("independent references exist for PushT only")
+            path = spec.INDEP_COLLECTION / row["file"]
+            if sha(path) != row["sha256"]:
+                raise RuntimeError("independent reference hash differs")
+            with np.load(path, allow_pickle=False) as f:
+                initial, states = f["initial_request"].copy(), f["states"].copy()
+            goal = states[spec.INDEP_GOAL_STEP]
+            data = {"state": initial, "proprio": initial[[0, 1, 5, 6]]}
+            target = {"state": goal, "proprio": goal[[0, 1, 5, 6]]}
+            return data, target, None  # goal image: the environment's render of the goal state
         e, s = row["episode_id"], row["start_step"]
         if int(self.h5["ep_offset"][e]) + s != row["source_global_row"] or s + spec.GOAL_OFFSET > int(self.h5["ep_len"][e]):
             raise RuntimeError("source row offset or episode length differs")
@@ -263,7 +275,12 @@ class Runner:
             initial_predicate = endpoint(self.task, initial)
             if self._native_success(native) != initial_predicate:
                 raise RuntimeError("initial native endpoint disagreement")
-            goal = pixels[None, None]
+            if pixels is None:  # P1R1-OOD: rendered from the goal state on separate fresh physics at reset
+                goal = np.asarray(world.infos["goal"]).copy()
+                if goal.dtype != np.uint8 or goal.shape[:2] != (1, 1) or goal.shape[-1] != 3:
+                    raise RuntimeError(f"rendered goal interface differs: {goal.dtype} {goal.shape}")
+            else:
+                goal = pixels[None, None]
             success, reason, actions = False, "budget", 0
             for step in range(spec.BUDGET):
                 decision = step % spec.CADENCE == 0
@@ -296,7 +313,8 @@ class Runner:
             return {
                 **refine,
                 "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
-                "eval_index": row["eval_index"], "episode_id": row["episode_id"], "start_step": row["start_step"],
+                "eval_index": row["eval_index"], "episode_id": row.get("episode_id"),
+                "start_step": row.get("start_step"), "reference_index": row.get("reference_index"),
                 "success": bool(success), "reason": reason, "actions": actions,
                 "initial_predicate": bool(initial_predicate),
                 "decisions": len(decision_seconds), "decision_seconds": decision_seconds,

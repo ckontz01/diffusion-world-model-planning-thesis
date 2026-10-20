@@ -46,6 +46,14 @@ D3_ARMS = ("vp_k300", "gauss_k300")
 # elite mean. random_k300 is the released CEM first round ranked once.
 REFINE_STEPS = 30
 REFINE_ARMS = ("vp_cem", "gauss_tuned_cem", "gmm_cem", "random_k300")
+# Unfamiliar-goal study (P1R1-OOD, docs/p1r1/P1R1-OOD-PROTOCOL.md): PushT goals
+# reached by a different controller from uniform clean starts (independent references).
+INDEP_COLLECTION = REMOTE / "experiments/independent-pusht/final-20260906-4a608e5/collection"
+INDEP_GOAL_STEP = 24  # goal = recorded state after 24 controller actions (main protocol: start + 24)
+OOD_ARMS = (
+    "vp_k1", "vp_k16", "vp_k300", "gauss_k300", "gauss_mean_k1", "gauss_tuned_k300", "gmm_k300",
+    "plain_cem", "random_k300", "vp_cem", "gauss_tuned_cem", "gmm_cem",
+)
 BASE_ARMS.update({
     "vp_cem": dict(family="velocity", K=300, refine_steps=REFINE_STEPS),
     "gmm_cem": dict(family="gmm", K=300, refine_steps=REFINE_STEPS),
@@ -128,9 +136,12 @@ def gmm_checkpoint(task: str, seed: int, modes: int) -> Path:
 def manifest_dir(cohort: str, task: str) -> Path:
     if cohort == "d3":
         return REMOTE / f"manifests/gdp-cem-e11-d3/{task}/job-297834"
+    if cohort in ("indep", "indep_smoke"):
+        return REMOTE / f"manifests/p1r1-indep/{task}"
     return REMOTE / f"manifests/p1r1-{cohort}/{task}"
 
 
 def manifest_tsv(cohort: str, task: str) -> Path:
-    name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv"}[cohort]
+    name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv",
+            "indep": "indep-fresh.tsv", "indep_smoke": "indep-smoke.tsv"}[cohort]
     return manifest_dir(cohort, task) / name
