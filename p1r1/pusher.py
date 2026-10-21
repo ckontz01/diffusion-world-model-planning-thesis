@@ -1,0 +1,66 @@
+"""P1R1-GOALPROP-PUSH: a purposeful scripted pusher for PushT (docs/p1r1/P1R1-GOALPROP-PUSH-PROTOCOL.md).
+
+At the start it draws a target for the T's centre: a uniformly random direction and a distance of
+100 to 200 units from the T's starting centre, kept inside the arena. Each action then moves the
+pusher toward a contact point behind the T as seen from the target, going around the T first when
+the pusher is on the wrong side, and once there pushes straight toward the target. The demonstrator
+always pushes the T toward one fixed pose; this controller pushes it somewhere different in every
+episode and never aims at an orientation. Actions use the native relative convention of the P1R1-OOD
+controller: the commanded displacement divided by 100, clipped to [-1, 1]. No model is used, and the
+only randomness is the target, drawn once from the episode's generator.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+TEE_CENTRE = 45.0   # the T's centre in its body frame: the mean of the bar and stem centroids (scale 30)
+R_CONTACT = 75.0    # contact point: this far behind the T's centre, as seen from the target
+R_AROUND = 110.0    # radius at which the pusher goes around the T
+ALIGN = 0.45        # radians: the pusher counts as behind the T within this angle
+MAX_TURN = 0.6      # radians per action while going around
+ARRIVE = 20.0       # distance to the contact point at which pushing starts
+MOVE = 50.0         # largest commanded displacement per action
+PUSH = 25.0         # commanded advance beyond the contact point per action while pushing
+DONE = 10.0         # the T's centre counts as at the target within this distance
+DISTANCE = (100.0, 200.0)
+LOW, HIGH = 90.0, 422.0  # the target is kept this far inside the 512-unit arena
+
+
+def centre(state) -> np.ndarray:
+    th = float(state[4])
+    return np.asarray(state[2:4], dtype=np.float64) + TEE_CENTRE * np.array([-np.sin(th), np.cos(th)])
+
+
+def plan(state, rng) -> dict:
+    psi = rng.uniform(0.0, 2 * np.pi)
+    d = rng.uniform(*DISTANCE)
+    return {"target": np.clip(centre(state) + d * np.array([np.cos(psi), np.sin(psi)]), LOW, HIGH)}
+
+
+def _limit(step: np.ndarray, n_max: float) -> np.ndarray:
+    n = float(np.linalg.norm(step))
+    return step * (n_max / n) if n > n_max else step
+
+
+def action(state, p: dict) -> np.ndarray:
+    pusher = np.asarray(state[:2], dtype=np.float64)
+    c = centre(state)
+    to_target = p["target"] - c
+    dist = float(np.linalg.norm(to_target))
+    if dist < DONE:
+        return np.zeros(2, dtype=np.float32)
+    u = to_target / dist
+    rel = pusher - c
+    behind = np.arctan2(-u[1], -u[0])
+    now = np.arctan2(rel[1], rel[0])
+    diff = (behind - now + np.pi) % (2 * np.pi) - np.pi
+    if abs(diff) > ALIGN:  # go around the T toward the side opposite the target
+        a = now + float(np.clip(diff, -MAX_TURN, MAX_TURN))
+        step = _limit(c + R_AROUND * np.array([np.cos(a), np.sin(a)]) - pusher, MOVE)
+    else:
+        contact = c - R_CONTACT * u
+        if np.linalg.norm(contact - pusher) > ARRIVE:
+            step = _limit(contact - pusher, MOVE)
+        else:  # push straight toward the target through the contact point
+            step = _limit(contact + PUSH * u - pusher, MOVE)
+    return np.clip(step / 100.0, -1.0, 1.0).astype(np.float32)

@@ -195,7 +195,9 @@ class Runner:
             raise RuntimeError("goal row differs from start+24")
         data = {k: np.asarray(self.group[k][row["source_global_row"]]) for k in KEYS[self.task]}
         if "goal_step" in row:  # P1R1-GOALPROP: confirmation start, goal from the P1R1-OOD controller
-            path = spec.GOALPROP_ROOT / "references" / row["file"]
+            # (P1R1-GOALPROP-PUSH: from the scripted pusher, manifest column controller = push)
+            root = spec.GOALPROP_PUSH_ROOT if row.get("controller") == "push" else spec.GOALPROP_ROOT
+            path = root / "references" / row["file"]
             if self.task != "pusht" or sha(path) != row["sha256"]:
                 raise RuntimeError("goal-property reference differs")
             with np.load(path, allow_pickle=False) as f:
@@ -357,6 +359,7 @@ class Runner:
                 **({"goal_source": "render"} if goal_source == "render" else {}),
                 **({"outline": "dataset"} if outline == "dataset" else {}),
                 **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
+                **({"controller": row["controller"]} if "controller" in row else {}),
                 "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
                 "eval_index": row["eval_index"], "episode_id": row.get("episode_id"),
                 "start_step": row.get("start_step"), "reference_index": row.get("reference_index"),

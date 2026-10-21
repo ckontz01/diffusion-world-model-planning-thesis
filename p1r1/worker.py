@@ -36,7 +36,7 @@ def done_keys(path: Path) -> set:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24"), required=True)
+    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24", "gpp"), required=True)
     p.add_argument("--task", choices=spec.TASKS, required=True)
     p.add_argument("--seed", type=int, choices=spec.SEEDS, required=True)
     p.add_argument("--shard", type=int, required=True)
@@ -50,7 +50,7 @@ def main() -> None:
     a = p.parse_args()
     if a.goal_source == "render" and (a.task not in ("pusht", "reacher") or a.cohort != "p4"):
         raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts only")
-    if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24")):
+    if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24", "gpp")):
         # P1R1-OUTLINE (confirmation starts, dataset goal frames), P1R1-OUTLINE-OOD (unfamiliar
         # references) and P1R1-OUTLINE-GOALPROP (the goal-property cohorts, and the confirmation
         # starts with rendered goals); rendered goal images come from the same corrected environment
