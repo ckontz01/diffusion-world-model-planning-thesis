@@ -4,11 +4,16 @@
 For every PushT confirmation start, compare the environment's render of the goal state (the
 unfamiliar-goal cohort's goal path) with the dataset goal frame the planners were given, and the
 rendered start with the dataset start frame. No planning is run and no outcome is read.
+
+With --outline dataset this is P1R1-OUTLINE step 1 (docs/p1r1/P1R1-OUTLINE-PROTOCOL.md):
+the same comparison with the corrected renderer, and the rule that gates step 2. The job exits
+with status 3 when the rule fails, so step 2 jobs submitted with afterok never start.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +21,10 @@ import torch
 
 from p1r1 import cohort as cohorts
 from p1r1 import spec
+
+# P1R1-RENDER step 1 (docs/p1r1/p1r1-outcomes/render-check.json): median latent distance
+# between the original start renders and the dataset start frames.
+ORIGINAL_START_MEDIAN = 14.153427271806656
 
 
 def pixel_stats(a: np.ndarray, b: np.ndarray) -> dict:
@@ -39,12 +48,19 @@ def main() -> None:
     p.add_argument("--examples", type=int, default=6)
     p.add_argument("--task", choices=("pusht", "reacher"), default="pusht")
     p.add_argument("--device", default="cpu", help="Reacher renders through EGL, so it runs as a GPU job")
+    p.add_argument("--outline", choices=("native", "dataset"), default="native",
+                   help="P1R1-OUTLINE step 1: render with the target outline where the dataset frames show it")
+    p.add_argument("--limit", type=int, default=None, help="development smoke: first N starts only")
     a = p.parse_args()
     from PIL import Image
     from torchvision import tv_tensors
 
     from dtv_success_cost_r4.native import environment
     from p1r1.runtime import Runner
+    if a.outline == "dataset":
+        if a.task != "pusht":
+            raise SystemExit("P1R1-OUTLINE covers PushT only")
+        from p1r1.outline import environment
 
     seed = spec.SEEDS[0]
     runner = Runner(a.task, seed, [], device=a.device)
@@ -63,6 +79,8 @@ def main() -> None:
     rows = cohorts.read("p4", a.task)
     if len(rows) != spec.P4_PER_TASK:
         raise RuntimeError("confirmation cohort size differs")
+    if a.limit is not None:
+        rows = rows[: a.limit]
     a.output.mkdir(parents=True, exist_ok=False)
     records, shapes = [], set()
     with torch.inference_mode():
@@ -94,10 +112,13 @@ def main() -> None:
             })
             if len(records) <= a.examples:
                 size = goal_render.shape[:2][::-1]
-                panels = [np.asarray(Image.fromarray(goal_data).resize(size)), goal_render,
-                          np.clip(np.abs(goal_render.astype(np.int16) - np.asarray(Image.fromarray(goal_data).resize(size),
-                                                                                   dtype=np.int16)) * 4, 0, 255).astype(np.uint8)]
-                Image.fromarray(np.concatenate(panels, axis=1)).save(a.output / f"goal-{row['eval_index']:03d}.png")
+                for name, render, frame in (("goal", goal_render, goal_data), ("start", start_render, start_data)):
+                    if name == "start" and a.outline == "native":
+                        continue  # P1R1-RENDER saved goal panels only
+                    frame = np.asarray(Image.fromarray(frame).resize(size))
+                    panels = [frame, render, np.clip(np.abs(render.astype(np.int16) - frame.astype(np.int16)) * 4,
+                                                     0, 255).astype(np.uint8)]
+                    Image.fromarray(np.concatenate(panels, axis=1)).save(a.output / f"{name}-{row['eval_index']:03d}.png")
     with (a.output / "per-start.jsonl").open("x") as f:
         for r in records:
             f.write(json.dumps(r, sort_keys=True) + "\n")
@@ -122,9 +143,21 @@ def main() -> None:
                                                              for r in records])),
     }
     out["step2_required"] = out["goal_identical"] != len(records)
+    passes = True
+    if a.outline == "dataset":
+        # P1R1-OUTLINE step 1 rule: the corrected start renders' median latent distance to the dataset
+        # start frames is at most a quarter of the original renders' (P1R1-RENDER step 1).
+        reference = ORIGINAL_START_MEDIAN
+        median = out["latent"]["latent_start_render_vs_data"]["p50"]
+        passes = median <= reference / 4
+        out.update(study="P1R1-OUTLINE step 1", outline="dataset", step2_required=None,
+                   outline_rule={"median_latent_start_render_vs_data": median, "original_median": reference,
+                                 "threshold": reference / 4, "passes": bool(passes)})
     (a.output / "render-check.json").write_text(json.dumps(out, indent=1, sort_keys=True))
     print(json.dumps(out, indent=1, sort_keys=True))
     runner.close()
+    if not passes:
+        sys.exit(3)
 
 
 if __name__ == "__main__":

@@ -275,9 +275,11 @@ class Runner:
         return solver, sampler, cost
 
     # ------------------------------------------------------------------ episode
-    def run(self, arm: str, row: dict, cohort: str, goal_source: str = "dataset") -> dict:
+    def run(self, arm: str, row: dict, cohort: str, goal_source: str = "dataset", outline: str = "native") -> dict:
         from dtv_success_cost.episode import success as endpoint
         from dtv_success_cost_r4.native import environment  # the executed DTV-EFF1 lineage (R4)
+        if outline == "dataset":  # P1R1-OUTLINE: PushT renders draw the target outline where the dataset does
+            from p1r1.outline import environment
 
         swm = self.swm
         seeds = spec.episode_seeds(self.task, self.seed, row["eval_index"], spec.seed_cohort(cohort))
@@ -353,6 +355,7 @@ class Runner:
             return {
                 **refine,
                 **({"goal_source": "render"} if goal_source == "render" else {}),
+                **({"outline": "dataset"} if outline == "dataset" else {}),
                 **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
                 "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
                 "eval_index": row["eval_index"], "episode_id": row.get("episode_id"),
