@@ -25,6 +25,7 @@ DONE = 10.0         # the T's centre counts as at the target within this distanc
 SPREAD = np.pi / 3  # push direction: within this angle of the line from the pusher through the T's centre
 DISTANCE = (100.0, 200.0)
 LOW, HIGH = 90.0, 422.0  # the target is kept this far inside the 512-unit arena
+INSIDE = (25.0, 487.0)   # commanded pusher positions stay inside the walls (amendment 1)
 
 
 def centre(state) -> np.ndarray:
@@ -66,4 +67,5 @@ def action(state, p: dict) -> np.ndarray:
         else:  # advance along the push line through the T's centre; contact happens wherever the T's face is
             lateral = (c - pusher) - float((c - pusher) @ u) * u
             step = _limit(PUSH * u + lateral, MOVE)
+    step = np.clip(pusher + step, *INSIDE) - pusher  # amendment 1: never command the pusher outside the arena
     return np.clip(step / 100.0, -1.0, 1.0).astype(np.float32)

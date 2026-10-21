@@ -90,7 +90,7 @@ def calibrate(out: Path, n: int = 200) -> dict:
     summary = {"study": "P1R1-GOALPROP-PUSH calibration (training-set starts, state statistics only)",
                "controller": {k: getattr(pusher, k) for k in ("TEE_CENTRE", "R_CONTACT", "R_AROUND", "ALIGN", "MAX_TURN",
                                                               "ARRIVE", "MOVE", "PUSH", "DONE", "SPREAD", "DISTANCE",
-                                                              "LOW", "HIGH")},
+                                                              "LOW", "HIGH", "INSIDE")},
                "starts": len(rows), "rejected": rejected, "familiar_median_success_metric_distance": float(np.median(fam)),
                "by_k": by_k, "goal_step_rule_on_these_starts": rule_k, "models_called": False}
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -131,7 +131,7 @@ def build(root: Path) -> dict:
             if reason is None:
                 break
         else:
-            raise RuntimeError(f"start {i}: no valid reference in {MAX_ATTEMPTS} attempts")
+            raise RuntimeError(f"start {i}: no valid reference in {MAX_ATTEMPTS} attempts (last: {reason})")
         f = refs / f"reference-{i:04d}.npz"
         np.savez(f, states=states, actions=actions, target=tgt, seed=np.int64(seed), attempt=np.int64(attempt))
         read_only(f)
