@@ -68,8 +68,9 @@ def dataset():
 def calibrate(out: Path, n: int = 200) -> dict:
     offset, length, state = dataset()
     p4 = {r["episode_id"] for r in cohorts.read("p4", "pusht")}
-    episodes = [e for e in range(len(offset)) if e not in p4 and length[e] >= 10 + spec.GOAL_OFFSET][:n]
-    rows = [int(offset[e]) + 10 for e in episodes]
+    episodes = [e for e in range(len(offset)) if e not in p4 and length[e] > spec.GOAL_OFFSET][:n]
+    pick = np.random.default_rng(spec.derived("p1r1-goalprop-push|calibration-starts"))
+    rows = [int(offset[e]) + int(pick.integers(0, length[e] - spec.GOAL_OFFSET + 1)) for e in episodes]
     fam = np.linalg.norm(state[[r + spec.GOAL_OFFSET - 1 for r in rows], :4].astype(np.float64)
                          - state[rows, :4].astype(np.float64), axis=1)
     env = make_env()
@@ -88,7 +89,8 @@ def calibrate(out: Path, n: int = 200) -> dict:
     rule_k = min(CANDIDATES, key=lambda c: (abs(medians[c] - float(np.median(fam))), -c))
     summary = {"study": "P1R1-GOALPROP-PUSH calibration (training-set starts, state statistics only)",
                "controller": {k: getattr(pusher, k) for k in ("TEE_CENTRE", "R_CONTACT", "R_AROUND", "ALIGN", "MAX_TURN",
-                                                              "ARRIVE", "MOVE", "PUSH", "DONE", "DISTANCE", "LOW", "HIGH")},
+                                                              "ARRIVE", "MOVE", "PUSH", "DONE", "SPREAD", "DISTANCE",
+                                                              "LOW", "HIGH")},
                "starts": len(rows), "rejected": rejected, "familiar_median_success_metric_distance": float(np.median(fam)),
                "by_k": by_k, "goal_step_rule_on_these_starts": rule_k, "models_called": False}
     out.parent.mkdir(parents=True, exist_ok=True)

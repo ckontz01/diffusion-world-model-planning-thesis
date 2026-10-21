@@ -1,11 +1,11 @@
 """P1R1-GOALPROP-PUSH: a purposeful scripted pusher for PushT (docs/p1r1/P1R1-GOALPROP-PUSH-PROTOCOL.md).
 
-At the start it draws a target for the T's centre: a uniformly random direction and a distance of
-100 to 200 units from the T's starting centre, kept inside the arena. Each action then moves the
-pusher toward a contact point behind the T as seen from the target, going around the T first when
-the pusher is on the wrong side, and once there pushes straight toward the target. The demonstrator
-always pushes the T toward one fixed pose; this controller pushes it somewhere different in every
-episode and never aims at an orientation. Actions use the native relative convention of the P1R1-OOD
+At the start it draws a target for the T's centre: a direction within 60 degrees either side of the
+line from the pusher through the T's centre, and a distance of 100 to 200 units, kept inside the
+arena. Each action then moves the pusher toward a contact point behind the T as seen from the target,
+going around the T first when the pusher is on the wrong side, and once there pushes straight toward
+the target. The demonstrator always pushes the T toward one fixed pose; this controller pushes it
+somewhere different in every episode and never aims at an orientation. Actions use the native relative convention of the P1R1-OOD
 controller: the commanded displacement divided by 100, clipped to [-1, 1]. No model is used, and the
 only randomness is the target, drawn once from the episode's generator.
 """
@@ -18,10 +18,11 @@ R_CONTACT = 75.0    # contact point: this far behind the T's centre, as seen fro
 R_AROUND = 110.0    # radius at which the pusher goes around the T
 ALIGN = 0.45        # radians: the pusher counts as behind the T within this angle
 MAX_TURN = 0.6      # radians per action while going around
-ARRIVE = 20.0       # distance to the contact point at which pushing starts
-MOVE = 50.0         # largest commanded displacement per action
-PUSH = 25.0         # commanded advance beyond the contact point per action while pushing
+ARRIVE = 15.0       # distance to the contact point at which pushing starts
+MOVE = 30.0         # largest commanded displacement per action
+PUSH = 12.0         # commanded advance beyond the contact point per action while pushing
 DONE = 10.0         # the T's centre counts as at the target within this distance
+SPREAD = np.pi / 3  # push direction: within this angle of the line from the pusher through the T's centre
 DISTANCE = (100.0, 200.0)
 LOW, HIGH = 90.0, 422.0  # the target is kept this far inside the 512-unit arena
 
@@ -32,7 +33,8 @@ def centre(state) -> np.ndarray:
 
 
 def plan(state, rng) -> dict:
-    psi = rng.uniform(0.0, 2 * np.pi)
+    ahead = centre(state) - np.asarray(state[:2], dtype=np.float64)
+    psi = float(np.arctan2(ahead[1], ahead[0])) + rng.uniform(-SPREAD, SPREAD)
     d = rng.uniform(*DISTANCE)
     return {"target": np.clip(centre(state) + d * np.array([np.cos(psi), np.sin(psi)]), LOW, HIGH)}
 
