@@ -127,6 +127,8 @@ def read(cohort: str, task: str, shard: int | None = None) -> list[dict]:
     with spec.manifest_tsv(cohort, task).open() as f:
         rows = [dict(r) for r in csv.DictReader(f, delimiter="\t")]
     keys = (("eval_index", "shard_index", "reference_index", "attempt") if cohort.startswith("indep") else
+            ("eval_index", "shard_index", "episode_id", "start_step", "source_global_row", "goal_global_row",
+             "goal_step", "attempt") if cohort in spec.GOALPROP_COHORTS else
             ("eval_index", "shard_index", "episode_id", "start_step", "source_global_row", "goal_global_row"))
     for r in rows:
         for k in keys:

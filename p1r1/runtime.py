@@ -194,6 +194,13 @@ class Runner:
         if row["goal_global_row"] != row["source_global_row"] + spec.GOAL_OFFSET - 1:
             raise RuntimeError("goal row differs from start+24")
         data = {k: np.asarray(self.group[k][row["source_global_row"]]) for k in KEYS[self.task]}
+        if "goal_step" in row:  # P1R1-GOALPROP: confirmation start, goal from the P1R1-OOD controller
+            path = spec.GOALPROP_ROOT / "references" / row["file"]
+            if self.task != "pusht" or sha(path) != row["sha256"]:
+                raise RuntimeError("goal-property reference differs")
+            with np.load(path, allow_pickle=False) as f:
+                goal = f["states"][row["goal_step"]].copy()
+            return data, {"state": goal, "proprio": goal[[0, 1, 5, 6]]}, None  # goal image: the render
         target = {k: np.asarray(self.group[k][row["goal_global_row"]]) for k in KEYS[self.task]}
         pixels = np.asarray(self.group["pixels"][row["goal_global_row"]])
         if pixels.dtype != np.uint8 or pixels.ndim != 3 or pixels.shape[-1] != 3:
@@ -273,7 +280,7 @@ class Runner:
         from dtv_success_cost_r4.native import environment  # the executed DTV-EFF1 lineage (R4)
 
         swm = self.swm
-        seeds = spec.episode_seeds(self.task, self.seed, row["eval_index"], cohort)
+        seeds = spec.episode_seeds(self.task, self.seed, row["eval_index"], spec.seed_cohort(cohort))
         data, target, pixels = self.source(row)
         began = time.perf_counter()
         np.random.seed(seeds["environment"])
@@ -346,6 +353,7 @@ class Runner:
             return {
                 **refine,
                 **({"goal_source": "render"} if goal_source == "render" else {}),
+                **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
                 "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
                 "eval_index": row["eval_index"], "episode_id": row.get("episode_id"),
                 "start_step": row.get("start_step"), "reference_index": row.get("reference_index"),

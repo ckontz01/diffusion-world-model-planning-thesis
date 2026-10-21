@@ -1,0 +1,165 @@
+{
+ "cells": {
+  "F": {
+   "already_solved_fraction": 0.0025,
+   "block_displacement": {
+    "p10": 0.0,
+    "p25": 5.34,
+    "p50": 22.49,
+    "p75": 62.01,
+    "p90": 96.53
+   },
+   "block_rotation_deg": {
+    "p10": 0.0,
+    "p25": 2.35,
+    "p50": 9.65,
+    "p75": 34.35,
+    "p90": 62.13
+   },
+   "n": 400,
+   "pusher_displacement": {
+    "p10": 59.25,
+    "p25": 89.71,
+    "p50": 120.44,
+    "p75": 169.94,
+    "p90": 210.85
+   },
+   "success_metric_distance": {
+    "p10": 69.56,
+    "p25": 96.32,
+    "p50": 134.41,
+    "p75": 179.54,
+    "p90": 224.79
+   }
+  },
+  "M24": {
+   "already_solved_fraction": 0.0025,
+   "block_displacement": {
+    "p10": 7.23,
+    "p25": 28.94,
+    "p50": 61.42,
+    "p75": 108.67,
+    "p90": 148.81
+   },
+   "block_rotation_deg": {
+    "p10": 1.22,
+    "p25": 6.18,
+    "p50": 16.7,
+    "p75": 36.19,
+    "p90": 54.44
+   },
+   "n": 400,
+   "pusher_displacement": {
+    "p10": 51.91,
+    "p25": 81.45,
+    "p50": 124.25,
+    "p75": 178.1,
+    "p90": 226.68
+   },
+   "success_metric_distance": {
+    "p10": 65.57,
+    "p25": 98.36,
+    "p50": 145.03,
+    "p75": 206.36,
+    "p90": 263.91
+   }
+  },
+  "Mk": {
+   "already_solved_fraction": 0.005,
+   "block_displacement": {
+    "p10": 0.0,
+    "p25": 12.54,
+    "p50": 41.34,
+    "p75": 71.25,
+    "p90": 106.13
+   },
+   "block_rotation_deg": {
+    "p10": 0.0,
+    "p25": 3.77,
+    "p50": 13.29,
+    "p75": 29.44,
+    "p90": 45.14
+   },
+   "n": 400,
+   "pusher_displacement": {
+    "p10": 41.62,
+    "p25": 66.25,
+    "p50": 112.1,
+    "p75": 148.43,
+    "p90": 192.51
+   },
+   "success_metric_distance": {
+    "p10": 48.66,
+    "p25": 80.91,
+    "p50": 123.8,
+    "p75": 168.07,
+    "p90": 210.94
+   }
+  },
+  "U": {
+   "already_solved_fraction": 0.0025,
+   "block_displacement": {
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 23.93,
+    "p75": 58.81,
+    "p90": 99.31
+   },
+   "block_rotation_deg": {
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 7.99,
+    "p75": 23.02,
+    "p90": 42.32
+   },
+   "n": 400,
+   "pusher_displacement": {
+    "p10": 70.56,
+    "p25": 123.18,
+    "p50": 193.36,
+    "p75": 252.68,
+    "p90": 313.3
+   },
+   "success_metric_distance": {
+    "p10": 80.56,
+    "p25": 128.28,
+    "p50": 199.83,
+    "p75": 260.87,
+    "p90": 319.52
+   }
+  }
+ },
+ "familiar_median_success_metric_distance": 134.4057667543981,
+ "goal_step_k": 16,
+ "manifests": {
+  "cohorts": {
+   "gp24": {
+    "goal_step": 24,
+    "rows": 400,
+    "tsv_sha256": "d58656de33bf9e2d89c41c855e26d1363b2eee7fc6c6f64b7240861f5e022eb7"
+   },
+   "gpk": {
+    "goal_step": 16,
+    "rows": 400,
+    "tsv_sha256": "e23f5f47abc36899fb448239875b6d60d716ca6e286e6df172365c87bc840c67"
+   }
+  },
+  "goal_step_k": 16,
+  "references_json_sha256": "70b2236a916af06c993579225364d956d896102ec47f3ca453ca641ecb57e9cb"
+ },
+ "models_called": false,
+ "pilot_median_by_k": {
+  "12": 106.14013472675377,
+  "16": 123.99187707003321,
+  "20": 144.99248764826976,
+  "24": 163.09123485464917,
+  "4": 55.65119732667865,
+  "8": 83.01436480283898
+ },
+ "pilot_rollouts": 389,
+ "references": 400,
+ "rejected_attempts": 8,
+ "replay_validated": 400,
+ "starts_match_confirmation": 400,
+ "study": "P1R1-GOALPROP references"
+}
