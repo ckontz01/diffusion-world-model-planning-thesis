@@ -45,9 +45,13 @@ def main() -> None:
     p.add_argument("--output-root", type=Path, default=spec.REMOTE / "results/p1r1")
     p.add_argument("--goal-source", choices=("dataset", "render"), default="dataset",
                    help="P1R1-RENDER: 'render' replaces the dataset goal frame by the environment's render of the goal state")
+    p.add_argument("--outline", choices=("native", "dataset"), default="native",
+                   help="P1R1-OUTLINE: 'dataset' draws the PushT target outline where the dataset frames show it")
     a = p.parse_args()
     if a.goal_source == "render" and (a.task not in ("pusht", "reacher") or a.cohort != "p4"):
         raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts only")
+    if a.outline == "dataset" and (a.task != "pusht" or a.cohort != "p4" or a.goal_source != "dataset"):
+        raise SystemExit("P1R1-OUTLINE covers the PushT confirmation cohort with dataset goal frames only")
     arms = [x for x in a.arms.split(",") if x]
     out = a.output_root / a.cohort / a.task / f"seed-{a.seed}" / f"shard-{a.shard}"
     out.mkdir(parents=True, exist_ok=True)
@@ -71,14 +75,14 @@ def main() -> None:
     t0 = time.perf_counter()
     runner = Runner(a.task, a.seed, arms)
     setup = time.perf_counter() - t0
-    record = dict(runner.record, setup_seconds=setup, gpu=torch.cuda.get_device_name(0), host=platform.node(),
+    record = dict(runner.record, outline=a.outline, setup_seconds=setup, gpu=torch.cuda.get_device_name(0), host=platform.node(),
                   python=platform.python_version(), torch=torch.__version__,
                   slurm_job_id=os.environ.get("SLURM_JOB_ID"), started=time.time())
     with (out / f"job-{os.environ.get('SLURM_JOB_ID', 'local')}.json").open("w") as f:
         json.dump(record, f, indent=1, sort_keys=True)
     with torch.inference_mode(), episodes.open("a") as f:
         for r, arm in todo:
-            result = runner.run(arm, r, a.cohort, goal_source=a.goal_source)
+            result = runner.run(arm, r, a.cohort, goal_source=a.goal_source, outline=a.outline)
             result["gpu"] = record["gpu"]
             f.write(json.dumps(result, sort_keys=True, allow_nan=False) + "\n")
             f.flush()
