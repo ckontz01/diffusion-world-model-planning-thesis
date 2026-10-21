@@ -60,8 +60,32 @@ def pusht(group, h5) -> dict:
     for r in cohorts.read("indep", "pusht"):
         with np.load(spec.indep_collection("pusht") / r["file"], allow_pickle=False) as f:
             unfamiliar.append(f["states"][spec.INDEP_GOAL_STEP].copy())
+    counts = covered(np.asarray(unfamiliar))
     return {"training_frames": int(len(train)), "familiar": summary(covered(familiar)),
-            "unfamiliar": summary(covered(np.asarray(unfamiliar)))}
+            "unfamiliar": summary(counts), "unfamiliar_counts": counts,
+            "unfamiliar_by_coverage": by_coverage(np.asarray(counts) > 0)}
+
+
+def by_coverage(covered_mask: np.ndarray, draws: int = 10_000) -> dict:
+    """PushT unfamiliar-goal outcomes split by whether a training frame reaches the goal."""
+    from p1r1.analyze import load, table
+
+    tab, starts = table(load(spec.REMOTE / "results/p1r1-ood", "indep"))
+    if starts[("vp_k300", "pusht")] != list(range(len(covered_mask))):
+        raise RuntimeError("unexpected start order")
+    rng = np.random.default_rng(2026102102)
+    out = {}
+    for label, mask in (("covered", covered_mask), ("uncovered", ~covered_mask)):
+        per = {arm: tab[arm]["pusht"][mask].mean(axis=1) * 100.0 for arm in tab}
+        res = {"starts": int(mask.sum()), "success_percent": {arm: float(v.mean()) for arm, v in per.items()}}
+        for x, y in (("vp_k300", "plain_cem"), ("vp_k300", "vp_k1"), ("vp_k300", "gauss_tuned_k300"),
+                     ("gauss_tuned_k300", "gauss_k300")):
+            d = per[x] - per[y]
+            boot = d[rng.integers(0, len(d), size=(draws, len(d)))].mean(axis=1)
+            res[f"{x} - {y}"] = {"difference_pp": float(d.mean()),
+                                 "ci95": [float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))]}
+        out[label] = res
+    return out
 
 
 def reacher(group, h5) -> dict:
