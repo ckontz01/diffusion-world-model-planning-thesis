@@ -50,8 +50,10 @@ def main() -> None:
     a = p.parse_args()
     if a.goal_source == "render" and (a.task not in ("pusht", "reacher") or a.cohort != "p4"):
         raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts only")
-    if a.outline == "dataset" and (a.task != "pusht" or a.cohort != "p4" or a.goal_source != "dataset"):
-        raise SystemExit("P1R1-OUTLINE covers the PushT confirmation cohort with dataset goal frames only")
+    if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep") or a.goal_source != "dataset"):
+        # P1R1-OUTLINE (confirmation starts, dataset goal frames) and P1R1-OUTLINE-OOD (unfamiliar
+        # references, whose goal images are renders of the goal state by the same environment)
+        raise SystemExit("the outline correction covers the PushT confirmation and unfamiliar cohorts only")
     arms = [x for x in a.arms.split(",") if x]
     out = a.output_root / a.cohort / a.task / f"seed-{a.seed}" / f"shard-{a.shard}"
     out.mkdir(parents=True, exist_ok=True)
