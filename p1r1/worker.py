@@ -36,7 +36,7 @@ def done_keys(path: Path) -> set:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke"), required=True)
+    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24"), required=True)
     p.add_argument("--task", choices=spec.TASKS, required=True)
     p.add_argument("--seed", type=int, choices=spec.SEEDS, required=True)
     p.add_argument("--shard", type=int, required=True)
