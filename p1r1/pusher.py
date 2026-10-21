@@ -18,7 +18,7 @@ R_CONTACT = 75.0    # contact point: this far behind the T's centre, as seen fro
 R_AROUND = 110.0    # radius at which the pusher goes around the T
 ALIGN = 0.45        # radians: the pusher counts as behind the T within this angle
 MAX_TURN = 0.6      # radians per action while going around
-ARRIVE = 15.0       # distance to the contact point at which pushing starts
+ARRIVE = 15.0       # margin behind the contact point within which pushing starts
 MOVE = 30.0         # largest commanded displacement per action
 PUSH = 12.0         # commanded advance beyond the contact point per action while pushing
 DONE = 10.0         # the T's centre counts as at the target within this distance
@@ -60,9 +60,10 @@ def action(state, p: dict) -> np.ndarray:
         a = now + float(np.clip(diff, -MAX_TURN, MAX_TURN))
         step = _limit(c + R_AROUND * np.array([np.cos(a), np.sin(a)]) - pusher, MOVE)
     else:
-        contact = c - R_CONTACT * u
-        if np.linalg.norm(contact - pusher) > ARRIVE:
-            step = _limit(contact - pusher, MOVE)
-        else:  # push straight toward the target through the contact point
-            step = _limit(contact + PUSH * u - pusher, MOVE)
+        along = float((pusher - c) @ u)  # negative: behind the T's centre
+        if along < -(R_CONTACT + ARRIVE):  # still well behind the contact point: close in
+            step = _limit(c - R_CONTACT * u - pusher, MOVE)
+        else:  # advance along the push line through the T's centre; contact happens wherever the T's face is
+            lateral = (c - pusher) - float((c - pusher) @ u) * u
+            step = _limit(PUSH * u + lateral, MOVE)
     return np.clip(step / 100.0, -1.0, 1.0).astype(np.float32)
