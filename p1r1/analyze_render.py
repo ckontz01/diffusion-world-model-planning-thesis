@@ -52,14 +52,18 @@ def main() -> None:
     p.add_argument("--p4-root", type=Path, default=spec.REMOTE / "results/p1r1")
     p.add_argument("--ood-analysis", type=Path, default=spec.REMOTE / "results/p1r1-ood/analysis/ood-analysis.json")
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--task", choices=("pusht", "reacher"), default="pusht",
+                   help="the Reacher goal-image control of P1R1-OOD-REACHER")
     a = p.parse_args()
+    TASK[:] = [a.task]
+    t = a.task
     arms = sorted(spec.RENDER_ARMS)
     render = load(a.render_root, "p4")
-    if sorted({r["arm"] for r in render}) != arms or {r["task"] for r in render} != {"pusht"}:
+    if sorted({r["arm"] for r in render}) != arms or {r["task"] for r in render} != {t}:
         raise RuntimeError("unexpected arms or tasks in the render output")
     if any(r.get("goal_source") != "render" for r in render):
         raise RuntimeError("an episode did not use the rendered goal")
-    base = [r for r in load(a.p4_root, "p4") if r["task"] == "pusht" and r["arm"] in arms]
+    base = [r for r in load(a.p4_root, "p4") if r["task"] == t and r["arm"] in arms]
     index = {(r["arm"], r["seed"], r["eval_index"]): r for r in base}
     if len(index) != len(base) or len(render) != len(base):
         raise RuntimeError("render and confirmation grids differ")
@@ -70,18 +74,18 @@ def main() -> None:
             raise RuntimeError(f"pairing check failed: {r['arm']} seed {r['seed']} start {r['eval_index']}")
     tab_r, starts_r = table(render)
     tab_d, starts_d = table(base)
-    if any(starts_r[(arm, "pusht")] != starts_d[(arm, "pusht")] for arm in arms):
+    if any(starts_r[(arm, t)] != starts_d[(arm, t)] for arm in arms):
         raise RuntimeError("arms not paired on identical starts")
-    rates = {arm: {"rendered_goal": float(tab_r[arm]["pusht"].mean() * 100),
-                   "dataset_goal": float(tab_d[arm]["pusht"].mean() * 100)} for arm in arms}
+    rates = {arm: {"rendered_goal": float(tab_r[arm][t].mean() * 100),
+                   "dataset_goal": float(tab_d[arm][t].mean() * 100)} for arm in arms}
     effects = {arm: two_sided(tab_r[arm], tab_d[arm]) for arm in arms}
     holm(effects)
     contrasts, changes = {}, {}
     for x, y in CONTRASTS:
         k = f"{x} - {y}"
         contrasts[k] = {"rendered_goal": two_sided(tab_r[x], tab_r[y]), "dataset_goal": two_sided(tab_d[x], tab_d[y])}
-        changes[k] = two_sided({"pusht": tab_r[x]["pusht"] - tab_r[y]["pusht"]},
-                               {"pusht": tab_d[x]["pusht"] - tab_d[y]["pusht"]})
+        changes[k] = two_sided({t: tab_r[x][t] - tab_r[y][t]},
+                               {t: tab_d[x][t] - tab_d[y][t]})
     holm(changes)
     ood = None
     if a.ood_analysis.exists():  # descriptive comparison only
@@ -92,8 +96,8 @@ def main() -> None:
                "contrasts_on_unfamiliar_goals": {k: {kk: o["contrasts"][k][kk] for kk in ("difference_pp", "ci95", "reading")}
                                                  for k in contrasts}}
     result = {
-        "study": "P1R1-RENDER", "cohort": "p4", "task": "pusht", "episodes": len(render),
-        "starts": len(starts_r[(arms[0], "pusht")]), "success_percent": rates, "render_effect": effects,
+        "study": "P1R1-RENDER" if t == "pusht" else "P1R1-RENDER-REACHER", "cohort": "p4", "task": t, "episodes": len(render),
+        "starts": len(starts_r[(arms[0], t)]), "success_percent": rates, "render_effect": effects,
         "contrasts": contrasts, "contrast_change": changes, "unfamiliar_goal_comparison": ood,
         "bootstrap": {"draws": BOOTSTRAP, "seed": BOOT_SEED, "unit": "start (3 blocks averaged)"},
         "equivalence_margin_pp": EQUIVALENCE_MARGIN,

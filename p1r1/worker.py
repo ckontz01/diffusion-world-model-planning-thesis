@@ -46,8 +46,8 @@ def main() -> None:
     p.add_argument("--goal-source", choices=("dataset", "render"), default="dataset",
                    help="P1R1-RENDER: 'render' replaces the dataset goal frame by the environment's render of the goal state")
     a = p.parse_args()
-    if a.goal_source == "render" and (a.task != "pusht" or a.cohort != "p4"):
-        raise SystemExit("P1R1-RENDER covers the PushT confirmation cohort only")
+    if a.goal_source == "render" and (a.task not in ("pusht", "reacher") or a.cohort != "p4"):
+        raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts only")
     arms = [x for x in a.arms.split(",") if x]
     out = a.output_root / a.cohort / a.task / f"seed-{a.seed}" / f"shard-{a.shard}"
     out.mkdir(parents=True, exist_ok=True)

@@ -52,7 +52,7 @@ def two_sided(x, y, tab) -> dict:
 
 
 def per_start(tab, x, y):
-    return (tab[x]["pusht"].mean(axis=1) - tab[y]["pusht"].mean(axis=1)) * 100.0
+    return (tab[x][TASK[0]].mean(axis=1) - tab[y][TASK[0]].mean(axis=1)) * 100.0
 
 
 def shift(tab_ood, tab_id, x, y, rng_seed=BOOT_SEED) -> dict:
@@ -74,21 +74,25 @@ def main() -> None:
     p.add_argument("--p4-root", type=Path, default=spec.REMOTE / "results/p1r1")
     p.add_argument("--refine-root", type=Path, default=spec.REMOTE / "results/p1r1-refine")
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--task", choices=("pusht", "reacher"), default="pusht",
+                   help="P1R1-OOD-REACHER: the same analysis on the Reacher references")
     a = p.parse_args()
+    TASK[:] = [a.task]
+    t = a.task
     rows = load(a.ood_root, "indep")
-    if {r["arm"] for r in rows} != set(spec.OOD_ARMS) or {r["task"] for r in rows} != {"pusht"}:
+    if {r["arm"] for r in rows} != set(spec.OOD_ARMS) or {r["task"] for r in rows} != {t}:
         raise RuntimeError("unexpected arms or tasks in the OOD output")
     tab, starts = table(rows)
     base = [r for r in load(a.p4_root, "p4") + load(a.refine_root, "p4")
-            if r["task"] == "pusht" and r["arm"] in spec.OOD_ARMS]
+            if r["task"] == t and r["arm"] in spec.OOD_ARMS]
     tab_id, _ = table(base)
-    rates = {arm: float(tab[arm]["pusht"].mean() * 100) for arm in tab}
-    rates_id = {arm: float(tab_id[arm]["pusht"].mean() * 100) for arm in tab_id}
+    rates = {arm: float(tab[arm][t].mean() * 100) for arm in tab}
+    rates_id = {arm: float(tab_id[arm][t].mean() * 100) for arm in tab_id}
     valid = validity(rows)
     contrasts = {}
     for family, pairs in (("primary", PRIMARY), ("secondary", SECONDARY)):
         for x, y in pairs:
-            if starts[(x, "pusht")] != starts[(y, "pusht")]:
+            if starts[(x, t)] != starts[(y, t)]:
                 raise RuntimeError("arms not paired on identical starts")
             c = two_sided(x, y, tab)
             c["family"] = family
@@ -112,7 +116,7 @@ def main() -> None:
                                                                             ("gmm_cem", "gmm_k300")]}
     rate_shift = {}
     for arm in SHIFT_ARMS:
-        o, i = tab[arm]["pusht"].mean(axis=1) * 100, tab_id[arm]["pusht"].mean(axis=1) * 100
+        o, i = tab[arm][t].mean(axis=1) * 100, tab_id[arm][t].mean(axis=1) * 100
         rng = np.random.default_rng(BOOT_SEED)
         draws = np.array([o[rng.integers(0, len(o), len(o))].mean() - i[rng.integers(0, len(i), len(i))].mean()
                           for _ in range(20_000)])
@@ -126,9 +130,9 @@ def main() -> None:
             initial[0] += r["initial_predicate"]
             initial[1] += 1
     result = {
-        "study": "P1R1-OOD", "cohort": "indep", "task": "pusht", "episodes": len(rows),
-        "starts": len(starts[("vp_k300", "pusht")]), "success_percent": rates,
-        "success_percent_in_distribution_pusht": rates_id, "contrasts": contrasts, "shift_contrasts": shifts,
+        "study": "P1R1-OOD" if t == "pusht" else "P1R1-OOD-REACHER", "cohort": "indep", "task": t, "episodes": len(rows),
+        "starts": len(starts[("vp_k300", t)]), "success_percent": rates,
+        f"success_percent_in_distribution_{t}": rates_id, "contrasts": contrasts, "shift_contrasts": shifts,
         "success_rate_change": rate_shift, "validity": valid,
         "median_decision_seconds": {arm: float(np.median(v)) for arm, v in timing.items()},
         "initial_predicate_percent": 100.0 * initial[0] / max(initial[1], 1),

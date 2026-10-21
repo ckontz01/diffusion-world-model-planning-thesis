@@ -21,9 +21,10 @@ def main() -> None:
     p.add_argument("--ood-root", type=Path, required=True)
     p.add_argument("--analysis", type=Path, required=True)
     p.add_argument("--draws", type=int, default=20000)
+    p.add_argument("--task", choices=("pusht", "reacher"), default="pusht")
     a = p.parse_args()
     outcome = {}
-    for f in sorted((a.ood_root / "indep").glob("pusht/seed-*/shard-*/episodes.jsonl")):
+    for f in sorted((a.ood_root / "indep").glob(f"{a.task}/seed-*/shard-*/episodes.jsonl")):
         for line in f.read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
