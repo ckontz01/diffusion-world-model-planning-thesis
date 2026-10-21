@@ -94,3 +94,17 @@ The write-up reports the result in the main text whatever it is, beside P1R1-GOA
 
 The build runs on CPU; the episodes on the `defq` partition (RTX A5000), the GPU model of cells F
 and Mk; every episode records its GPU.
+
+## Amendment 1 (22 October 2026, after the first build attempt and before any episode)
+
+The first build (Slurm job 319804) stopped at confirmation start 328, whose T lies in a corner of
+the arena: in all ten attempts the controller's way around the T commanded the pusher to points
+outside the walls, the pusher was driven out of the arena, and every attempt was rejected
+(`position_outside_arena`, confirmed by rerunning that start). The controller now clips every
+commanded pusher position to the arena interior (25 to 487 units, `pusher.INSIDE`); with this
+change all ten attempts at start 328 are valid. Nothing else changed. The partial outputs of the
+first build, references only and no episode or model output, were moved aside unused
+(`experiments/goalprop-push-pusht/aborted-319804`). The calibration rerun with the corrected
+controller (`p1r1-outcomes/goalprop-push-calibration-amendment1.json`) gives the same figures as
+above to within 0.5 units, with no rejected start, and the goal-step rule again picks k = 20 on
+the calibration starts.
