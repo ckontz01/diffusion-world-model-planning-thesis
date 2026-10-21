@@ -1,0 +1,81 @@
+# Stage 2 hypotheses
+
+Status: fixed on 22 October 2026, before any data of these extensions exists. Each extension gets
+its own protocol and analysis code, committed before its episodes run, that implements the design,
+prediction and decision rule below without changing them. Unless stated otherwise every test uses
+the estimator of the confirmation analysis (blocks averaged within start, 100,000 bootstrap draws
+over starts, seed 2026102002), the corrected PushT renderer (P1R1-OUTLINE), and the readings of the
+unfamiliar-goal study: "positive" or "negative" if significant after Holm correction within the
+extension's family, "practically equivalent" if the 90% interval lies inside (-2, +2) points,
+otherwise "inconclusive". Contrasts are named as in the confirmation analysis: O1 diffusion (K = 300) minus CEM,
+O2 diffusion at K = 300 minus K = 1 (ranking), O4 diffusion minus the tuned Gaussian, S the tuned
+Gaussian minus the unit-temperature Gaussian (sharpening).
+
+Every extension is reported whatever its result; a result against a prediction is reported in the
+main text with the claim it bears on.
+
+## E1. A second frozen world model
+
+- Design: DINO-WM (its released PushT checkpoint, frozen) in place of LeWorldModel, with its own
+  goal cost; the five arms of the goal-property study (diffusion at K = 1 and 300, the Gaussian at
+  unit temperature and tuned, CEM), proposers retrained on DINO-WM's features with the confirmation study's
+  recipes, three trained instances; the 400 confirmation PushT starts with familiar goals (cell F)
+  and with the random controller's goals at matched distance (cell M16), as in the goal-property
+  study.
+- Prediction: the motion step (F to M16) changes the four contrasts in the same directions as with
+  LeWorldModel: O1 and S down, O2 and O4 up.
+- Decision: two-sided tests of the four changes, Holm across four. Supported if all four are
+  significant in the predicted direction; partly supported if at least one is and none is
+  significant in the opposite direction; not supported otherwise, in which case the write-up
+  attributes the PushT changes to LeWorldModel rather than to the goals.
+
+## E2. Diffusion guidance as a temperature
+
+- Design: diffusion with guidance weight w in {0.5, 1.5 (the confirmation study's), 3} and the Gaussian at
+  temperature tau in {1, 0.25 (the confirmation study's), 0.1}, all at K = 300, on familiar PushT and Reacher
+  goals and on cell M16 of PushT; three trained instances.
+- Prediction: guidance behaves like a lower temperature. Raising sharpness from w = 0.5 to 1.5 and
+  from tau = 1 to 0.25 raises equal-task success on familiar goals for both families, and lowers
+  success on M16 goals for both families.
+- Decision: four one-sided tests (familiar and M16 goals, each family), Holm across four. Supported
+  if all four hold; partly supported if the two familiar-goal tests or the two M16 tests hold;
+  otherwise not supported, and the write-up drops its reading of guidance as a temperature.
+
+## E3. Further goal sources and trained instances
+
+- Design: (a) Cube goals from a scripted controller that moves the cube to random places, from the
+  confirmation Cube starts at matched distance, against the familiar Cube goals, same five arms;
+  (b) two more trained instances per method (five in total) on the confirmation cohort, with
+  intervals that resample instances as well as starts.
+- Predictions: (a) on Cube, O1 falls and O2 rises from familiar to scripted goals, as on PushT;
+  (b) the readings of H1 to H4 do not change.
+- Decision: (a) two one-sided paired tests, Holm across two; supported if both hold. (b) H1 to H4
+  read with the confirmation study's rule on the five instances; supported if all four readings equal the
+  three-instance readings.
+
+## E4. PRISM's prior-guided MPPI
+
+- Design: PRISM's planner (a Gaussian prior from the frozen encoder fused with MPPI) on the tasks
+  where its prior head passes the training-validity criterion, on the confirmation starts, against
+  the tuned Gaussian ranked once.
+- Prediction: PRISM's planner does not beat the tuned Gaussian ranked once, and takes longer per
+  decision.
+- Decision: supported if the upper end of the one-sided 95% interval of PRISM minus the tuned
+  Gaussian is below +2 points; refuted if PRISM is superior by the confirmation study's one-sided rule.
+
+## E5. A real robot
+
+- Design: PushT on a real arm (a 3D-printed T, a pusher on the end effector moving in a plane, an
+  overhead camera, a tag on the T to score success with thresholds scaled from the simulation);
+  a LeWorldModel-style world model and the proposers trained on 3 to 6 hours of teleoperated
+  pushing; 100 to 150 starts taken from held-out demonstrations; at each start the demonstration's
+  frame 24 steps later (familiar goal) and the state reached by the random controller after k steps
+  from the same start, k matched in distance (controller goal); four methods (diffusion at K = 1
+  and 300, the tuned Gaussian, CEM), one trained instance, every start-goal pair run once per
+  method.
+- Prediction: from familiar to controller goals, ranking gains (O2 up) and diffusion's lead over
+  CEM shrinks (O1 down), the two largest simulation effects.
+- Decision: two one-sided paired tests, Holm across two. Supported if both hold; partly supported
+  if one does; otherwise not supported. With 100 starts the 95% interval of a change is about
+  plus or minus 15 points, so the test is powered for changes of the simulated size (O2 +21, O1
+  -16 points) and not for smaller ones.

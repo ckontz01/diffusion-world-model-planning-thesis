@@ -108,3 +108,12 @@ first build, references only and no episode or model output, were moved aside un
 controller (`p1r1-outcomes/goalprop-push-calibration-amendment1.json`) gives the same figures as
 above to within 0.5 units, with no rejected start, and the goal-step rule again picks k = 20 on
 the calibration starts.
+
+## Amendment 2 (22 October 2026, after the build and before any episode of cell P)
+
+Every RTX A5000 on the `defq` partition is held by multi-day jobs of other users, and the
+scheduler estimated the first start in about 13 hours. Cell P therefore runs on the `a6000`
+partition (RTX 6000 Ada), as P1R1-RENDER step 2 did. Cells F and Mk ran on RTX A5000 GPUs. The
+analysis compares cell P with them across different goals on the same starts, so the GPU model
+enters only as numerical noise; rerunning confirmation episodes on the RTX 6000 Ada reproduced 199
+of 200 outcomes (P1R1-RENDER amendment 1). Nothing else changed.
