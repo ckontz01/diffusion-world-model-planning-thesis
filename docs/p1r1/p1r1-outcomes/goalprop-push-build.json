@@ -1,0 +1,176 @@
+{
+ "cells": {
+  "F": {
+   "already_solved_fraction": 0.0025,
+   "block_displacement": {
+    "p10": 0.0,
+    "p25": 5.34,
+    "p50": 22.49,
+    "p75": 62.01,
+    "p90": 96.53
+   },
+   "block_rotation_deg": {
+    "p10": 0.0,
+    "p25": 2.35,
+    "p50": 9.65,
+    "p75": 34.35,
+    "p90": 62.13
+   },
+   "n": 400,
+   "pusher_displacement": {
+    "p10": 59.25,
+    "p25": 89.71,
+    "p50": 120.44,
+    "p75": 169.94,
+    "p90": 210.85
+   },
+   "success_metric_distance": {
+    "p10": 69.56,
+    "p25": 96.32,
+    "p50": 134.41,
+    "p75": 179.54,
+    "p90": 224.79
+   }
+  },
+  "Mk_random_controller": {
+   "already_solved_fraction": 0.005,
+   "block_displacement": {
+    "p10": 0.0,
+    "p25": 12.54,
+    "p50": 41.34,
+    "p75": 71.25,
+    "p90": 106.13
+   },
+   "block_rotation_deg": {
+    "p10": 0.0,
+    "p25": 3.77,
+    "p50": 13.29,
+    "p75": 29.44,
+    "p90": 45.14
+   },
+   "n": 400,
+   "pusher_displacement": {
+    "p10": 41.62,
+    "p25": 66.25,
+    "p50": 112.1,
+    "p75": 148.43,
+    "p90": 192.51
+   },
+   "success_metric_distance": {
+    "p10": 48.66,
+    "p25": 80.91,
+    "p50": 123.8,
+    "p75": 168.07,
+    "p90": 210.94
+   }
+  },
+  "P": {
+   "already_solved_fraction": 0.0,
+   "block_displacement": {
+    "p10": 10.08,
+    "p25": 26.19,
+    "p50": 48.38,
+    "p75": 80.29,
+    "p90": 103.48
+   },
+   "block_rotation_deg": {
+    "p10": 1.68,
+    "p25": 4.86,
+    "p50": 16.61,
+    "p75": 32.91,
+    "p90": 51.93
+   },
+   "fraction_progress_at_least_20": 0.82,
+   "n": 400,
+   "progress_toward_target": {
+    "p10": 11.26,
+    "p25": 26.74,
+    "p50": 47.91,
+    "p75": 70.74,
+    "p90": 93.23
+   },
+   "pusher_displacement": {
+    "p10": 80.52,
+    "p25": 94.17,
+    "p50": 108.73,
+    "p75": 133.79,
+    "p90": 168.13
+   },
+   "success_metric_distance": {
+    "p10": 91.39,
+    "p25": 107.85,
+    "p50": 129.29,
+    "p75": 150.07,
+    "p90": 192.32
+   }
+  },
+  "P24": {
+   "already_solved_fraction": 0.0,
+   "block_displacement": {
+    "p10": 26.73,
+    "p25": 41.01,
+    "p50": 63.31,
+    "p75": 99.04,
+    "p90": 124.71
+   },
+   "block_rotation_deg": {
+    "p10": 3.12,
+    "p25": 7.52,
+    "p50": 22.78,
+    "p75": 39.65,
+    "p90": 61.55
+   },
+   "fraction_progress_at_least_20": 0.935,
+   "n": 400,
+   "progress_toward_target": {
+    "p10": 28.66,
+    "p25": 43.52,
+    "p50": 64.94,
+    "p75": 88.18,
+    "p90": 110.25
+   },
+   "pusher_displacement": {
+    "p10": 96.28,
+    "p25": 111.77,
+    "p50": 128.29,
+    "p75": 154.34,
+    "p90": 193.03
+   },
+   "success_metric_distance": {
+    "p10": 111.2,
+    "p25": 130.81,
+    "p50": 151.78,
+    "p75": 174.07,
+    "p90": 218.79
+   }
+  }
+ },
+ "familiar_median_success_metric_distance": 134.4057667543981,
+ "goal_step_k": 20,
+ "manifests": {
+  "cohorts": {
+   "gpp": {
+    "goal_step": 20,
+    "rows": 400,
+    "tsv_sha256": "fc4e820bcfa8496c37dd06db5d79d34f64b5a8d619228344154bb6d224394f7f"
+   }
+  },
+  "goal_step_k": 20,
+  "references_json_sha256": "40fd22d78846ab5b08e2f1ff8480e7da5d3b9c2eb083d0bc768bf8f2d92a6ef6"
+ },
+ "models_called": false,
+ "pilot_median_by_k": {
+  "12": 85.16023837656353,
+  "16": 107.28624816206613,
+  "20": 129.1958820957987,
+  "24": 152.56049824003856,
+  "4": 41.95309721656922,
+  "8": 66.64745145907796
+ },
+ "pilot_rollouts": 400,
+ "references": 400,
+ "rejected_attempts": 0,
+ "replay_validated": 400,
+ "starts_match_confirmation": 400,
+ "study": "P1R1-GOALPROP-PUSH references"
+}
