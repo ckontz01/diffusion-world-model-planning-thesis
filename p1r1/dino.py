@@ -114,7 +114,9 @@ class DinoWM(torch.nn.Module):
                               decoder=None, predictor=bundle["predictor"], proprio_dim=10, action_dim=10, concat_dim=1,
                               num_action_repeat=1, num_proprio_repeat=1, train_encoder=False, train_predictor=False,
                               train_decoder=False)
-        self.wm.eval().requires_grad_(False).to(device)
+        self.wm.eval()  # the release's VWorldModel.eval() returns None, so no chaining (as WM-DIAG's adapter)
+        self.wm.requires_grad_(False)
+        self.wm.to(device)
         for m in self.wm.modules():  # the causal masks are unregistered tensors (validate_structure)
             if hasattr(m, "bias") and torch.is_tensor(m.bias) and not isinstance(m.bias, torch.nn.Parameter):
                 m.bias = m.bias.to(device)
