@@ -1,0 +1,231 @@
+{
+ "bootstrap": {
+  "draws": 100000,
+  "seed": 2026102002,
+  "unit": "start (3 blocks averaged)"
+ },
+ "differences": {
+  "gauss_k300: outline_effect": {
+   "bootstrap_p_one_sided": 0.0005799942000579994,
+   "ci90": [
+    2.0,
+    6.25
+   ],
+   "ci95": [
+    1.5833333333333337,
+    6.666666666666666
+   ],
+   "difference_pp": 4.083333333333334,
+   "lower95_one_sided": 2.0,
+   "per_task_pp": {
+    "pusht": 4.083333333333334
+   },
+   "sign_test": {
+    "negative": 32,
+    "p_one_sided": 0.004022964066612549,
+    "positive": 58,
+    "ties": 310
+   }
+  },
+  "gauss_k300: remaining_drop": {
+   "bootstrap_p_one_sided": 0.8288317116828832,
+   "ci90": [
+    -2.3333333333333335,
+    0.6666666666666664
+   ],
+   "ci95": [
+    -2.585416666666637,
+    0.9166666666666665
+   ],
+   "difference_pp": -0.8333333333333335,
+   "lower95_one_sided": -2.3333333333333335,
+   "per_task_pp": {
+    "pusht": -0.8333333333333335
+   },
+   "sign_test": {
+    "negative": 29,
+    "p_one_sided": 0.8341251183152547,
+    "positive": 23,
+    "ties": 348
+   }
+  },
+  "gauss_k300: reported_drop": {
+   "bootstrap_p_one_sided": 0.99990000099999,
+   "ci90": [
+    -7.083333333333335,
+    -2.75
+   ],
+   "ci95": [
+    -7.583333333333332,
+    -2.333333333333334
+   ],
+   "difference_pp": -4.916666666666668,
+   "lower95_one_sided": -7.083333333333335,
+   "per_task_pp": {
+    "pusht": -4.916666666666668
+   },
+   "sign_test": {
+    "negative": 63,
+    "p_one_sided": 0.9997060488872938,
+    "positive": 31,
+    "ties": 306
+   }
+  },
+  "vp_k300: outline_effect": {
+   "bootstrap_p_one_sided": 2.999970000299997e-05,
+   "ci90": [
+    2.416666666666667,
+    5.833333333333334
+   ],
+   "ci95": [
+    2.0833333333333335,
+    6.166666666666668
+   ],
+   "difference_pp": 4.083333333333334,
+   "lower95_one_sided": 2.416666666666667,
+   "per_task_pp": {
+    "pusht": 4.083333333333334
+   },
+   "sign_test": {
+    "negative": 11,
+    "p_one_sided": 2.68915905507483e-06,
+    "positive": 45,
+    "ties": 344
+   }
+  },
+  "vp_k300: remaining_drop": {
+   "bootstrap_p_one_sided": 0.999180008199918,
+   "ci90": [
+    -3.2499999999999996,
+    -0.9999999999999999
+   ],
+   "ci95": [
+    -3.416666666666667,
+    -0.75
+   ],
+   "difference_pp": -2.083333333333333,
+   "lower95_one_sided": -3.2499999999999996,
+   "per_task_pp": {
+    "pusht": -2.083333333333333
+   },
+   "sign_test": {
+    "negative": 28,
+    "p_one_sided": 0.9998437244212255,
+    "positive": 8,
+    "ties": 364
+   }
+  },
+  "vp_k300: reported_drop": {
+   "bootstrap_p_one_sided": 1.0,
+   "ci90": [
+    -8.0,
+    -4.416666666666667
+   ],
+   "ci95": [
+    -8.333333333333334,
+    -4.083333333333334
+   ],
+   "difference_pp": -6.166666666666668,
+   "lower95_one_sided": -8.0,
+   "per_task_pp": {
+    "pusht": -6.166666666666668
+   },
+   "sign_test": {
+    "negative": 58,
+    "p_one_sided": 0.9999999999491626,
+    "positive": 9,
+    "ties": 333
+   }
+  }
+ },
+ "diffusion_minus_gaussian": {
+  "clean_corrected": {
+   "bootstrap_p_one_sided": 0.001149988500114999,
+   "ci90": [
+    1.3333333333333335,
+    4.583333333333333
+   ],
+   "ci95": [
+    1.0000000000000002,
+    4.833333333333334
+   ],
+   "difference_pp": 2.916666666666667,
+   "lower95_one_sided": 1.3333333333333335,
+   "per_task_pp": {
+    "pusht": 2.916666666666667
+   },
+   "sign_test": {
+    "negative": 17,
+    "p_one_sided": 0.0005328828895717177,
+    "positive": 43,
+    "ties": 340
+   }
+  },
+  "clean_original": {
+   "bootstrap_p_one_sided": 0.0029299707002929973,
+   "ci90": [
+    1.1666666666666665,
+    4.75
+   ],
+   "ci95": [
+    0.8333333333333333,
+    5.083333333333333
+   ],
+   "difference_pp": 2.916666666666667,
+   "lower95_one_sided": 1.1666666666666665,
+   "per_task_pp": {
+    "pusht": 2.916666666666667
+   },
+   "sign_test": {
+    "negative": 32,
+    "p_one_sided": 0.005273448615552759,
+    "positive": 57,
+    "ties": 311
+   }
+  },
+  "native": {
+   "bootstrap_p_one_sided": 9.99990000099999e-06,
+   "ci90": [
+    2.75,
+    5.583333333333334
+   ],
+   "ci95": [
+    2.5000000000000004,
+    5.916666666666668
+   ],
+   "difference_pp": 4.166666666666667,
+   "lower95_one_sided": 2.75,
+   "per_task_pp": {
+    "pusht": 4.166666666666667
+   },
+   "sign_test": {
+    "negative": 6,
+    "p_one_sided": 2.708884494495578e-07,
+    "positive": 39,
+    "ties": 355
+   }
+  }
+ },
+ "episodes": 2400,
+ "gpus": [
+  "NVIDIA RTX 6000 Ada Generation"
+ ],
+ "outline_share_of_drop": {
+  "gauss_k300": 0.8305084745762711,
+  "vp_k300": 0.6621621621621622
+ },
+ "study": "P1R1-OUTLINE-D3",
+ "success_percent": {
+  "gauss_k300": {
+   "clean_corrected": 90.5,
+   "clean_original": 86.41666666666666,
+   "native": 91.33333333333333
+  },
+  "vp_k300": {
+   "clean_corrected": 93.41666666666667,
+   "clean_original": 89.33333333333333,
+   "native": 95.5
+  }
+ },
+ "task": "pusht"
+}
