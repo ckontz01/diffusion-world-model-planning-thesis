@@ -25,7 +25,10 @@ import time
 from pathlib import Path
 
 import h5py
-import hdf5plugin  # noqa: F401 - registers the dataset's pixel compression filter
+try:
+    import hdf5plugin  # noqa: F401 - registers the dataset's pixel compression filter
+except ImportError:  # stable_worldmodel registers it otherwise
+    import stable_worldmodel  # noqa: F401
 import numpy as np
 import torch
 

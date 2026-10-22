@@ -18,13 +18,16 @@ import time
 from pathlib import Path
 
 import h5py
-import hdf5plugin  # noqa: F401
+try:
+    import hdf5plugin  # noqa: F401 - registers the dataset's pixel compression filter
+except ImportError:  # stable_worldmodel registers it otherwise
+    import stable_worldmodel  # noqa: F401
 import numpy as np
 import torch
 
 from p1r1 import dino, spec
 
-TOLERANCE = 1e-3  # relative, on costs (bfloat16 has 8 mantissa bits)
+TOLERANCE = 2.0 ** -8  # relative, on costs: one bfloat16 step (8 significand bits)
 
 
 def main() -> None:
