@@ -28,6 +28,8 @@ main text with the claim it bears on.
   significant in the predicted direction; partly supported if at least one is and none is
   significant in the opposite direction; not supported otherwise, in which case the write-up
   attributes the PushT changes to LeWorldModel rather than to the goals.
+- Status (22 October 2026): protocol `P1R1-E1-PROTOCOL.md` fixed before any DINO feature cache,
+  proposer or episode; running.
 
 ## E2. Diffusion guidance as a temperature
 
@@ -40,6 +42,12 @@ main text with the claim it bears on.
 - Decision: four one-sided tests (familiar and M16 goals, each family), Holm across four. Supported
   if all four hold; partly supported if the two familiar-goal tests or the two M16 tests hold;
   otherwise not supported, and the write-up drops its reading of guidance as a temperature.
+- Status (22 October 2026): run under `P1R1-E2-PROTOCOL.md`
+  (14,400 new episodes; `p1r1-outcomes/e2-analysis.json`). Not supported: T2 and T4 hold
+  (sharpening the Gaussian adds 3.5 points on familiar goals and costs 10.8 on M16 goals), T1 does
+  not (raising w from 0.5 to 1.5 adds 1.3 points on familiar goals, one-sided p = 0.066), and T3
+  fails in the opposite direction (raising w adds 13.0 points on M16 goals). The write-up drops the
+  reading of guidance as a temperature and reports the result.
 
 ## E3. Further goal sources and trained instances
 

@@ -75,6 +75,34 @@ def seed_cohort(cohort: str) -> str:
     return "p4" if cohort in GOALPROP_COHORTS else cohort
 
 
+# P1R1-E1 (docs/p1r1/P1R1-E1-PROTOCOL.md): cells F and M16 of P1R1-OUTLINE-GOALPROP with
+# DINO-WM as the frozen world model, loaded as the world-model diagnostics campaign loaded it.
+WMDIAG = REMOTE / "experiments/wm-diag0-a2-20261015"
+DINO_PRIOR = WMDIAG / "preflight-v1-stage-r1/source"  # artifacts/, configs/pusht/, encoder/ (dinov2)
+DINO_SOURCE = WMDIAG / "campaign-v4/source/dino"  # DINO-WM code (models.visual_world_model)
+DINO_CAMPAIGN = WMDIAG / "campaign-v4/source"  # WM-DIAG adapter, used by the parity check only
+DINO_BUNDLE_SHA256 = "14489cfdf4132a126fd1cb3cac39370a1fb2141503cd3e41aeb3c2dead271dd0"  # artifacts/pusht.pth
+DINO_ENCODER_SHA256 = "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"  # artifacts/dinov2_vits14.pth
+E1_ROOT = REMOTE / "results/p1r1-e1"
+E1_GRIDS = (4, 7)  # average-pooled patch grids; the pilot picks one (E1_POOLING)
+E1_LATENT_DIM = 192
+E1_PCA_FRAMES = 100_000
+E1_POOLING = E1_ROOT / "train/POOLING.json"
+# The confirmation study's PushT latent and sequence caches (E10M inputs): DINO latents are written for the same
+# rows in the same order, so the sequence cache's indices, actions and roles are used unchanged.
+P1_CACHE = STABLEWM / "derived/acid-alternative-v1/pusht/lewm-hf-22b330c"
+P1_LATENTS = P1_CACHE / "p1-flat-latents-job-296628"
+P1_SEQUENCES = P1_CACHE / "gdp-cem-sequence-cache-job-297698-0"
+
+
+def e1_cache(grid: int) -> Path:
+    return E1_ROOT / f"cache/pool{grid}"
+
+
+def e1_checkpoint_dir(grid: int, condition: str, seed: int) -> Path:
+    return E1_ROOT / f"train/pool{grid}/{condition}/seed-{seed}"
+
+
 
 OOD_ARMS = (
     "vp_k1", "vp_k16", "vp_k300", "gauss_k300", "gauss_mean_k1", "gauss_tuned_k300", "gmm_k300",
@@ -109,6 +137,8 @@ def arm_spec(arm: str, cal: dict | None = None) -> dict:
     elif arm.startswith("gauss_t"):  # development grid, e.g. gauss_t050_k300
         tau = int(arm.split("_")[1][1:]) / 100.0
         out = dict(family="gaussian", temperature=tau, include_mean=True, K=int(arm.split("_k")[-1]))
+    elif arm.startswith("vp_w"):  # P1R1-E2 guidance sweep, e.g. vp_w050_k300 (guidance weight 0.5; the confirmation study's is 1.5)
+        out = dict(family="velocity", K=int(arm.split("_k")[-1]), guidance=int(arm.split("_")[1][1:]) / 100.0)
     elif arm.startswith("gmm_m"):  # development grid, e.g. gmm_m4_k300
         out = dict(family="gmm", K=int(arm.split("_k")[-1]), fixed_modes=int(arm.split("_")[1][1:]))
     else:
