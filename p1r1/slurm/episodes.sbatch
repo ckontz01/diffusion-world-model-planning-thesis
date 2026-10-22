@@ -25,4 +25,5 @@ extra=()
 [ -n "${LIMIT:-}" ] && extra=(--limit "${LIMIT}")
 run_py 1 -m p1r1.worker --cohort "${COHORT}" --task "${TASK}" --seed "${SEED}" --shard "${SHARD}" \
   --arms "${ARMS}" "${extra[@]}" ${OUTPUT_ROOT:+--output-root "${OUTPUT_ROOT}"} \
-  ${GOAL_SOURCE:+--goal-source "${GOAL_SOURCE}"} ${OUTLINE:+--outline "${OUTLINE}"}
+  ${GOAL_SOURCE:+--goal-source "${GOAL_SOURCE}"} ${OUTLINE:+--outline "${OUTLINE}"} \
+  ${WORLD_MODEL:+--world-model "${WORLD_MODEL}"}

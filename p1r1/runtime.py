@@ -80,7 +80,7 @@ class CountingCost(torch.nn.Module):
 
 class Runner:
     def __init__(self, task: str, seed: int, arms: list[str], *, calibration: dict | None = None,
-                 device: str = "cuda") -> None:
+                 device: str = "cuda", world_model: str = "lewm") -> None:
         import stable_worldmodel as swm
         from sklearn import preprocessing
 
@@ -113,6 +113,10 @@ class Runner:
             "mean": self.action_scaler.mean_.tolist(), "scale": self.action_scaler.scale_.tolist(),
         }
         del values
+        self.world_model = world_model
+        if world_model == "dino":  # P1R1-E1: DINO-WM and proposers trained on its latents
+            self._load_dino(families)
+            return
         self.transform = {"pixels": e8d.image_transform(224), "goal": e8d.image_transform(224)}
 
         # Frozen Le-WM, verified against the E11 hash.
@@ -167,6 +171,27 @@ class Runner:
                 np.asarray(self.acid_payload["planner_primitive_action_std"], dtype=np.float64),
             )
             self.record["acid_checkpoint_sha256"] = expected
+
+    def _load_dino(self, families: set) -> None:
+        """P1R1-E1: frozen DINO-WM (p1r1.dino) with the selected pooling, its transform and E1 proposers."""
+        from p1r1 import dino
+
+        if self.task != "pusht" or families - {"velocity", "gaussian", "cem"} \
+                or any(s.get("scorer") or s.get("refine_steps") for s in self.arm_specs.values()):
+            raise RuntimeError("P1R1-E1 covers PushT diffusion, Gaussian and plain CEM arms only")
+        grid = dino.selected_grid()
+        self.wm, cache = dino.load_world_model(grid, self.device)
+        self.wm.set_planner_scaler(self.action_scaler.mean_, self.action_scaler.scale_)
+        self.transform = {"pixels": dino.transform(), "goal": dino.transform()}
+        self.record.update(world_model="dino", dino=self.wm.record)
+        self.models = {}
+        for family, condition in (("velocity", "vp_true"), ("gaussian", "gaussian_true")):
+            if family in families:
+                m, p, digest = dino.load_proposer(grid, condition, self.seed, self.device)
+                if p["latent_cache_sha256"] != cache["output_h5_sha256"]:
+                    raise RuntimeError("E1 proposer was trained on another latent cache")
+                self.models[family] = (m, p)
+                self.record[f"{family}_checkpoint_sha256"] = digest
 
     # ------------------------------------------------------------------ sources
     def source(self, row: dict):
@@ -361,6 +386,7 @@ class Runner:
                 **({"outline": "dataset"} if outline == "dataset" else {}),
                 **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
                 **({"controller": row["controller"]} if "controller" in row else {}),
+                **({"world_model": "dino"} if self.world_model == "dino" else {}),
                 "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
                 "eval_index": row["eval_index"], "episode_id": row.get("episode_id"),
                 "start_step": row.get("start_step"), "reference_index": row.get("reference_index"),
