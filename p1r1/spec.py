@@ -65,7 +65,10 @@ def indep_collection(task: str) -> Path:
 # cohorts reuse the confirmation cohort's random streams, so they pair with it start by start.
 GOALPROP_ROOT = REMOTE / "experiments/goalprop-pusht/p1r1-goalprop-20261021"
 GOALPROP_ARMS = ("vp_k1", "vp_k300", "gauss_k300", "gauss_tuned_k300", "plain_cem")
-GOALPROP_COHORTS = ("gpk", "gp24")
+# P1R1-GOALPROP-PUSH (docs/p1r1/P1R1-GOALPROP-PUSH-PROTOCOL.md): the same starts with goals
+# from a purposeful scripted pusher (p1r1/pusher.py) after k actions (cohort gpp).
+GOALPROP_PUSH_ROOT = REMOTE / "experiments/goalprop-push-pusht/p1r1-goalprop-push-20261022"
+GOALPROP_COHORTS = ("gpk", "gp24", "gpp")
 
 
 def seed_cohort(cohort: str) -> str:
@@ -164,6 +167,8 @@ def manifest_dir(cohort: str, task: str) -> Path:
         return REMOTE / f"manifests/gdp-cem-e11-d3/{task}/job-297834"
     if cohort in ("indep", "indep_smoke"):
         return REMOTE / f"manifests/p1r1-indep/{task}"
+    if cohort == "gpp":
+        return REMOTE / f"manifests/p1r1-goalprop-push/{task}"
     if cohort in GOALPROP_COHORTS:
         return REMOTE / f"manifests/p1r1-goalprop/{task}"
     return REMOTE / f"manifests/p1r1-{cohort}/{task}"
@@ -172,5 +177,5 @@ def manifest_dir(cohort: str, task: str) -> Path:
 def manifest_tsv(cohort: str, task: str) -> Path:
     name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv",
             "indep": "indep-fresh.tsv", "indep_smoke": "indep-smoke.tsv",
-            "gpk": "gpk.tsv", "gp24": "gp24.tsv"}[cohort]
+            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv"}[cohort]
     return manifest_dir(cohort, task) / name
