@@ -241,7 +241,8 @@ class Runner:
             sampler = GoalConditionedProposalSampler(
                 self.wm, model, kind="velocity", latent_mean=p["latent_mean"], latent_std=p["latent_std"],
                 action_mean=p["action_mean"], action_std=p["action_std"], robust_low=p["robust_low"],
-                robust_high=p["robust_high"], inference_steps=5, schedule_steps=100, guidance_scale=1.5)
+                robust_high=p["robust_high"], inference_steps=5, schedule_steps=100,
+                guidance_scale=float(s.get("guidance", 1.5)))  # P1R1-E2 varies it; every other arm uses 1.5
             stream = seeds["velocity"]
         elif s["family"] == "gaussian":
             model, p = self.models["gaussian"]

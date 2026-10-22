@@ -50,7 +50,7 @@ def main() -> None:
     a = p.parse_args()
     if a.goal_source == "render" and (a.task not in ("pusht", "reacher") or a.cohort != "p4"):
         raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts only")
-    if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24", "gpp")):
+    if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24", "gpp", "d3")):
         # P1R1-OUTLINE (confirmation starts, dataset goal frames), P1R1-OUTLINE-OOD (unfamiliar
         # references) and P1R1-OUTLINE-GOALPROP (the goal-property cohorts, and the confirmation
         # starts with rendered goals); rendered goal images come from the same corrected environment

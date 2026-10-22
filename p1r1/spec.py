@@ -109,6 +109,8 @@ def arm_spec(arm: str, cal: dict | None = None) -> dict:
     elif arm.startswith("gauss_t"):  # development grid, e.g. gauss_t050_k300
         tau = int(arm.split("_")[1][1:]) / 100.0
         out = dict(family="gaussian", temperature=tau, include_mean=True, K=int(arm.split("_k")[-1]))
+    elif arm.startswith("vp_w"):  # P1R1-E2 guidance sweep, e.g. vp_w050_k300 (guidance weight 0.5; the confirmation study's is 1.5)
+        out = dict(family="velocity", K=int(arm.split("_k")[-1]), guidance=int(arm.split("_")[1][1:]) / 100.0)
     elif arm.startswith("gmm_m"):  # development grid, e.g. gmm_m4_k300
         out = dict(family="gmm", K=int(arm.split("_k")[-1]), fixed_modes=int(arm.split("_")[1][1:]))
     else:
