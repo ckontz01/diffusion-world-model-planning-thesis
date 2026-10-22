@@ -70,13 +70,18 @@ def main() -> None:
         theirs = adapter.encode_tensor(frames)
         out["tokens_max_abs"] = float((mine - theirs).abs().max())
 
-        # 2. rollout with identical release actions
+        # 2. rollout with identical inputs: frame 0 encoded alone, as the adapter's forecast and the planner do
         gen = torch.Generator().manual_seed(spec.derived("p1r1-e1|parity-actions"))
         release = torch.randn(300, 5, 10, generator=gen).clamp(-3, 3)
-        hist = mine[:1][:, None]  # frame 0 as the observed frame
+        hist = model.tokens(pixels[:1][:, None])  # (1, 1, 196, 384)
         m2 = model.rollout(hist.expand(100, -1, -1, -1), release[:100].cuda())
         t2 = adapter.forecast_tensor(frames[:1], release[:100])[:, -1]
         out["rollout_max_abs"] = float((m2 - t2).abs().max())
+        # Diagnostic: bfloat16 tokens depend on the encoding batch; the difference grows through the rollout.
+        out["tokens_batch1_vs_batch4_max_abs"] = float((hist[:, 0] - mine[:1]).abs().max())
+        m4 = model.rollout(mine[:1][:, None].expand(100, -1, -1, -1), release[:100].cuda())
+        out["rollout_batch1_vs_batch4_max_abs"] = float((m2 - m4).abs().max())
+        out["rollout_batch1_vs_batch4_relative_mse"] = float((m2 - m4).pow(2).mean() / m2.pow(2).mean())
 
         # 3. costs: release actions -> planner coordinates for the wrapper
         r = release.double().reshape(300, 5, 5, 2)
