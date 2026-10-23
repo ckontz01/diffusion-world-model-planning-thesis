@@ -1,0 +1,18 @@
+{
+ "grid": 7,
+ "pilot": {
+  "4": {
+   "best_step": 29000,
+   "checkpoint_sha256": "e357b9864421e8a7f0722f0b2a218fc0f427c7686eb045634be4a972282391ee",
+   "conditional_velocity_mse": 0.27029864825368577
+  },
+  "7": {
+   "best_step": 29000,
+   "checkpoint_sha256": "db9dac924d5015a0123fe75be9f529f2072a17213ba19f24819a6e3a583327ff",
+   "conditional_velocity_mse": 0.2649429046316527
+  }
+ },
+ "rule": "lower seed-6101 velocity validation objective (conditional_velocity_mse)",
+ "selected_at": 1792684541.0386755,
+ "study": "P1R1-E1"
+}

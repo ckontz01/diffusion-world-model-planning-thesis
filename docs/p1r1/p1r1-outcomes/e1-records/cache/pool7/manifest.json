@@ -1,0 +1,47 @@
+{
+ "batched_transform_max_abs": 0.0,
+ "complete": true,
+ "dataset": "/lustreFS/data/superworld/ckontzias/thesis/data/stablewm/pusht_expert_train.h5",
+ "dataset_sha256": "b6ebd9ac94bbe9e383f6e7a9cd92d74e9aa665ea57b758ed3717b0ee7df8d4fb",
+ "elapsed_seconds": 524.4635987281799,
+ "first_repeat_max_abs": 0.0,
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "grid": 7,
+ "host": "gpu09.cluster",
+ "kind": "p1r1_e1_dino_latent_cache",
+ "latent_dim": 192,
+ "output_h5": "/lustreFS/data/superworld/ckontzias/thesis/results/p1r1-e1/cache/pool7/latents.h5",
+ "output_h5_sha256": "0dc905e0226b7b647e6539d1010a367b49832735adbea3c0e423eea0e39767f9",
+ "paper_latent_h5": "/lustreFS/data/superworld/ckontzias/thesis/data/stablewm/derived/acid-alternative-v1/pusht/lewm-hf-22b330c/p1-flat-latents-job-296628/latents.h5",
+ "paper_latent_h5_sha256": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+ "paper_sequence_h5": "/lustreFS/data/superworld/ckontzias/thesis/data/stablewm/derived/acid-alternative-v1/pusht/lewm-hf-22b330c/gdp-cem-sequence-cache-job-297698-0/sequences.h5",
+ "paper_statistics_max_abs": 0.0,
+ "pass1_seconds": 120.37087059020996,
+ "pass2_seconds": 375.07286977767944,
+ "pca_explained_fraction": 0.9355574027751611,
+ "pca_frames": 100000,
+ "pooled_dim": 18816,
+ "row_index_sha256": "fbfb201935575da474dd0b28de4def18573c48a92500af29323443df8860d149",
+ "rows": 1640727,
+ "slurm_job_id": "320011",
+ "statistics_rows": 1478864,
+ "status": "ok",
+ "study": "P1R1-E1",
+ "torch": "2.5.1+cu121",
+ "transform": "Compose(\n      ToImage()\n      ToDtype(scale=True)\n      Resize(size=[224], interpolation=InterpolationMode.BILINEAR, antialias=True)\n      CenterCrop(size=(224, 224))\n      Normalize(mean=[0.5, 0.5, 0.5], std=[0.5, 0.5, 0.5], inplace=False)\n)",
+ "transition_h5": "/lustreFS/data/superworld/ckontzias/thesis/data/stablewm/derived/acid-alternative-v1/pusht/lewm-hf-22b330c/transition-cache-job-296629/transitions.h5",
+ "world_model": {
+  "causal_masks": 6,
+  "dino_bundle_sha256": "14489cfdf4132a126fd1cb3cac39370a1fb2141503cd3e41aeb3c2dead271dd0",
+  "dino_encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "grid": null,
+  "release_action_mean": [
+   -0.007812564379916172,
+   0.006860687229453032
+  ],
+  "release_action_std": [
+   0.20846744284501714,
+   0.20674862637362224
+  ]
+ }
+}

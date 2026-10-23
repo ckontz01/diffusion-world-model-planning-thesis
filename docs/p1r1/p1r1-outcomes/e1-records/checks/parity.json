@@ -1,0 +1,44 @@
+{
+ "action_roundtrip_max_abs": 0.0,
+ "checks": {
+  "costs_within_tolerance": true,
+  "rollout_identical": true,
+  "tokens_identical": true
+ },
+ "cost_max_relative": 0.0,
+ "cost_range": [
+  1.2301874160766602,
+  1.708842396736145
+ ],
+ "cost_rank_agreement_top30": 1.0,
+ "cost_seconds_300": 2.446938931941986,
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "passed": true,
+ "planner_mean": [
+  -0.007812564379916172,
+  0.006860687229453032
+ ],
+ "planner_scale": [
+  0.20846744284501714,
+  0.20674862637362224
+ ],
+ "release_mean": [
+  -0.007812564379916172,
+  0.006860687229453032
+ ],
+ "release_std": [
+  0.20846744284501714,
+  0.20674862637362224
+ ],
+ "rollout_batch1_vs_batch4_max_abs": 0.5240859985351562,
+ "rollout_batch1_vs_batch4_relative_mse": 1.8743165128398687e-05,
+ "rollout_max_abs": 0.0,
+ "rows": [
+  109,
+  1436,
+  701575,
+  2137380
+ ],
+ "tokens_batch1_vs_batch4_max_abs": 0.7539299726486206,
+ "tokens_max_abs": 0.0
+}

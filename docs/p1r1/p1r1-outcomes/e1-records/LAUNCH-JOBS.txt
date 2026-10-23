@@ -1,0 +1,2 @@
+snapshot=/lustreFS/data/superworld/ckontzias/thesis/snapshots/p1r1-e1-frozen-890593316368 partition=a6000 parity=320010 cachesmoke=320002-on-snapshot-2952bb3a08db-passed cache=320011 pilot4=320012 pilot7=320013 select=320014 train=320015 smokeF=320016 smokeM=320017
+resubmitted: train=320023 smokeF=320024 smokeM=320025 (train array 320015 had no --gres and failed at model construction; no outputs)
