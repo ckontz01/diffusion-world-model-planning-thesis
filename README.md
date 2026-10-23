@@ -35,7 +35,7 @@ Some protocols cite commit hashes from an earlier version of this history; [`COM
 
 ## Branches
 
-`main` holds the commits of every branch, merged on 21 October 2026. Each branch is kept as it was when its study ended, so its tree shows exactly the code and records that study used. To rerun a study, check out its branch or the commit named in its protocol, not `main`. The branches form two lines.
+`main` holds the commits of every branch. Each branch is kept as it was when its study ended, so its tree shows exactly the code and records that study used. To rerun a study, check out its branch or the commit named in its protocol, not `main`. The branches form two lines.
 
 **1. The main experiment chain (August to October 2026).** Each branch starts from the one before it, so the last branch contains all earlier work.
 
@@ -114,7 +114,7 @@ The median timed solver call was **129.7 ms for VAD continuation** and **963.9 m
 
 The evaluation data are new trajectories from a fixed block-near random controller, with future states used as reachable goals. All 6,000 collected references passed validation, including 12,000 goal-specific action replays; only the first 1,600 entered the comparison. This is a different population from the earlier expert-data evaluations, so their absolute success rates should not be compared directly. References 1,600 to 1,999 of the same collection later served as the unfamiliar-goal cohort of the P1R1 studies.
 
-Read the [full result][latest], [protocol][protocol], or [data card][data-card]. The [result archive][results] contains the exact summary, all 57,600 outcome rows, the episode tensor, checksums, and independent verification. The first-look bounds use the registered allowance for repeated analyses and three primary comparisons; they are not ordinary post-hoc 95% intervals.
+Read the [full result][latest], [protocol][protocol], or [data card][data-card]. The [result archive][results] contains the exact summary, all 57,600 outcome rows, the episode tensor and the independent verification. The first-look bounds use the registered allowance for repeated analyses and three primary comparisons; they are not ordinary post-hoc 95% intervals.
 
 ## Earlier experiments
 
