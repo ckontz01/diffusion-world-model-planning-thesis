@@ -60,6 +60,11 @@ main text with the claim it bears on.
 - Decision: (a) two one-sided paired tests, Holm across two; supported if both hold. (b) H1 to H4
   read with the confirmation study's rule on the five instances; supported if all four readings equal the
   three-instance readings.
+- Status (24 October 2026), part (b): run under `P1R1-E3B-PROTOCOL.md` (two more trained instances of each
+  proposer, 12,000 new episodes; `p1r1-outcomes/e3b-analysis.json`). Supported: on five instances, with intervals
+  that resample instances as well as starts, all four readings equal the three-instance ones. Diffusion leads the
+  unit-temperature Gaussian by 2.8 points, the mixture by 2.2 and its own K = 1 by 2.5 (all superior), and trails
+  the tuned Gaussian by 1.1 (inconclusive).
 
 ## E4. PRISM's prior-guided MPPI
 
