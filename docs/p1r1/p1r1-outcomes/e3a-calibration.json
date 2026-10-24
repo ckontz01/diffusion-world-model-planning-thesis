@@ -1,0 +1,198 @@
+{
+ "actions_before_free": {
+  "p10": 1.0,
+  "p25": 1.0,
+  "p50": 3.0,
+  "p75": 5.0,
+  "p90": 7.0
+ },
+ "by_k": {
+  "12": {
+   "cube_displacement_m": {
+    "p10": 0.0081,
+    "p25": 0.0288,
+    "p50": 0.0452,
+    "p75": 0.0888,
+    "p90": 0.166
+   },
+   "fraction_displacement_below_1cm": 0.105,
+   "fraction_progress_at_least_2cm": 0.565,
+   "progress_toward_target_m": {
+    "p10": -0.007,
+    "p25": 0.0047,
+    "p50": 0.0244,
+    "p75": 0.0405,
+    "p90": 0.0519
+   }
+  },
+  "16": {
+   "cube_displacement_m": {
+    "p10": 0.0419,
+    "p25": 0.0598,
+    "p50": 0.0774,
+    "p75": 0.1066,
+    "p90": 0.1726
+   },
+   "fraction_displacement_below_1cm": 0.01,
+   "fraction_progress_at_least_2cm": 0.86,
+   "progress_toward_target_m": {
+    "p10": 0.0168,
+    "p25": 0.0364,
+    "p50": 0.0603,
+    "p75": 0.0746,
+    "p90": 0.0897
+   }
+  },
+  "20": {
+   "cube_displacement_m": {
+    "p10": 0.0564,
+    "p25": 0.0749,
+    "p50": 0.0968,
+    "p75": 0.1259,
+    "p90": 0.1768
+   },
+   "fraction_displacement_below_1cm": 0.0,
+   "fraction_progress_at_least_2cm": 0.97,
+   "progress_toward_target_m": {
+    "p10": 0.0407,
+    "p25": 0.0587,
+    "p50": 0.0767,
+    "p75": 0.0958,
+    "p90": 0.1156
+   }
+  },
+  "24": {
+   "cube_displacement_m": {
+    "p10": 0.072,
+    "p25": 0.0863,
+    "p50": 0.1075,
+    "p75": 0.1397,
+    "p90": 0.1849
+   },
+   "fraction_displacement_below_1cm": 0.0,
+   "fraction_progress_at_least_2cm": 0.99,
+   "progress_toward_target_m": {
+    "p10": 0.0552,
+    "p25": 0.0773,
+    "p50": 0.0904,
+    "p75": 0.1074,
+    "p90": 0.1261
+   }
+  },
+  "4": {
+   "cube_displacement_m": {
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.086,
+    "p90": 0.1643
+   },
+   "fraction_displacement_below_1cm": 0.56,
+   "fraction_progress_at_least_2cm": 0.055,
+   "progress_toward_target_m": {
+    "p10": -0.0113,
+    "p25": -0.0,
+    "p50": -0.0,
+    "p75": 0.0001,
+    "p90": 0.0119
+   }
+  },
+  "8": {
+   "cube_displacement_m": {
+    "p10": 0.0,
+    "p25": 0.0,
+    "p50": 0.0103,
+    "p75": 0.0868,
+    "p90": 0.1644
+   },
+   "fraction_displacement_below_1cm": 0.495,
+   "fraction_progress_at_least_2cm": 0.065,
+   "progress_toward_target_m": {
+    "p10": -0.0118,
+    "p25": -0.0,
+    "p50": 0.0,
+    "p75": 0.0051,
+    "p90": 0.0157
+   }
+  }
+ },
+ "controller": {
+  "AHEAD": 0.1,
+  "BEHIND": 0.06,
+  "CLEAR": 0.01,
+  "DISTANCE": [
+   0.08,
+   0.16
+  ],
+  "DONE": 0.015,
+  "DRAWS": 100,
+  "GAIN": 5.0,
+  "HALF": 0.02,
+  "HALF_DIAG": 0.029,
+  "MARGIN": 0.03,
+  "MIN_NORM": 0.4,
+  "NEAR_Z": 0.01,
+  "PUSH_MAX": 0.6,
+  "REACH": 0.01,
+  "REST_MOVE": 0.003,
+  "REST_Z": 0.03,
+  "SPREAD": 1.0471975511965976,
+  "Z_PUSH": 0.02,
+  "Z_SAFE": 0.065
+ },
+ "cube_to_target_after_24_m": {
+  "p10": 0.0048,
+  "p25": 0.0094,
+  "p50": 0.0177,
+  "p75": 0.0417,
+  "p90": 0.0695
+ },
+ "effector_step_m": {
+  "p10": 0.0076,
+  "p25": 0.0119,
+  "p50": 0.0143,
+  "p75": 0.0201,
+  "p90": 0.0253
+ },
+ "familiar_cube_displacement_m": {
+  "p10": 0.0,
+  "p25": 0.0013,
+  "p50": 0.0869,
+  "p75": 0.1936,
+  "p90": 0.2757
+ },
+ "familiar_fraction_displacement_below_1cm": 0.32,
+ "goal_step_rule_on_these_starts": 16,
+ "median_displacement_by_k_cube_on_table_at_start": {
+  "12": 0.0318,
+  "16": 0.0662,
+  "20": 0.0813,
+  "24": 0.0948,
+  "4": 0.0,
+  "8": 0.0
+ },
+ "models_called": false,
+ "phase_fraction": {
+  "approach": 0.2167,
+  "hold": 0.0831,
+  "over": 0.121,
+  "push": 0.3787,
+  "release": 0.1444,
+  "rise": 0.056
+ },
+ "rejected": 0,
+ "runs_cube_on_table_at_start_tilted_over_10_degrees_after_24": 40,
+ "runs_lifting_the_cube_after_release": 0,
+ "starts": 200,
+ "starts_with_cube_off_table": 79,
+ "study": "P1R1-E3A calibration (Cube starts outside the confirmation cohort, state statistics only)",
+ "target_draws": {
+  "p10": 1.0,
+  "p25": 1.0,
+  "p50": 3.0,
+  "p75": 39.25,
+  "p90": 104.0
+ },
+ "target_fallbacks": 1,
+ "target_full_circle": 46
+}
