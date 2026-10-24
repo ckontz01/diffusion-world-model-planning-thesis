@@ -126,6 +126,24 @@ BASE_ARMS.update({
 })
 
 
+# P1R1-E4 (docs/p1r1/P1R1-E4-PROTOCOL.md): E12's PRISM prior-guided MPPI with its frozen Stage-B prior heads, on the
+# tasks where those heads passed E12's training-validity criterion; the tuned Gaussian is rerun in the same jobs.
+E4_ROOT = REMOTE / "results/p1r1-e4"
+E4_SMOKE_ROOT = REMOTE / "results/p1r1-e4-smoke"
+E4_TASKS = ("pusht", "cube")
+E4_ARMS = ("prism_h25_k128", "prism_endframe_k128", "mppi_k128", "gauss_tuned_k300")
+MPPI = dict(iterations=30, temperature=0.5, topk=30, sigma_floor=0.05, prior_scale=1.0)  # E12 section 5.2
+BASE_ARMS.update({
+    "prism_h25_k128": dict(family="mppi", K=128, prior="h25"),
+    "prism_endframe_k128": dict(family="mppi", K=128, prior="endframe"),
+    "mppi_k128": dict(family="mppi", K=128, prior=None),
+})
+
+
+def prism_head(task: str, seed: int, goal: str) -> Path:
+    return REMOTE / f"results/acid-alternative/gdp-cem-e12/stage-b/{task}/seed-{seed}/prism-head-{goal}"
+
+
 def calibration() -> dict:
     return json.loads(CALIBRATION.read_text(encoding="utf-8")) if CALIBRATION.exists() else {}
 

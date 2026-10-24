@@ -67,6 +67,13 @@ def main() -> None:
         raise SystemExit("P1R1-E3B: seeds 6104 and 6105 run the H1-H4 arms on the confirmation cohort, into its own root")
     if a.output_root in e3b_roots and a.seed not in spec.E3B_SEEDS:
         raise SystemExit("P1R1-E3B roots hold seeds 6104 and 6105 only")
+    e4_roots = (spec.E4_ROOT, spec.E4_SMOKE_ROOT)
+    mppi = any(spec.arm_spec(x).get("family") == "mppi" for x in arms)
+    if (mppi or a.output_root in e4_roots) and (
+            a.output_root not in e4_roots or a.cohort != "p4" or a.task not in spec.E4_TASKS or a.seed not in spec.SEEDS
+            or set(arms) - set(spec.E4_ARMS) or a.goal_source != "dataset" or a.outline != "native"
+            or a.world_model != "lewm"):
+        raise SystemExit("P1R1-E4: the MPPI arms and the tuned Gaussian, PushT and Cube confirmation starts, its own root")
     out = a.output_root / a.cohort / a.task / f"seed-{a.seed}" / f"shard-{a.shard}"
     out.mkdir(parents=True, exist_ok=True)
     episodes = out / "episodes.jsonl"

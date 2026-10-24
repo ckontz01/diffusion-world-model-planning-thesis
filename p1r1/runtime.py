@@ -11,6 +11,7 @@ the 50-action budget, and the t0 predicate is recorded separately.
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import time
 from pathlib import Path
@@ -170,6 +171,25 @@ class Runner:
                 model.load_state_dict(payload["ema_state_dict"], strict=True)
                 self.models[("gmm", modes)] = (model.to(self.device).eval().requires_grad_(False), payload)
                 self.record[f"gmm_m{modes}_checkpoint_sha256"] = sha(path)
+        priors = sorted({s["prior"] for s in self.arm_specs.values() if s["family"] == "mppi" and s.get("prior")})
+        if priors:  # P1R1-E4: E12's frozen PRISM prior heads, valid ones only
+            from gdp_cem_e12_prism_models import PrismPriorHead
+
+            self.prism_heads = {}
+            for goal in priors:
+                d = spec.prism_head(task, seed, goal)
+                summary = json.loads((d / "summary.json").read_text())
+                if (summary.get("status") != "ok" or summary.get("task") != task or summary.get("seed") != seed
+                        or summary.get("goal_mode") != goal or sha(d / "best.pt") != summary["checkpoint_sha256"]):
+                    raise RuntimeError("PRISM prior head differs or failed its validity criterion")
+                payload = torch.load(d / "best.pt", map_location="cpu", weights_only=False)
+                if (payload.get("kind") != "gdp_cem_e12_prism_prior_head_checkpoint" or payload["task"] != task
+                        or payload["seed"] != seed or payload["goal_mode"] != goal):
+                    raise RuntimeError("PRISM prior head identity differs")
+                head = PrismPriorHead(**payload["model_config"])
+                head.load_state_dict(payload["state_dict"], strict=True)
+                self.prism_heads[goal] = (head.to(self.device).eval().requires_grad_(False), payload)
+                self.record[f"prism_{goal}_checkpoint_sha256"] = summary["checkpoint_sha256"]
         if any(s.get("scorer") == "acid" for s in self.arm_specs.values()):
             if seed in spec.E3B_SEEDS:
                 raise RuntimeError("P1R1-E3B trains no ACID scorer")
@@ -274,6 +294,24 @@ class Runner:
                 cost = CountingCost(self.wm).to(self.device)
             solver = self.swm.solver.CEMSolver(model=cost, batch_size=1, num_samples=300, var_scale=1.0, n_steps=30,
                                               topk=30, device=self.device, seed=seeds["planner"])
+            return solver, None, cost
+        if s["family"] == "mppi":  # P1R1-E4: E12's PRISM PoG-MPPI; without a prior, the same MPPI alone
+            from gdp_cem_e12_prism_models import PrismFixedStdMPPISolver, PrismHeadConditioner
+
+            cost = CountingCost(self.wm).to(self.device)
+            conditioner = None
+            if s.get("prior"):
+                head, payload = self.prism_heads[s["prior"]]
+                conditioner = PrismHeadConditioner(
+                    self.wm, head, p1_action_mean=torch.as_tensor(payload["p1_action_mean"], dtype=torch.float32),
+                    p1_action_std=torch.as_tensor(payload["p1_action_std"], dtype=torch.float32),
+                    planner_action_mean=torch.as_tensor(self.action_scaler.mean_, dtype=torch.float32),
+                    planner_action_std=torch.as_tensor(self.action_scaler.scale_, dtype=torch.float32))
+            m = spec.MPPI
+            solver = PrismFixedStdMPPISolver(model=cost, batch_size=1, num_samples=int(s["K"]), var_scale=1.0,
+                                             n_steps=m["iterations"], topk=m["topk"], temperature=m["temperature"],
+                                             device=self.device, seed=seeds["planner"], prior_conditioner=conditioner,
+                                             sigma_floor=m["sigma_floor"], prior_sigma_scale=m["prior_scale"])
             return solver, None, cost
         cost = CountingCost(self.wm).to(self.device)
         if s["family"] == "velocity":
@@ -393,6 +431,12 @@ class Runner:
             k = self.arm_specs[arm].get("K")
             rounds = int(self.arm_specs[arm].get("refine_steps") or 1)
             refine = {}
+            if self.arm_specs[arm]["family"] == "mppi":  # P1R1-E4: MPPI iterations and the prior's spread
+                rounds = spec.MPPI["iterations"]
+                prior = getattr(solver, "prior_conditioner", None)
+                refine = {"mppi_iterations": rounds, "prior_sigma_mean": (
+                    float(np.mean([h["sigma_mean"] for h in prior.diagnostic_history])) if prior is not None
+                    and prior.diagnostic_history else None)}
             if hasattr(solver, "decision_costs"):  # P1R1-REFINE diagnostics (predicted costs per decision)
                 refine = {"refine_rounds": rounds, "decision_costs": solver.decision_costs}
             return {
