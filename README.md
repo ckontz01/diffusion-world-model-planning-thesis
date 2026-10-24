@@ -35,7 +35,7 @@ Some protocols cite commit hashes from an earlier version of this history; [`COM
 
 ## Branches
 
-`main` holds the commits of every branch. Each branch is kept as it was when its study ended, so its tree shows exactly the code and records that study used. To rerun a study, check out its branch or the commit named in its protocol, not `main`. The branches form two lines.
+`main` holds the commits of every branch. Each branch is kept as it was when its study ended, so its tree shows exactly the code and records that study used. To rerun a study, check out its branch or the commit named in its protocol, not `main`. The branches form three lines.
 
 **1. The main experiment chain (August to October 2026).** Each branch starts from the one before it, so the last branch contains all earlier work.
 
@@ -82,6 +82,12 @@ Some protocols cite commit hashes from an earlier version of this history; [`COM
 | [`world-model-diagnostic-preparation-20261004`][b-wm-rc1] | 17 Oct | WM-DIAG RC1: on saved candidate banks, choosing by real outcome instead of predicted cost would raise Reacher success by about 20 points with both Le-WM and DINO-WM; PushT shows no clear gain. |
 | [`world-model-diagnostic-diag1-saved-20261017`][b-wm-diag1] | 17 Oct | WM-DIAG1: splits the prediction error into a part shared by all candidates and a candidate-specific part; removing the candidate-specific part helps most (Reacher with DINO-WM, +17 points). |
 | [`world-model-diagnostic-diag2-time-20261017`][b-wm-diag2] | 17 Oct | WM-DIAG2: scoring candidates by their minimum predicted cost over time instead of at the end changed success by −12.5 to +3.1 points; it did not beat the endpoint cost. |
+
+**3. Controlled-initialization campaign (19 October 2026).** This branch starts from the commit `main` pointed to before 21 October, the E12 changelog of 20 August.
+
+| Branch | Ended | Study and outcome |
+|---|---|---|
+| [`controlled-init-20261019`][b-ci] | 19 Oct | A planned re-evaluation of the main cohort (1,200 sources, 7,200 episodes) with controlled initialization and the reconstructed native preprocessing. The CPU stage rebuilt the action, proprioception and state normalization from the datasets. Three PushT technical tests, one per trained instance, passed their acceptance checks on the cluster, and the Reacher test failed twice. The campaign itself never launched: the next day the P1R1 studies replaced it with the clean initialization of DTV-EFF1. |
 
 ## How the planner works
 
@@ -324,6 +330,7 @@ Reading the results does not require cluster access. The independent benchmark's
 [b-wm-diag1]: https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/world-model-diagnostic-diag1-saved-20261017
 [b-wm-diag2]: https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/world-model-diagnostic-diag2-time-20261017
 [b-acv]: https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/active-counterfactual-verification-preparation-20260923
+[b-ci]: https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/controlled-init-20261019
 [latest]: cluster/prometheus/INDEPENDENT-PUSHT-RESULT-2026-09-07.md
 [protocol]: cluster/prometheus/INDEPENDENT-PUSHT-PROTOCOL.md
 [data-card]: cluster/prometheus/INDEPENDENT-PUSHT-DATA-CARD.md
