@@ -76,7 +76,7 @@ GOALPROP_ARMS = ("vp_k1", "vp_k300", "gauss_k300", "gauss_tuned_k300", "plain_ce
 # P1R1-GOALPROP-PUSH (docs/p1r1/P1R1-GOALPROP-PUSH-PROTOCOL.md): the same starts with goals
 # from a purposeful scripted pusher (p1r1/pusher.py) after k actions (cohort gpp).
 GOALPROP_PUSH_ROOT = REMOTE / "experiments/goalprop-push-pusht/p1r1-goalprop-push-20261022"
-GOALPROP_COHORTS = ("gpk", "gp24", "gpp")
+GOALPROP_COHORTS = ("gpk", "gp24", "gpp", "gpc")  # gpc: P1R1-E3A's Cube cell P (below)
 
 
 def seed_cohort(cohort: str) -> str:
@@ -138,6 +138,14 @@ BASE_ARMS.update({
     "prism_endframe_k128": dict(family="mppi", K=128, prior="endframe"),
     "mppi_k128": dict(family="mppi", K=128, prior=None),
 })
+
+# P1R1-E3A (docs/p1r1/P1R1-E3A-PROTOCOL.md): the confirmation Cube starts with the environment's render of the goal
+# state as the goal image, for the familiar goal (cell F_r: cohort p4, goal source render) and for the state of a
+# scripted cube pusher (p1r1/cube_pusher.py) after k actions (cell P: cohort gpc); the five P1R1-GOALPROP arms.
+E3A_ROOT = REMOTE / "results/p1r1-e3a"
+E3A_SMOKE_ROOT = REMOTE / "results/p1r1-e3a-smoke"
+E3A_BUILD = REMOTE / "experiments/goalprop-cube/p1r1-e3a-20261024"
+E3A_ARMS = GOALPROP_ARMS
 
 
 def prism_head(task: str, seed: int, goal: str) -> Path:
@@ -229,6 +237,8 @@ def manifest_dir(cohort: str, task: str) -> Path:
         return REMOTE / f"manifests/p1r1-indep/{task}"
     if cohort == "gpp":
         return REMOTE / f"manifests/p1r1-goalprop-push/{task}"
+    if cohort == "gpc":
+        return REMOTE / f"manifests/p1r1-e3a/{task}"
     if cohort in GOALPROP_COHORTS:
         return REMOTE / f"manifests/p1r1-goalprop/{task}"
     return REMOTE / f"manifests/p1r1-{cohort}/{task}"
@@ -237,5 +247,5 @@ def manifest_dir(cohort: str, task: str) -> Path:
 def manifest_tsv(cohort: str, task: str) -> Path:
     name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv",
             "indep": "indep-fresh.tsv", "indep_smoke": "indep-smoke.tsv",
-            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv"}[cohort]
+            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv", "gpc": "gpc.tsv"}[cohort]
     return manifest_dir(cohort, task) / name

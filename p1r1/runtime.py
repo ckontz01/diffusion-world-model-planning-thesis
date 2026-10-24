@@ -254,6 +254,16 @@ class Runner:
         if row["goal_global_row"] != row["source_global_row"] + spec.GOAL_OFFSET - 1:
             raise RuntimeError("goal row differs from start+24")
         data = {k: np.asarray(self.group[k][row["source_global_row"]]) for k in KEYS[self.task]}
+        if "goal_step" in row and row.get("controller") == "cube_push":  # P1R1-E3A: the scripted cube pusher's
+            path = spec.E3A_BUILD / "references" / row["file"]               # state after k actions
+            if self.task != "cube" or sha(path) != row["sha256"]:
+                raise RuntimeError("E3A reference differs")
+            k = row["goal_step"]
+            with np.load(path, allow_pickle=False) as f:
+                goal = {"qpos": f["qpos"][k].copy(), "qvel": f["qvel"][k].copy(),
+                        "privileged_block_0_pos": f["cube_pos"][k].copy(),
+                        "privileged_block_0_quat": f["cube_quat"][k].copy()}
+            return data, goal, None  # goal image: the render
         if "goal_step" in row:  # P1R1-GOALPROP: confirmation start, goal from the P1R1-OOD controller
             # (P1R1-GOALPROP-PUSH: from the scripted pusher, manifest column controller = push)
             root = spec.GOALPROP_PUSH_ROOT if row.get("controller") == "push" else spec.GOALPROP_ROOT
@@ -399,7 +409,7 @@ class Runner:
             # P1R1-OOD, and P1R1-RENDER with goal_source="render": the environment's render of the goal
             # state on separate fresh physics at reset, in place of the dataset goal frame.
             if pixels is None or goal_source == "render":
-                goal = self.rendered_goal(world, row, target, seeds)
+                goal = self.rendered_goal(world, row, target, seeds, start=data)
                 if goal.dtype != np.uint8 or goal.shape[:2] != (1, 1) or goal.shape[-1] != 3:
                     raise RuntimeError(f"rendered goal interface differs: {goal.dtype} {goal.shape}")
             else:
@@ -442,6 +452,7 @@ class Runner:
             return {
                 **refine,
                 **({"goal_source": "render"} if goal_source == "render" else {}),
+                **({"start_render_equal": True} if self.task == "cube" and goal_source == "render" else {}),
                 **({"outline": "dataset"} if outline == "dataset" else {}),
                 **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
                 **({"controller": row["controller"]} if "controller" in row else {}),
@@ -465,30 +476,40 @@ class Runner:
         finally:
             world.close()
 
-    def rendered_goal(self, world, row: dict, target: dict, seeds: dict) -> np.ndarray:
+    def rendered_goal(self, world, row: dict, target: dict, seeds: dict, start: dict | None = None) -> np.ndarray:
         """The environment's render of the goal state, in place of a dataset goal frame.
 
         PushT renders it at reset on separate fresh physics (pusht_fresh_initialization). Reacher
-        (P1R1-OOD-REACHER) renders it here on a separate fresh environment set to the goal state,
-        through the same path that renders the start. Workers run every arm of a start in turn, so
-        the last start's render is cached; the global NumPy and torch random states are restored.
+        (P1R1-OOD-REACHER) and Cube (P1R1-E3A) render it here on a separate fresh environment set to the goal state,
+        through the same path that renders the start. On Cube the start state is rendered the same way first and
+        must equal the episode's own start frame. Workers run every arm of a start in turn, so the last start's
+        render is cached; the global NumPy and torch random states are restored.
         """
         if self.task == "pusht":
             return np.asarray(world.infos["goal"]).copy()
-        if self.task != "reacher":
-            raise RuntimeError("rendered goals exist for PushT and Reacher only")
-        key = (row.get("reference_index"), row.get("episode_id"), row.get("start_step"), row["eval_index"])
+        if self.task not in ("reacher", "cube"):
+            raise RuntimeError("rendered goals exist for PushT, Reacher and Cube only")
+        key = (row.get("reference_index"), row.get("episode_id"), row.get("start_step"), row["eval_index"],
+               row.get("goal_step"))
         if key not in self._goal_cache:
             from dtv_success_cost_r4.native import environment
 
+            def render(state):
+                w, reset = environment(self.task, state, state, seeds["environment"])
+                try:
+                    reset()
+                    return np.asarray(w.infos["pixels"]).copy()
+                finally:
+                    w.close()
+
             np_state, torch_state = np.random.get_state(), torch.random.get_rng_state()
             cuda_state = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
-            goal_world, reset = environment(self.task, target, target, seeds["environment"])
             try:
-                reset()
-                image = np.asarray(goal_world.infos["pixels"]).copy()
+                if self.task == "cube":
+                    if start is None or not np.array_equal(render(start), np.asarray(world.infos["pixels"])):
+                        raise RuntimeError("the goal render path does not reproduce the episode's start frame")
+                image = render(target)
             finally:
-                goal_world.close()
                 np.random.set_state(np_state)
                 torch.random.set_rng_state(torch_state)
                 if cuda_state is not None:
