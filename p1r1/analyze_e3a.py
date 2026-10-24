@@ -43,6 +43,15 @@ def cell(rows, name):
     return {a: tab[a][TASK].mean(axis=1) * 100.0 for a in ARMS}, order, rows
 
 
+def render_checked(r: dict) -> bool:
+    """The start-frame check: exact before amendment 3, within spec.E3A_RENDER_TOLERANCE after it."""
+    if r.get("start_render_equal") is True:
+        return True
+    tol = spec.E3A_RENDER_TOLERANCE
+    return (r.get("start_render_max_abs") is not None and r["start_render_max_abs"] <= tol["levels"]
+            and r["start_render_pixels_differing"] <= tol["pixels"])
+
+
 def one_sided(point: float, draws: np.ndarray, direction: str) -> dict:
     out = summarize(point, draws)
     tail = np.sum(draws >= 0) if direction == "negative" else np.sum(draws <= 0)
@@ -73,7 +82,7 @@ def main() -> None:
 
     rows = {"F_r": load(a.root, "p4"), "P": load(a.root, "gpc")}
     for c, rr in rows.items():
-        if any(r.get("goal_source") != "render" or r.get("start_render_equal") is not True for r in rr):
+        if any(r.get("goal_source") != "render" or not render_checked(r) for r in rr):
             raise RuntimeError(f"cell {c}: an episode did not use the checked rendered goal")
     if any(r.get("controller") != "cube_push" or r.get("goal_step") != k for r in rows["P"]):
         raise RuntimeError("cell P must use the cube pusher's references at the build's goal step")
@@ -138,6 +147,12 @@ def main() -> None:
         "descriptive_F_r_to_P": descriptive, "arm_changes_F_r_to_P": arm_change,
         "descriptive_render_check_F_to_F_r": render_check,
         "descriptive_F_r_to_P_goals_not_met_at_start": unmet,
+        "start_render_check": {c: {
+            "episodes_exact": sum(r.get("start_render_equal") is True for r in cells[c][2]),
+            "episodes_within_tolerance": sum(r.get("start_render_equal") is False for r in cells[c][2]),
+            "largest_pixels_differing": max((r.get("start_render_pixels_differing", 0) for r in cells[c][2]), default=0),
+            "largest_max_abs": max((r.get("start_render_max_abs", 0) for r in cells[c][2]), default=0)}
+            for c in ("F_r", "P")},
         "initially_successful_percent": {c: float(np.mean([r["initial_predicate"] for r in cells[c][2]]) * 100)
                                          for c in cells},
         "build_cells": build.get("cells"),

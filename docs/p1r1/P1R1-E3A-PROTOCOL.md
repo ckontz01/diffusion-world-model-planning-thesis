@@ -149,3 +149,19 @@ transient, and the frames were not kept. The remaining jobs were held while this
 resubmitted from the same snapshot; the worker resumes at the stopped start and reruns its episodes with their own
 seeds, so no episode is selected on its outcome. Every stop and resubmission is recorded in
 `p1r1-outcomes/e3a-records/`. Nothing else changed.
+
+## Amendment 3 (25 October 2026, before any analysis, with all but 105 episodes of cell F_r run)
+
+After amendment 2 the check stopped twelve more jobs, all in shards 5 and 6, and the job of block 6103's shard 5 in
+cell F_r stopped four times in a row at start 279, so that shard could not finish under an exact check. A rerun of that
+shard which saved the frames on a mismatch (job 321135, writing to the smoke directory) stopped at start 273: the goal
+path's render of the start differed from the episode's own start frame in 3 of 50,176 pixels, each by one intensity
+level of 255, and a second render through the goal path equalled the episode's frame exactly. The mismatches are
+therefore rounding differences of the GPU renderer, and an exact check is stricter than its purpose, which is to show
+that goal images and observations come from the same renderer and state; a wrong state, camera or colour, or a visible
+target, would change thousands of pixels by far more. The check now stops an episode only if the frames differ by more
+than two intensity levels or in more than 50 pixels (`spec.E3A_RENDER_TOLERANCE`), and every episode records the
+difference it measured. The analysis accepts an episode that passed the exact check or, from this amendment on, the
+tolerance, and reports how many did each (`p1r1/analyze_e3a.py`). The episodes already run passed the exact check and
+are kept; the remaining shard resumes at its stopped start with the amended code. Every stop is listed in
+`p1r1-outcomes/e3a-records/`. Nothing else changed.

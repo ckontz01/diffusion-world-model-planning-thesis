@@ -146,6 +146,9 @@ E3A_ROOT = REMOTE / "results/p1r1-e3a"
 E3A_SMOKE_ROOT = REMOTE / "results/p1r1-e3a-smoke"
 E3A_BUILD = REMOTE / "experiments/goalprop-cube/p1r1-e3a-20261024"
 E3A_ARMS = GOALPROP_ARMS
+# Amendment 3: the start-frame check tolerates GPU rendering noise of at most this many intensity levels in at most
+# this many pixels (of 224 x 224); larger differences stop the episode.
+E3A_RENDER_TOLERANCE = dict(levels=2, pixels=50)
 
 
 def prism_head(task: str, seed: int, goal: str) -> Path:

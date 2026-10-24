@@ -98,6 +98,7 @@ class Runner:
         t = e11spec.TASK_SPEC[task]
         self.record: dict = {"task": task, "seed": seed, "arms": arms, "arm_specs": self.arm_specs}
         self._goal_cache: dict = {}
+        self._start_render_diff: dict = {}
 
         # Dataset (identifier rows for this job's starts are read per episode).
         self.dataset_path = spec.STABLEWM / t["dataset_file"]
@@ -452,7 +453,7 @@ class Runner:
             return {
                 **refine,
                 **({"goal_source": "render"} if goal_source == "render" else {}),
-                **({"start_render_equal": True} if self.task == "cube" and goal_source == "render" else {}),
+                **(self._start_render_diff if self.task == "cube" and goal_source == "render" else {}),
                 **({"outline": "dataset"} if outline == "dataset" else {}),
                 **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
                 **({"controller": row["controller"]} if "controller" in row else {}),
@@ -482,8 +483,10 @@ class Runner:
         PushT renders it at reset on separate fresh physics (pusht_fresh_initialization). Reacher
         (P1R1-OOD-REACHER) and Cube (P1R1-E3A) render it here on a separate fresh environment set to the goal state,
         through the same path that renders the start. On Cube the start state is rendered the same way first and
-        must equal the episode's own start frame. Workers run every arm of a start in turn, so the last start's
-        render is cached; the global NumPy and torch random states are restored.
+        must match the episode's own start frame, within spec.E3A_RENDER_TOLERANCE (P1R1-E3A amendment 3: GPU
+        rendering noise of one intensity level in a few pixels); the difference is recorded with every episode. Workers
+        run every arm of a start in turn, so the last start's render is cached; the global NumPy and torch random
+        states are restored.
         """
         if self.task == "pusht":
             return np.asarray(world.infos["goal"]).copy()
@@ -506,8 +509,16 @@ class Runner:
             cuda_state = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
             try:
                 if self.task == "cube":
-                    if start is None or not np.array_equal(render(start), np.asarray(world.infos["pixels"])):
-                        raise RuntimeError("the goal render path does not reproduce the episode's start frame")
+                    if start is None:
+                        raise RuntimeError("the start-frame check needs the start state")
+                    d = np.abs(render(start).astype(np.int16) - np.asarray(world.infos["pixels"]).astype(np.int16))
+                    diff = {"start_render_equal": bool(d.max() == 0),
+                            "start_render_pixels_differing": int((d.max(axis=-1) > 0).sum()),
+                            "start_render_max_abs": int(d.max())}
+                    tol = spec.E3A_RENDER_TOLERANCE
+                    if diff["start_render_max_abs"] > tol["levels"] or diff["start_render_pixels_differing"] > tol["pixels"]:
+                        raise RuntimeError(f"the goal render path does not reproduce the episode's start frame: {diff}")
+                    self._start_render_diff = diff
                 image = render(target)
             finally:
                 np.random.set_state(np_state)
