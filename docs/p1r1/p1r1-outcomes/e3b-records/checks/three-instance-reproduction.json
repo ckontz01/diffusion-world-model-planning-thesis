@@ -1,0 +1,67 @@
+{
+ "all_identical": true,
+ "check": "P1R1-E3B: three-instance readings reproduced by the analysis code before any E3B episode",
+ "contrasts": {
+  "vp_k300 - gauss_k300": {
+   "ci95": [
+    2.0833333333333335,
+    4.472222222222221
+   ],
+   "difference_pp": 3.2777777777777772,
+   "frozen_ci95": [
+    2.0833333333333335,
+    4.472222222222221
+   ],
+   "frozen_difference_pp": 3.2777777777777772,
+   "frozen_reading": "superior",
+   "identical": true,
+   "reading": "superior"
+  },
+  "vp_k300 - gauss_tuned_k300": {
+   "ci95": [
+    -2.277777777777778,
+    0.027777777777777384
+   ],
+   "difference_pp": -1.138888888888889,
+   "frozen_ci95": [
+    -2.277777777777778,
+    0.027777777777777384
+   ],
+   "frozen_difference_pp": -1.138888888888889,
+   "frozen_reading": "inconclusive",
+   "identical": true,
+   "reading": "inconclusive"
+  },
+  "vp_k300 - gmm_k300": {
+   "ci95": [
+    1.0,
+    3.2777777777777772
+   ],
+   "difference_pp": 2.138888888888889,
+   "frozen_ci95": [
+    1.0,
+    3.2777777777777772
+   ],
+   "frozen_difference_pp": 2.138888888888889,
+   "frozen_reading": "superior",
+   "identical": true,
+   "reading": "superior"
+  },
+  "vp_k300 - vp_k1": {
+   "ci95": [
+    1.4444444444444449,
+    3.805555555555556
+   ],
+   "difference_pp": 2.638888888888889,
+   "frozen_ci95": [
+    1.4444444444444449,
+    3.805555555555556
+   ],
+   "frozen_difference_pp": 2.638888888888889,
+   "frozen_reading": "superior",
+   "identical": true,
+   "reading": "superior"
+  }
+ },
+ "episodes": 18000
+}

@@ -10,6 +10,14 @@ STABLEWM = REMOTE / "data/stablewm"
 STUDY = "P1R1"
 TASKS = ("pusht", "reacher", "cube")
 SEEDS = (6101, 6102, 6103)
+# P1R1-E3B (docs/p1r1/P1R1-E3B-PROTOCOL.md): two more trained instances of every proposer in the primary family,
+# trained with the confirmation study's recipes (the E10M script from its frozen snapshot; p1r1/train_gmm.py).
+E3B_SEEDS = (6104, 6105)
+ALL_SEEDS = SEEDS + E3B_SEEDS
+E3B_ROOT = REMOTE / "results/p1r1-e3b"
+E3B_SMOKE_ROOT = REMOTE / "results/p1r1-e3b-smoke"
+E3B_ARMS = ("vp_k1", "vp_k300", "gauss_k300", "gauss_tuned_k300", "gmm_k300")
+E10M_SNAPSHOT = REMOTE / "snapshots/gdp-cem-e10m-3231a9d92fc7f6eb"
 GOAL_OFFSET = 25  # dataset goal row = start + 24, as in E11/E13
 BUDGET = 50  # primitive actions per episode
 CADENCE = 25  # primitive actions per plan (five blocks of five)
@@ -68,7 +76,7 @@ GOALPROP_ARMS = ("vp_k1", "vp_k300", "gauss_k300", "gauss_tuned_k300", "plain_ce
 # P1R1-GOALPROP-PUSH (docs/p1r1/P1R1-GOALPROP-PUSH-PROTOCOL.md): the same starts with goals
 # from a purposeful scripted pusher (p1r1/pusher.py) after k actions (cohort gpp).
 GOALPROP_PUSH_ROOT = REMOTE / "experiments/goalprop-push-pusht/p1r1-goalprop-push-20261022"
-GOALPROP_COHORTS = ("gpk", "gp24", "gpp")
+GOALPROP_COHORTS = ("gpk", "gp24", "gpp", "gpc")  # gpc: P1R1-E3A's Cube cell P (below)
 
 
 def seed_cohort(cohort: str) -> str:
@@ -116,6 +124,35 @@ BASE_ARMS.update({
     "gmm_cem": dict(family="gmm", K=300, refine_steps=REFINE_STEPS),
     "random_k300": dict(family="random", K=300),
 })
+
+
+# P1R1-E4 (docs/p1r1/P1R1-E4-PROTOCOL.md): E12's PRISM prior-guided MPPI with its frozen Stage-B prior heads, on the
+# tasks where those heads passed E12's training-validity criterion; the tuned Gaussian is rerun in the same jobs.
+E4_ROOT = REMOTE / "results/p1r1-e4"
+E4_SMOKE_ROOT = REMOTE / "results/p1r1-e4-smoke"
+E4_TASKS = ("pusht", "cube")
+E4_ARMS = ("prism_h25_k128", "prism_endframe_k128", "mppi_k128", "gauss_tuned_k300")
+MPPI = dict(iterations=30, temperature=0.5, topk=30, sigma_floor=0.05, prior_scale=1.0)  # E12 section 5.2
+BASE_ARMS.update({
+    "prism_h25_k128": dict(family="mppi", K=128, prior="h25"),
+    "prism_endframe_k128": dict(family="mppi", K=128, prior="endframe"),
+    "mppi_k128": dict(family="mppi", K=128, prior=None),
+})
+
+# P1R1-E3A (docs/p1r1/P1R1-E3A-PROTOCOL.md): the confirmation Cube starts with the environment's render of the goal
+# state as the goal image, for the familiar goal (cell F_r: cohort p4, goal source render) and for the state of a
+# scripted cube pusher (p1r1/cube_pusher.py) after k actions (cell P: cohort gpc); the five P1R1-GOALPROP arms.
+E3A_ROOT = REMOTE / "results/p1r1-e3a"
+E3A_SMOKE_ROOT = REMOTE / "results/p1r1-e3a-smoke"
+E3A_BUILD = REMOTE / "experiments/goalprop-cube/p1r1-e3a-20261024"
+E3A_ARMS = GOALPROP_ARMS
+# Amendment 3: the start-frame check tolerates GPU rendering noise of at most this many intensity levels in at most
+# this many pixels (of 224 x 224); larger differences stop the episode.
+E3A_RENDER_TOLERANCE = dict(levels=2, pixels=50)
+
+
+def prism_head(task: str, seed: int, goal: str) -> Path:
+    return REMOTE / f"results/acid-alternative/gdp-cem-e12/stage-b/{task}/seed-{seed}/prism-head-{goal}"
 
 
 def calibration() -> dict:
@@ -172,7 +209,9 @@ def e11_task(task: str) -> dict:
 
 
 def proposal_summary(task: str, condition: str, seed: int) -> Path:
-    """Exact E11 proposal artifacts (run_gdp_cem_e11_evaluate.slurm)."""
+    """Exact E11 proposal artifacts (run_gdp_cem_e11_evaluate.slurm); P1R1-E3B's for seeds 6104 and 6105."""
+    if seed in E3B_SEEDS:
+        return E3B_ROOT / f"train/{task}/{condition}/seed-{seed}/summary.json"
     t = e11_task(task)
     base = REMOTE / "results/acid-alternative"
     if seed == 6101:
@@ -189,6 +228,8 @@ def acid_checkpoint(task: str, seed: int) -> Path:
 
 
 def gmm_checkpoint(task: str, seed: int, modes: int) -> Path:
+    if seed in E3B_SEEDS:
+        return E3B_ROOT / f"gmm-train/{task}/m{modes}/seed-{seed}/best.pt"
     return REMOTE / f"results/p1r1/gmm-train/{task}/m{modes}/seed-{seed}/best.pt"
 
 
@@ -199,6 +240,8 @@ def manifest_dir(cohort: str, task: str) -> Path:
         return REMOTE / f"manifests/p1r1-indep/{task}"
     if cohort == "gpp":
         return REMOTE / f"manifests/p1r1-goalprop-push/{task}"
+    if cohort == "gpc":
+        return REMOTE / f"manifests/p1r1-e3a/{task}"
     if cohort in GOALPROP_COHORTS:
         return REMOTE / f"manifests/p1r1-goalprop/{task}"
     return REMOTE / f"manifests/p1r1-{cohort}/{task}"
@@ -207,5 +250,5 @@ def manifest_dir(cohort: str, task: str) -> Path:
 def manifest_tsv(cohort: str, task: str) -> Path:
     name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv",
             "indep": "indep-fresh.tsv", "indep_smoke": "indep-smoke.tsv",
-            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv"}[cohort]
+            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv", "gpc": "gpc.tsv"}[cohort]
     return manifest_dir(cohort, task) / name

@@ -11,6 +11,7 @@ the 50-action budget, and the t0 predicate is recorded separately.
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import time
 from pathlib import Path
@@ -97,6 +98,7 @@ class Runner:
         t = e11spec.TASK_SPEC[task]
         self.record: dict = {"task": task, "seed": seed, "arms": arms, "arm_specs": self.arm_specs}
         self._goal_cache: dict = {}
+        self._start_render_diff: dict = {}
 
         # Dataset (identifier rows for this job's starts are read per episode).
         self.dataset_path = spec.STABLEWM / t["dataset_file"]
@@ -129,16 +131,24 @@ class Runner:
             self.wm.interpolate_pos_encoding = True
         self.record["world_model_sha256"] = t["world_model_sha256"]
 
-        # Proposers: exact E11 checkpoints through E11's own hash-checked loader.
+        # Proposers: exact E11 checkpoints through E11's own hash-checked loader; P1R1-E3B's seeds 6104 and 6105
+        # through the E10M loader E11 uses for seeds 6102 and 6103, checked against the frozen E3B training record.
         self.models: dict = {}
+
+        def proposal(condition):
+            if seed in spec.E3B_SEEDS:
+                from p1r1 import e3b
+
+                return e3b.load_proposer(task, condition, seed, self.device)
+            return e11eval.load_proposal(spec.proposal_summary(task, condition, seed), task=task,
+                                         condition=condition, seed=seed, device=self.device)
+
         if "velocity" in families:
-            m, p, r = e11eval.load_proposal(spec.proposal_summary(task, "vp_true", seed), task=task,
-                                            condition="vp_true", seed=seed, device=self.device)
+            m, p, r = proposal("vp_true")
             self.models["velocity"] = (m, p)
             self.record["velocity_checkpoint_sha256"] = r.get("checkpoint_sha256")
         if "gaussian" in families:
-            m, p, r = e11eval.load_proposal(spec.proposal_summary(task, "gaussian_true", seed), task=task,
-                                            condition="gaussian_true", seed=seed, device=self.device)
+            m, p, r = proposal("gaussian_true")
             self.models["gaussian"] = (m, p)
             self.record["gaussian_checkpoint_sha256"] = r.get("checkpoint_sha256")
         if "gmm" in families:
@@ -149,6 +159,11 @@ class Runner:
                     continue
                 modes = s.get("fixed_modes") or int(s["modes_by_task"][task])
                 path = spec.gmm_checkpoint(task, seed, modes)
+                if seed in spec.E3B_SEEDS:
+                    from p1r1 import e3b
+
+                    if sha(path) != e3b.gmm_sha256(task, seed, modes):
+                        raise RuntimeError("E3B mixture checkpoint differs from the frozen record")
                 payload = torch.load(path, map_location="cpu", weights_only=False)
                 if payload.get("kind") != "p1r1_gmm_checkpoint" or payload["task"] != task or payload["seed"] != seed \
                         or payload["modes"] != modes:
@@ -157,7 +172,28 @@ class Runner:
                 model.load_state_dict(payload["ema_state_dict"], strict=True)
                 self.models[("gmm", modes)] = (model.to(self.device).eval().requires_grad_(False), payload)
                 self.record[f"gmm_m{modes}_checkpoint_sha256"] = sha(path)
+        priors = sorted({s["prior"] for s in self.arm_specs.values() if s["family"] == "mppi" and s.get("prior")})
+        if priors:  # P1R1-E4: E12's frozen PRISM prior heads, valid ones only
+            from gdp_cem_e12_prism_models import PrismPriorHead
+
+            self.prism_heads = {}
+            for goal in priors:
+                d = spec.prism_head(task, seed, goal)
+                summary = json.loads((d / "summary.json").read_text())
+                if (summary.get("status") != "ok" or summary.get("task") != task or summary.get("seed") != seed
+                        or summary.get("goal_mode") != goal or sha(d / "best.pt") != summary["checkpoint_sha256"]):
+                    raise RuntimeError("PRISM prior head differs or failed its validity criterion")
+                payload = torch.load(d / "best.pt", map_location="cpu", weights_only=False)
+                if (payload.get("kind") != "gdp_cem_e12_prism_prior_head_checkpoint" or payload["task"] != task
+                        or payload["seed"] != seed or payload["goal_mode"] != goal):
+                    raise RuntimeError("PRISM prior head identity differs")
+                head = PrismPriorHead(**payload["model_config"])
+                head.load_state_dict(payload["state_dict"], strict=True)
+                self.prism_heads[goal] = (head.to(self.device).eval().requires_grad_(False), payload)
+                self.record[f"prism_{goal}_checkpoint_sha256"] = summary["checkpoint_sha256"]
         if any(s.get("scorer") == "acid" for s in self.arm_specs.values()):
+            if seed in spec.E3B_SEEDS:
+                raise RuntimeError("P1R1-E3B trains no ACID scorer")
             path = spec.acid_checkpoint(task, seed)
             expected = e11spec.CORE_CHECKPOINT_SHA256[task]["acid"][spec.SEEDS.index(seed)]
             if sha(path) != expected:
@@ -219,6 +255,16 @@ class Runner:
         if row["goal_global_row"] != row["source_global_row"] + spec.GOAL_OFFSET - 1:
             raise RuntimeError("goal row differs from start+24")
         data = {k: np.asarray(self.group[k][row["source_global_row"]]) for k in KEYS[self.task]}
+        if "goal_step" in row and row.get("controller") == "cube_push":  # P1R1-E3A: the scripted cube pusher's
+            path = spec.E3A_BUILD / "references" / row["file"]               # state after k actions
+            if self.task != "cube" or sha(path) != row["sha256"]:
+                raise RuntimeError("E3A reference differs")
+            k = row["goal_step"]
+            with np.load(path, allow_pickle=False) as f:
+                goal = {"qpos": f["qpos"][k].copy(), "qvel": f["qvel"][k].copy(),
+                        "privileged_block_0_pos": f["cube_pos"][k].copy(),
+                        "privileged_block_0_quat": f["cube_quat"][k].copy()}
+            return data, goal, None  # goal image: the render
         if "goal_step" in row:  # P1R1-GOALPROP: confirmation start, goal from the P1R1-OOD controller
             # (P1R1-GOALPROP-PUSH: from the scripted pusher, manifest column controller = push)
             root = spec.GOALPROP_PUSH_ROOT if row.get("controller") == "push" else spec.GOALPROP_ROOT
@@ -259,6 +305,24 @@ class Runner:
                 cost = CountingCost(self.wm).to(self.device)
             solver = self.swm.solver.CEMSolver(model=cost, batch_size=1, num_samples=300, var_scale=1.0, n_steps=30,
                                               topk=30, device=self.device, seed=seeds["planner"])
+            return solver, None, cost
+        if s["family"] == "mppi":  # P1R1-E4: E12's PRISM PoG-MPPI; without a prior, the same MPPI alone
+            from gdp_cem_e12_prism_models import PrismFixedStdMPPISolver, PrismHeadConditioner
+
+            cost = CountingCost(self.wm).to(self.device)
+            conditioner = None
+            if s.get("prior"):
+                head, payload = self.prism_heads[s["prior"]]
+                conditioner = PrismHeadConditioner(
+                    self.wm, head, p1_action_mean=torch.as_tensor(payload["p1_action_mean"], dtype=torch.float32),
+                    p1_action_std=torch.as_tensor(payload["p1_action_std"], dtype=torch.float32),
+                    planner_action_mean=torch.as_tensor(self.action_scaler.mean_, dtype=torch.float32),
+                    planner_action_std=torch.as_tensor(self.action_scaler.scale_, dtype=torch.float32))
+            m = spec.MPPI
+            solver = PrismFixedStdMPPISolver(model=cost, batch_size=1, num_samples=int(s["K"]), var_scale=1.0,
+                                             n_steps=m["iterations"], topk=m["topk"], temperature=m["temperature"],
+                                             device=self.device, seed=seeds["planner"], prior_conditioner=conditioner,
+                                             sigma_floor=m["sigma_floor"], prior_sigma_scale=m["prior_scale"])
             return solver, None, cost
         cost = CountingCost(self.wm).to(self.device)
         if s["family"] == "velocity":
@@ -346,7 +410,7 @@ class Runner:
             # P1R1-OOD, and P1R1-RENDER with goal_source="render": the environment's render of the goal
             # state on separate fresh physics at reset, in place of the dataset goal frame.
             if pixels is None or goal_source == "render":
-                goal = self.rendered_goal(world, row, target, seeds)
+                goal = self.rendered_goal(world, row, target, seeds, start=data)
                 if goal.dtype != np.uint8 or goal.shape[:2] != (1, 1) or goal.shape[-1] != 3:
                     raise RuntimeError(f"rendered goal interface differs: {goal.dtype} {goal.shape}")
             else:
@@ -378,11 +442,18 @@ class Runner:
             k = self.arm_specs[arm].get("K")
             rounds = int(self.arm_specs[arm].get("refine_steps") or 1)
             refine = {}
+            if self.arm_specs[arm]["family"] == "mppi":  # P1R1-E4: MPPI iterations and the prior's spread
+                rounds = spec.MPPI["iterations"]
+                prior = getattr(solver, "prior_conditioner", None)
+                refine = {"mppi_iterations": rounds, "prior_sigma_mean": (
+                    float(np.mean([h["sigma_mean"] for h in prior.diagnostic_history])) if prior is not None
+                    and prior.diagnostic_history else None)}
             if hasattr(solver, "decision_costs"):  # P1R1-REFINE diagnostics (predicted costs per decision)
                 refine = {"refine_rounds": rounds, "decision_costs": solver.decision_costs}
             return {
                 **refine,
                 **({"goal_source": "render"} if goal_source == "render" else {}),
+                **(self._start_render_diff if self.task == "cube" and goal_source == "render" else {}),
                 **({"outline": "dataset"} if outline == "dataset" else {}),
                 **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
                 **({"controller": row["controller"]} if "controller" in row else {}),
@@ -406,30 +477,50 @@ class Runner:
         finally:
             world.close()
 
-    def rendered_goal(self, world, row: dict, target: dict, seeds: dict) -> np.ndarray:
+    def rendered_goal(self, world, row: dict, target: dict, seeds: dict, start: dict | None = None) -> np.ndarray:
         """The environment's render of the goal state, in place of a dataset goal frame.
 
         PushT renders it at reset on separate fresh physics (pusht_fresh_initialization). Reacher
-        (P1R1-OOD-REACHER) renders it here on a separate fresh environment set to the goal state,
-        through the same path that renders the start. Workers run every arm of a start in turn, so
-        the last start's render is cached; the global NumPy and torch random states are restored.
+        (P1R1-OOD-REACHER) and Cube (P1R1-E3A) render it here on a separate fresh environment set to the goal state,
+        through the same path that renders the start. On Cube the start state is rendered the same way first and
+        must match the episode's own start frame, within spec.E3A_RENDER_TOLERANCE (P1R1-E3A amendment 3: GPU
+        rendering noise of one intensity level in a few pixels); the difference is recorded with every episode. Workers
+        run every arm of a start in turn, so the last start's render is cached; the global NumPy and torch random
+        states are restored.
         """
         if self.task == "pusht":
             return np.asarray(world.infos["goal"]).copy()
-        if self.task != "reacher":
-            raise RuntimeError("rendered goals exist for PushT and Reacher only")
-        key = (row.get("reference_index"), row.get("episode_id"), row.get("start_step"), row["eval_index"])
+        if self.task not in ("reacher", "cube"):
+            raise RuntimeError("rendered goals exist for PushT, Reacher and Cube only")
+        key = (row.get("reference_index"), row.get("episode_id"), row.get("start_step"), row["eval_index"],
+               row.get("goal_step"))
         if key not in self._goal_cache:
             from dtv_success_cost_r4.native import environment
 
+            def render(state):
+                w, reset = environment(self.task, state, state, seeds["environment"])
+                try:
+                    reset()
+                    return np.asarray(w.infos["pixels"]).copy()
+                finally:
+                    w.close()
+
             np_state, torch_state = np.random.get_state(), torch.random.get_rng_state()
             cuda_state = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
-            goal_world, reset = environment(self.task, target, target, seeds["environment"])
             try:
-                reset()
-                image = np.asarray(goal_world.infos["pixels"]).copy()
+                if self.task == "cube":
+                    if start is None:
+                        raise RuntimeError("the start-frame check needs the start state")
+                    d = np.abs(render(start).astype(np.int16) - np.asarray(world.infos["pixels"]).astype(np.int16))
+                    diff = {"start_render_equal": bool(d.max() == 0),
+                            "start_render_pixels_differing": int((d.max(axis=-1) > 0).sum()),
+                            "start_render_max_abs": int(d.max())}
+                    tol = spec.E3A_RENDER_TOLERANCE
+                    if diff["start_render_max_abs"] > tol["levels"] or diff["start_render_pixels_differing"] > tol["pixels"]:
+                        raise RuntimeError(f"the goal render path does not reproduce the episode's start frame: {diff}")
+                    self._start_render_diff = diff
+                image = render(target)
             finally:
-                goal_world.close()
                 np.random.set_state(np_state)
                 torch.random.set_rng_state(torch_state)
                 if cuda_state is not None:

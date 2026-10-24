@@ -60,6 +60,17 @@ main text with the claim it bears on.
 - Decision: (a) two one-sided paired tests, Holm across two; supported if both hold. (b) H1 to H4
   read with the confirmation study's rule on the five instances; supported if all four readings equal the
   three-instance readings.
+- Status (24 October 2026), part (b): run under `P1R1-E3B-PROTOCOL.md` (two more trained instances of each
+  proposer, 12,000 new episodes; `p1r1-outcomes/e3b-analysis.json`). Supported: on five instances, with intervals
+  that resample instances as well as starts, all four readings equal the three-instance ones. Diffusion leads the
+  unit-temperature Gaussian by 2.8 points, the mixture by 2.2 and its own K = 1 by 2.5 (all superior), and trails
+  the tuned Gaussian by 1.1 (inconclusive).
+- Status (25 October 2026), part (a): run under `P1R1-E3A-PROTOCOL.md` with a scripted pusher that never grasps
+  (12,000 episodes; `p1r1-outcomes/e3a-analysis.json`). Supported: from the familiar Cube goals to the pusher's
+  goals at matched distance (k = 20), diffusion's lead over CEM falls by 39.1 points, from +31.9 to -7.2, and the
+  value of ranking rises by 11.7, from 0 (one-sided p < 0.001 each). Every learned proposer loses 51 to 66 points
+  and CEM 15.6, so on these goals CEM is ahead of every learned proposer (52.5% against 33.7 to 48.4%);
+  sharpening the Gaussian costs 3.0 points, and diffusion and the tuned Gaussian stay level.
 
 ## E4. PRISM's prior-guided MPPI
 
@@ -70,6 +81,12 @@ main text with the claim it bears on.
   decision.
 - Decision: supported if the upper end of the one-sided 95% interval of PRISM minus the tuned
   Gaussian is below +2 points; refuted if PRISM is superior by the confirmation study's one-sided rule.
+- Status (24 October 2026): run under `P1R1-E4-PROTOCOL.md` on PushT and Cube, where E12's prior heads pass
+  the training-validity criterion (9,600 episodes; `p1r1-outcomes/e4-analysis.json`). Supported: with the primary
+  prior, PRISM's planner trails the tuned Gaussian ranked once by 4.8 points (95% interval -6.5 to -3.3; PushT -7.5,
+  Cube -2.2) and takes about twelve times longer per decision (1.67 against 0.14 seconds). The prior adds 37.3
+  points over the same MPPI without it; with the published end-frame prior the planner trails the tuned Gaussian
+  by 14.0.
 
 ## E5. A real robot
 

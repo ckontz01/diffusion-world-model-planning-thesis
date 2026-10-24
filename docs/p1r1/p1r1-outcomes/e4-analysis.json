@@ -1,0 +1,267 @@
+{
+ "arms": [
+  "prism_h25_k128",
+  "prism_endframe_k128",
+  "mppi_k128",
+  "gauss_tuned_k300"
+ ],
+ "bootstrap": {
+  "draws": 100000,
+  "seed": 2026102002,
+  "task_weights": "equal over PushT and Cube",
+  "unit": "start (3 blocks averaged)"
+ },
+ "decision": "supported",
+ "episodes": 9600,
+ "margin_pp": 2.0,
+ "mean_wm_cost_calls_per_decision": {
+  "gauss_tuned_k300": {
+   "cube": 1.0,
+   "pusht": 1.0
+  },
+  "mppi_k128": {
+   "cube": 30.0,
+   "pusht": 30.0
+  },
+  "prism_endframe_k128": {
+   "cube": 30.0,
+   "pusht": 30.0
+  },
+  "prism_h25_k128": {
+   "cube": 30.0,
+   "pusht": 30.0
+  }
+ },
+ "median_decision_seconds": {
+  "gauss_tuned_k300": {
+   "cube": 0.1346906684921123,
+   "pusht": 0.13278236996848136
+  },
+  "mppi_k128": {
+   "cube": 1.6459192739566788,
+   "pusht": 1.64055528503377
+  },
+  "prism_endframe_k128": {
+   "cube": 1.6702105310978368,
+   "pusht": 1.6647903209668584
+  },
+  "prism_h25_k128": {
+   "cube": 1.67012928891927,
+   "pusht": 1.6651726335985586
+  }
+ },
+ "primary": {
+  "bootstrap_p_one_sided": 1.0,
+  "ci90": [
+   -6.208333333333333,
+   -3.5
+  ],
+  "ci95": [
+   -6.458333333333334,
+   -3.25
+  ],
+  "contrast": "prism_h25_k128 - gauss_tuned_k300",
+  "difference_pp": -4.833333333333334,
+  "lower95_one_sided": -6.208333333333333,
+  "per_task_pp": {
+   "cube": -2.166666666666667,
+   "pusht": -7.5
+  },
+  "sign_test": {
+   "negative": 116,
+   "p_one_sided": 0.9999999929169955,
+   "positive": 46,
+   "ties": 638
+  },
+  "upper95_one_sided": -3.5
+ },
+ "prior_sigma_mean": {
+  "prism_endframe_k128": {
+   "cube": 0.5764531226828694,
+   "pusht": 0.7756537503438691
+  },
+  "prism_h25_k128": {
+   "cube": 0.460469772182405,
+   "pusht": 0.42569469635685286
+  }
+ },
+ "rerun_tuned_gaussian": {
+  "episodes": 2400,
+  "gpus": [
+   "NVIDIA RTX 6000 Ada Generation"
+  ],
+  "same_outcome": 2398
+ },
+ "secondary": {
+  "mppi_k128 - gauss_tuned_k300": {
+   "bootstrap_p_one_sided": 1.0,
+   "ci90": [
+    -44.625,
+    -39.75
+   ],
+   "ci95": [
+    -45.083333333333336,
+    -39.25
+   ],
+   "difference_pp": -42.166666666666664,
+   "lower95_one_sided": -44.625,
+   "per_task_pp": {
+    "cube": -50.0,
+    "pusht": -34.33333333333333
+   },
+   "sign_test": {
+    "negative": 490,
+    "p_one_sided": 1.0,
+    "positive": 19,
+    "ties": 291
+   }
+  },
+  "prism_endframe_k128 - gauss_tuned_k300": {
+   "bootstrap_p_one_sided": 1.0,
+   "ci90": [
+    -15.708333333333336,
+    -12.208333333333336
+   ],
+   "ci95": [
+    -16.083333333333336,
+    -11.875000000000002
+   ],
+   "difference_pp": -13.958333333333334,
+   "lower95_one_sided": -15.708333333333336,
+   "per_task_pp": {
+    "cube": -13.25,
+    "pusht": -14.666666666666668
+   },
+   "sign_test": {
+    "negative": 245,
+    "p_one_sided": 1.0,
+    "positive": 37,
+    "ties": 518
+   }
+  },
+  "prism_endframe_k128 - prism_h25_k128": {
+   "bootstrap_p_one_sided": 1.0,
+   "ci90": [
+    -10.666666666666668,
+    -7.625
+   ],
+   "ci95": [
+    -10.958333333333334,
+    -7.333333333333334
+   ],
+   "difference_pp": -9.125000000000002,
+   "lower95_one_sided": -10.666666666666668,
+   "per_task_pp": {
+    "cube": -11.083333333333336,
+    "pusht": -7.166666666666668
+   },
+   "sign_test": {
+    "negative": 200,
+    "p_one_sided": 1.0,
+    "positive": 47,
+    "ties": 553
+   }
+  },
+  "prism_h25_k128 - mppi_k128": {
+   "bootstrap_p_one_sided": 9.99990000099999e-06,
+   "ci90": [
+    34.95833333333333,
+    39.708333333333336
+   ],
+   "ci95": [
+    34.5,
+    40.20833333333333
+   ],
+   "difference_pp": 37.33333333333334,
+   "lower95_one_sided": 34.95833333333333,
+   "per_task_pp": {
+    "cube": 47.83333333333334,
+    "pusht": 26.833333333333336
+   },
+   "sign_test": {
+    "negative": 37,
+    "p_one_sided": 2.4169435436153594e-95,
+    "positive": 464,
+    "ties": 299
+   }
+  }
+ },
+ "study": "P1R1-E4",
+ "success_percent": {
+  "gauss_tuned_k300": {
+   "cube": 100.0,
+   "equal_task": 94.95833333333334,
+   "pusht": 89.91666666666667
+  },
+  "mppi_k128": {
+   "cube": 50.0,
+   "equal_task": 52.791666666666664,
+   "pusht": 55.58333333333333
+  },
+  "prism_endframe_k128": {
+   "cube": 86.75,
+   "equal_task": 81.0,
+   "pusht": 75.25
+  },
+  "prism_h25_k128": {
+   "cube": 97.83333333333334,
+   "equal_task": 90.125,
+   "pusht": 82.41666666666667
+  }
+ },
+ "success_percent_by_seed": {
+  "gauss_tuned_k300": {
+   "cube": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "pusht": [
+    90.0,
+    90.75,
+    89.0
+   ]
+  },
+  "mppi_k128": {
+   "cube": [
+    49.5,
+    50.24999999999999,
+    50.24999999999999
+   ],
+   "pusht": [
+    55.50000000000001,
+    55.00000000000001,
+    56.25
+   ]
+  },
+  "prism_endframe_k128": {
+   "cube": [
+    88.25,
+    84.75,
+    87.25
+   ],
+   "pusht": [
+    74.25,
+    74.75,
+    76.75
+   ]
+  },
+  "prism_h25_k128": {
+   "cube": [
+    96.75,
+    98.0,
+    98.75
+   ],
+   "pusht": [
+    80.75,
+    84.0,
+    82.5
+   ]
+  }
+ },
+ "tasks": [
+  "pusht",
+  "cube"
+ ],
+ "time_prediction_holds": true
+}

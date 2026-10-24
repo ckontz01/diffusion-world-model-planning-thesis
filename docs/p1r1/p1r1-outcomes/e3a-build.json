@@ -1,0 +1,98 @@
+{
+ "cells": {
+  "F": {
+   "cube_displacement_m": {
+    "p10": 0.0,
+    "p25": 0.0011,
+    "p50": 0.0939,
+    "p75": 0.2182,
+    "p90": 0.2939
+   },
+   "fraction_displacement_below_1cm": 0.3275,
+   "fraction_within_success_threshold": 0.3775,
+   "goal_cube_height_m": {
+    "p10": 0.02,
+    "p25": 0.02,
+    "p50": 0.02,
+    "p75": 0.1186,
+    "p90": 0.2317
+   }
+  },
+  "P": {
+   "cube_displacement_m": {
+    "p10": 0.058,
+    "p25": 0.0753,
+    "p50": 0.0981,
+    "p75": 0.139,
+    "p90": 0.231
+   },
+   "fraction_displacement_below_1cm": 0.0,
+   "fraction_progress_toward_target_at_least_2cm": 0.945,
+   "fraction_within_success_threshold": 0.0275,
+   "goal_cube_height_m": {
+    "p10": 0.0198,
+    "p25": 0.02,
+    "p50": 0.02,
+    "p75": 0.0218,
+    "p90": 0.0251
+   }
+  },
+  "P24": {
+   "cube_displacement_m": {
+    "p10": 0.0746,
+    "p25": 0.0867,
+    "p50": 0.107,
+    "p75": 0.149,
+    "p90": 0.2354
+   },
+   "fraction_displacement_below_1cm": 0.0,
+   "fraction_progress_toward_target_at_least_2cm": 0.9725,
+   "fraction_within_success_threshold": 0.005,
+   "goal_cube_height_m": {
+    "p10": 0.0198,
+    "p25": 0.02,
+    "p50": 0.02,
+    "p75": 0.0228,
+    "p90": 0.025
+   }
+  }
+ },
+ "familiar_median_cube_displacement_m": 0.09388099839242292,
+ "goal_step_k": 20,
+ "manifests": {
+  "cohorts": {
+   "gpc": {
+    "goal_step": 20,
+    "rows": 400,
+    "tsv_sha256": "53e09cfb42f8746ca3bc63f02bac6922aba2caa449c7f8182516c9cf7cb20126"
+   }
+  },
+  "goal_step_k": 20,
+  "references_json_sha256": "d9009d12770f90a458e173f0d8a619336c3939d41e3f285a414ef24f745ff4ee"
+ },
+ "models_called": false,
+ "phase_fraction": {
+  "approach": 0.2232,
+  "hold": 0.0829,
+  "over": 0.1197,
+  "push": 0.3671,
+  "release": 0.1508,
+  "rise": 0.0563
+ },
+ "pilot_median_by_k": {
+  "12": 0.04702880340477597,
+  "16": 0.07815455914922344,
+  "20": 0.0958477601946469,
+  "24": 0.10868502003883679,
+  "4": 6.436678870126745e-05,
+  "8": 0.009448967521273876
+ },
+ "pilot_rollouts": 400,
+ "references": 400,
+ "rejected_attempts": 0,
+ "replay_validated": 400,
+ "starts_match_confirmation": 400,
+ "study": "P1R1-E3A references",
+ "target_fallbacks": 3,
+ "target_full_circle": 99
+}

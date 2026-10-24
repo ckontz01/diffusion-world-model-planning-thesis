@@ -36,9 +36,9 @@ def done_keys(path: Path) -> set:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24", "gpp"), required=True)
+    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24", "gpp", "gpc"), required=True)
     p.add_argument("--task", choices=spec.TASKS, required=True)
-    p.add_argument("--seed", type=int, choices=spec.SEEDS, required=True)
+    p.add_argument("--seed", type=int, choices=spec.ALL_SEEDS, required=True)
     p.add_argument("--shard", type=int, required=True)
     p.add_argument("--arms", required=True, help="comma-separated arm names")
     p.add_argument("--limit", type=int, default=None, help="development smoke: first N starts only")
@@ -53,14 +53,34 @@ def main() -> None:
     if a.world_model == "dino" and (a.task != "pusht" or a.cohort not in ("p4", "gpk") or a.outline != "dataset"
                                     or (a.cohort == "p4" and a.goal_source != "render")):
         raise SystemExit("P1R1-E1 covers PushT cells F (p4, rendered goals) and M16 (gpk) with the corrected renderer")
-    if a.goal_source == "render" and (a.task not in ("pusht", "reacher") or a.cohort != "p4"):
-        raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts only")
+    e3a_roots = (spec.E3A_ROOT, spec.E3A_SMOKE_ROOT)
+    if a.goal_source == "render" and not ((a.task in ("pusht", "reacher") and a.cohort == "p4")
+                                          or (a.task == "cube" and a.output_root in e3a_roots)):
+        raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts; P1R1-E3A the Cube ones")
     if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24", "gpp", "d3")):
         # P1R1-OUTLINE (confirmation starts, dataset goal frames), P1R1-OUTLINE-OOD (unfamiliar
         # references) and P1R1-OUTLINE-GOALPROP (the goal-property cohorts, and the confirmation
         # starts with rendered goals); rendered goal images come from the same corrected environment
         raise SystemExit("the outline correction covers the PushT confirmation, unfamiliar and goal-property cohorts only")
     arms = [x for x in a.arms.split(",") if x]
+    if (a.cohort == "gpc" or a.output_root in e3a_roots) and (
+            a.output_root not in e3a_roots or a.cohort not in ("p4", "gpc") or a.task != "cube"
+            or a.seed not in spec.SEEDS or set(arms) - set(spec.E3A_ARMS) or a.goal_source != "render"
+            or a.outline != "native" or a.world_model != "lewm"):
+        raise SystemExit("P1R1-E3A: Cube cells F_r (p4) and P (gpc), rendered goals, the five arms, its own root")
+    e3b_roots = (spec.E3B_ROOT, spec.E3B_SMOKE_ROOT)
+    if a.seed in spec.E3B_SEEDS and (a.cohort != "p4" or set(arms) - set(spec.E3B_ARMS) or a.output_root not in e3b_roots
+                                     or a.goal_source != "dataset" or a.outline != "native" or a.world_model != "lewm"):
+        raise SystemExit("P1R1-E3B: seeds 6104 and 6105 run the H1-H4 arms on the confirmation cohort, into its own root")
+    if a.output_root in e3b_roots and a.seed not in spec.E3B_SEEDS:
+        raise SystemExit("P1R1-E3B roots hold seeds 6104 and 6105 only")
+    e4_roots = (spec.E4_ROOT, spec.E4_SMOKE_ROOT)
+    mppi = any(spec.arm_spec(x).get("family") == "mppi" for x in arms)
+    if (mppi or a.output_root in e4_roots) and (
+            a.output_root not in e4_roots or a.cohort != "p4" or a.task not in spec.E4_TASKS or a.seed not in spec.SEEDS
+            or set(arms) - set(spec.E4_ARMS) or a.goal_source != "dataset" or a.outline != "native"
+            or a.world_model != "lewm"):
+        raise SystemExit("P1R1-E4: the MPPI arms and the tuned Gaussian, PushT and Cube confirmation starts, its own root")
     out = a.output_root / a.cohort / a.task / f"seed-{a.seed}" / f"shard-{a.shard}"
     out.mkdir(parents=True, exist_ok=True)
     episodes = out / "episodes.jsonl"
