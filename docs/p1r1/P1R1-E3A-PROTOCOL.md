@@ -137,3 +137,15 @@ change (`p1r1-outcomes/e3a-calibration.json`); before it, 86.5% of runs (now 86%
 environment and its native reset, so Cube episodes, here as in the confirmation, are not exactly reproducible; this
 affects cells F_r and P alike. The initial-state check compares joint positions and velocities, which the change does
 not touch. Nothing else changed.
+
+## Amendment 2 (24 October 2026, during cell F_r, before any analysis)
+
+The start-frame check stopped one job of cell F_r (Slurm job 320769, task 51: block 6101, shard 3) at start 170,
+after 220 starts of block 6101 had passed it; no episode of that start had run, because the check comes before the
+first action. The same start rendered identically every time afterwards: alone (job 320780), in a replay of the job's
+rendering pattern over its 50 starts with five environments per start (job 320784), and in a rerun of the job with the
+planners, writing to the smoke directory and saving any mismatching frames (job 320786). The mismatch was therefore
+transient, and the frames were not kept. The remaining jobs were held while this was checked. Stopped jobs are
+resubmitted from the same snapshot; the worker resumes at the stopped start and reruns its episodes with their own
+seeds, so no episode is selected on its outcome. Every stop and resubmission is recorded in
+`p1r1-outcomes/e3a-records/`. Nothing else changed.
