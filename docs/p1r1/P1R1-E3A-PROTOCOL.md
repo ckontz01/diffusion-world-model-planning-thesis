@@ -44,13 +44,14 @@ pushes, and descended 4.5 cm behind the cube: pushes struck the cube, which left
 some runs the gripper came down on the cube's edge. The second pushed slowly (at most 0.5, aiming 3 cm ahead),
 descended 6 cm behind the cube and waited for a dropped cube to settle: no cube left the table, but the cube moved a
 median 7.4 cm in 24 actions, short of the familiar goals' 8.7 cm on these starts. The fixed version, above, goes
-straight to the contact point once it is behind the cube and pushes faster. No cube leaves the table after the
-release; the cube moves a median 7.7 cm by 16 actions and 9.7 cm by 20; 86.5% of runs push it at least 2 cm toward
-the target by 16 actions and 97% by 20; and the goal-step rule below picks k = 16 on these starts. In 79 of the 200
-starts the cube is off the table, in the demonstrator's gripper, and the controller drops it first. The push acts at
-the cube's centre height and sometimes tips the cube: of the 121 runs that start with the cube on the table, 40 end
-the 24 actions with the cube tilted by more than 10 degrees, 33 of them leaning on the gripper mid-push and 7 turned
-onto another face. Nothing about planners or outcomes entered the calibration.
+straight to the contact point once it is behind the cube and pushes faster. With it, in the reference environment of
+amendment 1, no cube leaves the table after the release; the cube moves a median 7.7 cm by 16 actions and 9.7 cm by
+20; 86% of runs push it at least 2 cm toward the target by 16 actions and 97% by 20; and the goal-step rule below
+picks k = 16 on these starts. In 79 of the 200 starts the cube is off the table, in the demonstrator's gripper, and
+the controller drops it first. The push acts at the cube's centre height and sometimes tips the cube: of the 121 runs
+that start with the cube on the table, 40 end the 24 actions tilted by more than 10 degrees, 7 of them turned onto
+another face and most of the rest leaning on the gripper mid-push. Nothing about planners or outcomes entered the
+calibration.
 
 ## References and cells
 
@@ -60,7 +61,8 @@ onto another face. Nothing about planners or outcomes entered the calibration.
   An attempt is rejected only if a state is not finite, up to 10 attempts.
 - Every reference is replayed from its start with its recorded actions in a fresh environment and must reproduce every
   recorded state exactly, and its first state must equal the initial state of the confirmation episode's own
-  environment. A failure stops the study.
+  environment. A failure stops the study. References, pilot rollouts and the calibration use the reference
+  environment of amendment 1; the episodes use the confirmation's.
 - The goal step k is chosen before any model output, on the confirmation starts and state statistics only, by
   P1R1-GOALPROP's rule: one pilot rollout per start (seed `derived("p1r1-e3a|pilot|i")`), and k in
   {4, 8, 12, 16, 20, 24} whose median distance from the start in the success metric's space (the cube's position) is
@@ -115,3 +117,23 @@ The build runs on one GPU of the `a6000` partition, because the initial-state ch
 episodes' environment, which renders through EGL. Both cells run on the `a6000` partition (RTX 6000 Ada), so F_r and
 P share a GPU model; the confirmation's cell F ran on RTX A5000, which enters only the descriptive check of the
 rendered goal images. About 7 GPU-hours: plain CEM takes about 5 seconds per Cube episode and the other arms about 1.
+
+## Amendment 1 (24 October 2026, before the build ran and before any reference)
+
+The first build (Slurm job 320686) was cancelled while still queued, before it started. Running the calibration code
+twice had given figures that differed in the third digit, and a check on 30 calibration starts showed why: a pusher
+rollout was not a function of its start and actions alone. Repeated in the same environment, 9 of the 30 rollouts
+ended in a different state. The native reset steps the simulation twice with random actions before the declared state
+is set, and simulation data that setting positions and velocities does not overwrite, such as the contact solver's
+warm start, carries into the rollout, where pushing, a contact-rich motion, amplifies the difference. The exact-replay
+check above would have failed on valid references.
+
+The reference environment (`p1r1/goalprop_cube.py`, `make_env`) now clears MuJoCo's simulation data
+(`mj_resetData`) before it sets the declared state. With this change every rollout depends only on its start and
+actions: the 30 rollouts were identical when repeated in the same environment, in a fresh one and in another process,
+and two runs of the calibration gave identical files. The calibration figures above are those of the rerun with the
+change (`p1r1-outcomes/e3a-calibration.json`); before it, 86.5% of runs (now 86%) pushed the cube at least 2 cm by
+16 actions and the other figures were the same to the stated precision. The episodes keep the confirmation's
+environment and its native reset, so Cube episodes, here as in the confirmation, are not exactly reproducible; this
+affects cells F_r and P alike. The initial-state check compares joint positions and velocities, which the change does
+not touch. Nothing else changed.

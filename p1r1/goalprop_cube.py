@@ -34,10 +34,14 @@ ENV_ID = "p1r1/CubeFresh-v0"
 
 def make_env():
     """The Cube environment of the clean-initialization runs (dtv_success_cost_r4.native.environment's FreshCube),
-    without rendering and without termination at the goal: reset applies the declared qpos/qvel exactly."""
+    without rendering and without termination at the goal: reset applies the declared qpos/qvel exactly. Unlike the
+    native reset it first clears MuJoCo's simulation data (mj_resetData), so the solver's warm start and the controls
+    left by the native reset's two random settling steps do not carry into the rollout: a rollout depends only on the
+    declared state and the actions (P1R1-E3A amendment 1)."""
     import gymnasium as gym
 
     if ENV_ID not in gym.registry:
+        import mujoco
         from stable_worldmodel.envs.ogbench.cube_env import CubeEnv
 
         class FreshCube(CubeEnv):
@@ -45,6 +49,7 @@ def make_env():
                 base = super().reset(seed=seed, options=options)
                 if options is None:
                     return base
+                mujoco.mj_resetData(self._model, self._data)
                 state = options["state"]
                 self.set_state(state[:self._model.nq], state[self._model.nq:])
                 self.pre_step()
