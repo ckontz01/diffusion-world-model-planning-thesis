@@ -129,16 +129,24 @@ class Runner:
             self.wm.interpolate_pos_encoding = True
         self.record["world_model_sha256"] = t["world_model_sha256"]
 
-        # Proposers: exact E11 checkpoints through E11's own hash-checked loader.
+        # Proposers: exact E11 checkpoints through E11's own hash-checked loader; P1R1-E3B's seeds 6104 and 6105
+        # through the E10M loader E11 uses for seeds 6102 and 6103, checked against the frozen E3B training record.
         self.models: dict = {}
+
+        def proposal(condition):
+            if seed in spec.E3B_SEEDS:
+                from p1r1 import e3b
+
+                return e3b.load_proposer(task, condition, seed, self.device)
+            return e11eval.load_proposal(spec.proposal_summary(task, condition, seed), task=task,
+                                         condition=condition, seed=seed, device=self.device)
+
         if "velocity" in families:
-            m, p, r = e11eval.load_proposal(spec.proposal_summary(task, "vp_true", seed), task=task,
-                                            condition="vp_true", seed=seed, device=self.device)
+            m, p, r = proposal("vp_true")
             self.models["velocity"] = (m, p)
             self.record["velocity_checkpoint_sha256"] = r.get("checkpoint_sha256")
         if "gaussian" in families:
-            m, p, r = e11eval.load_proposal(spec.proposal_summary(task, "gaussian_true", seed), task=task,
-                                            condition="gaussian_true", seed=seed, device=self.device)
+            m, p, r = proposal("gaussian_true")
             self.models["gaussian"] = (m, p)
             self.record["gaussian_checkpoint_sha256"] = r.get("checkpoint_sha256")
         if "gmm" in families:
@@ -149,6 +157,11 @@ class Runner:
                     continue
                 modes = s.get("fixed_modes") or int(s["modes_by_task"][task])
                 path = spec.gmm_checkpoint(task, seed, modes)
+                if seed in spec.E3B_SEEDS:
+                    from p1r1 import e3b
+
+                    if sha(path) != e3b.gmm_sha256(task, seed, modes):
+                        raise RuntimeError("E3B mixture checkpoint differs from the frozen record")
                 payload = torch.load(path, map_location="cpu", weights_only=False)
                 if payload.get("kind") != "p1r1_gmm_checkpoint" or payload["task"] != task or payload["seed"] != seed \
                         or payload["modes"] != modes:
@@ -158,6 +171,8 @@ class Runner:
                 self.models[("gmm", modes)] = (model.to(self.device).eval().requires_grad_(False), payload)
                 self.record[f"gmm_m{modes}_checkpoint_sha256"] = sha(path)
         if any(s.get("scorer") == "acid" for s in self.arm_specs.values()):
+            if seed in spec.E3B_SEEDS:
+                raise RuntimeError("P1R1-E3B trains no ACID scorer")
             path = spec.acid_checkpoint(task, seed)
             expected = e11spec.CORE_CHECKPOINT_SHA256[task]["acid"][spec.SEEDS.index(seed)]
             if sha(path) != expected:

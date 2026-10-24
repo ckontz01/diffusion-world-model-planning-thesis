@@ -38,7 +38,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24", "gpp"), required=True)
     p.add_argument("--task", choices=spec.TASKS, required=True)
-    p.add_argument("--seed", type=int, choices=spec.SEEDS, required=True)
+    p.add_argument("--seed", type=int, choices=spec.ALL_SEEDS, required=True)
     p.add_argument("--shard", type=int, required=True)
     p.add_argument("--arms", required=True, help="comma-separated arm names")
     p.add_argument("--limit", type=int, default=None, help="development smoke: first N starts only")
@@ -61,6 +61,12 @@ def main() -> None:
         # starts with rendered goals); rendered goal images come from the same corrected environment
         raise SystemExit("the outline correction covers the PushT confirmation, unfamiliar and goal-property cohorts only")
     arms = [x for x in a.arms.split(",") if x]
+    e3b_roots = (spec.E3B_ROOT, spec.E3B_SMOKE_ROOT)
+    if a.seed in spec.E3B_SEEDS and (a.cohort != "p4" or set(arms) - set(spec.E3B_ARMS) or a.output_root not in e3b_roots
+                                     or a.goal_source != "dataset" or a.outline != "native" or a.world_model != "lewm"):
+        raise SystemExit("P1R1-E3B: seeds 6104 and 6105 run the H1-H4 arms on the confirmation cohort, into its own root")
+    if a.output_root in e3b_roots and a.seed not in spec.E3B_SEEDS:
+        raise SystemExit("P1R1-E3B roots hold seeds 6104 and 6105 only")
     out = a.output_root / a.cohort / a.task / f"seed-{a.seed}" / f"shard-{a.shard}"
     out.mkdir(parents=True, exist_ok=True)
     episodes = out / "episodes.jsonl"

@@ -10,6 +10,14 @@ STABLEWM = REMOTE / "data/stablewm"
 STUDY = "P1R1"
 TASKS = ("pusht", "reacher", "cube")
 SEEDS = (6101, 6102, 6103)
+# P1R1-E3B (docs/p1r1/P1R1-E3B-PROTOCOL.md): two more trained instances of every proposer in the primary family,
+# trained with the confirmation study's recipes (the E10M script from its frozen snapshot; p1r1/train_gmm.py).
+E3B_SEEDS = (6104, 6105)
+ALL_SEEDS = SEEDS + E3B_SEEDS
+E3B_ROOT = REMOTE / "results/p1r1-e3b"
+E3B_SMOKE_ROOT = REMOTE / "results/p1r1-e3b-smoke"
+E3B_ARMS = ("vp_k1", "vp_k300", "gauss_k300", "gauss_tuned_k300", "gmm_k300")
+E10M_SNAPSHOT = REMOTE / "snapshots/gdp-cem-e10m-3231a9d92fc7f6eb"
 GOAL_OFFSET = 25  # dataset goal row = start + 24, as in E11/E13
 BUDGET = 50  # primitive actions per episode
 CADENCE = 25  # primitive actions per plan (five blocks of five)
@@ -172,7 +180,9 @@ def e11_task(task: str) -> dict:
 
 
 def proposal_summary(task: str, condition: str, seed: int) -> Path:
-    """Exact E11 proposal artifacts (run_gdp_cem_e11_evaluate.slurm)."""
+    """Exact E11 proposal artifacts (run_gdp_cem_e11_evaluate.slurm); P1R1-E3B's for seeds 6104 and 6105."""
+    if seed in E3B_SEEDS:
+        return E3B_ROOT / f"train/{task}/{condition}/seed-{seed}/summary.json"
     t = e11_task(task)
     base = REMOTE / "results/acid-alternative"
     if seed == 6101:
@@ -189,6 +199,8 @@ def acid_checkpoint(task: str, seed: int) -> Path:
 
 
 def gmm_checkpoint(task: str, seed: int, modes: int) -> Path:
+    if seed in E3B_SEEDS:
+        return E3B_ROOT / f"gmm-train/{task}/m{modes}/seed-{seed}/best.pt"
     return REMOTE / f"results/p1r1/gmm-train/{task}/m{modes}/seed-{seed}/best.pt"
 
 

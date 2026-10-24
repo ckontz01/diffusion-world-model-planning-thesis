@@ -60,7 +60,7 @@ def validate(model, store, positions, device) -> dict:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--task", choices=spec.TASKS, required=True)
-    p.add_argument("--seed", type=int, choices=spec.SEEDS, required=True)
+    p.add_argument("--seed", type=int, choices=spec.ALL_SEEDS, required=True)  # P1R1-E3B adds seeds 6104 and 6105
     p.add_argument("--modes", type=int, choices=(4, 8), required=True)
     p.add_argument("--output-dir", type=Path, required=True)
     a = p.parse_args()
