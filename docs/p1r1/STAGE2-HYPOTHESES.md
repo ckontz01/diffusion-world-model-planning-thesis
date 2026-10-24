@@ -65,6 +65,12 @@ main text with the claim it bears on.
   that resample instances as well as starts, all four readings equal the three-instance ones. Diffusion leads the
   unit-temperature Gaussian by 2.8 points, the mixture by 2.2 and its own K = 1 by 2.5 (all superior), and trails
   the tuned Gaussian by 1.1 (inconclusive).
+- Status (25 October 2026), part (a): run under `P1R1-E3A-PROTOCOL.md` with a scripted pusher that never grasps
+  (12,000 episodes; `p1r1-outcomes/e3a-analysis.json`). Supported: from the familiar Cube goals to the pusher's
+  goals at matched distance (k = 20), diffusion's lead over CEM falls by 39.1 points, from +31.9 to -7.2, and the
+  value of ranking rises by 11.7, from 0 (one-sided p < 0.001 each). Every learned proposer loses 51 to 66 points
+  and CEM 15.6, so on these goals CEM is ahead of every learned proposer (52.5% against 33.7 to 48.4%);
+  sharpening the Gaussian costs 3.0 points, and diffusion and the tuned Gaussian stay level.
 
 ## E4. PRISM's prior-guided MPPI
 
