@@ -1,0 +1,14 @@
+{
+ "checkpoint_sha256": "f5d97e69f020c407d0817fd80d3b74d1d63e96a9f1616331be2d77139048fb83",
+ "condition": "vp_true",
+ "elapsed_seconds": 409.1084406375885,
+ "seed": 6105,
+ "slurm_job_id": "320629",
+ "snapshot": "/lustreFS/data/superworld/ckontzias/thesis/snapshots/gdp-cem-e10m-3231a9d92fc7f6eb",
+ "snapshot_source_manifest_sha256": "3231a9d92fc7f6ebf333a7a361adafd40c43eb6240fa377710d9eaaa48b12c65",
+ "study": "P1R1-E3B",
+ "summary_sha256": "e80ab2eb32a0d70daafecdfa653cb129c9341221cddf400d88bb8746c4712bd1",
+ "task": "pusht",
+ "trainer": "E10M training script from its frozen snapshot, accepted seeds extended to 6104 and 6105",
+ "wrapper_sha256": "0d2fd0153bbe9df9b5f30dd5929597d1ce4e52b2331424bd7d2cebcf75dbe766"
+}

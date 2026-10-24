@@ -1,0 +1,42 @@
+{
+ "best_step": 6000,
+ "best_validation": {
+  "mixture_nll_per_dim": 1.392155726425699
+ },
+ "checkpoint": "/lustreFS/data/superworld/ckontzias/thesis/results/p1r1-e3b/gmm-train/reacher/m8/seed-6104/best.pt",
+ "checkpoint_sha256": "338ef81acf4a12e9eb1a695f7c1581e70d37c8fbfe3c6b60f8231ca70eecb3ce",
+ "data_partitions_read": [
+  "P1"
+ ],
+ "elapsed_seconds": 422.4637815952301,
+ "kind": "p1r1_gmm_training",
+ "model_config": {
+  "action_horizon": 25,
+  "depth": 4,
+  "latent_dim": 192,
+  "primitive_action_dim": 2,
+  "time_embedding_dim": 128,
+  "width": 512
+ },
+ "modes": 8,
+ "optimization": {
+  "batch_size": 1024,
+  "ema_decay": 0.999,
+  "optimizer": "AdamW",
+  "peak_learning_rate": 0.0002,
+  "train_steps": 30000
+ },
+ "parameter_count": 7634266,
+ "runtime": {
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "host": "gpu09.cluster",
+  "python": "3.11.10",
+  "slurm_job_id": "320660",
+  "torch": "2.5.1+cu121"
+ },
+ "seed": 6104,
+ "sequence_manifest_sha256": "e0e202cd5da1d057b0cb6ba423eae1971f15dd38a871ad581c4f683c8eec9479",
+ "status": "ok",
+ "task": "reacher",
+ "training_trace_sha256": "baf811172d470649bfa8a2be51aac51c0e8338b13e0f20c966503c8e0facf28c"
+}
