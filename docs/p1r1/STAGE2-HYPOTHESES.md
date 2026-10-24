@@ -75,6 +75,12 @@ main text with the claim it bears on.
   decision.
 - Decision: supported if the upper end of the one-sided 95% interval of PRISM minus the tuned
   Gaussian is below +2 points; refuted if PRISM is superior by the confirmation study's one-sided rule.
+- Status (24 October 2026): run under `P1R1-E4-PROTOCOL.md` on PushT and Cube, where E12's prior heads pass
+  the training-validity criterion (9,600 episodes; `p1r1-outcomes/e4-analysis.json`). Supported: with the primary
+  prior, PRISM's planner trails the tuned Gaussian ranked once by 4.8 points (95% interval -6.5 to -3.3; PushT -7.5,
+  Cube -2.2) and takes about twelve times longer per decision (1.67 against 0.14 seconds). The prior adds 37.3
+  points over the same MPPI without it; with the published end-frame prior the planner trails the tuned Gaussian
+  by 14.0.
 
 ## E5. A real robot
 
