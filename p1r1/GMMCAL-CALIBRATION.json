@@ -1,0 +1,140 @@
+{
+ "development_episodes": 2400,
+ "development_partition_read": "P2 development cohort, block 6101",
+ "development_table": {
+  "gmmc_m4_t025_k300": {
+   "boundary_fraction_max": {
+    "cube": 0.07285333424806595,
+    "pusht": 0.04580000042915344,
+    "reacher": 0.0
+   },
+   "eligible": true,
+   "equal_task": 90.33333333333333,
+   "modes": 4,
+   "rates": {
+    "cube": 100.0,
+    "pusht": 85.0,
+    "reacher": 86.0
+   },
+   "temperature": 0.25
+  },
+  "gmmc_m4_t050_k300": {
+   "boundary_fraction_max": {
+    "cube": 0.08381333202123642,
+    "pusht": 0.04986666887998581,
+    "reacher": 0.002400000113993883
+   },
+   "eligible": true,
+   "equal_task": 92.66666666666667,
+   "modes": 4,
+   "rates": {
+    "cube": 100.0,
+    "pusht": 87.0,
+    "reacher": 91.0
+   },
+   "temperature": 0.5
+  },
+  "gmmc_m4_t075_k300": {
+   "boundary_fraction_max": {
+    "cube": 0.0979200005531311,
+    "pusht": 0.05133333429694176,
+    "reacher": 0.028599999845027924
+   },
+   "eligible": true,
+   "equal_task": 89.66666666666667,
+   "modes": 4,
+   "rates": {
+    "cube": 100.0,
+    "pusht": 86.0,
+    "reacher": 83.0
+   },
+   "temperature": 0.75
+  },
+  "gmmc_m4_t100_k300": {
+   "boundary_fraction_max": {
+    "cube": 0.11362666636705399,
+    "pusht": 0.052400000393390656,
+    "reacher": 0.09040000289678574
+   },
+   "eligible": true,
+   "equal_task": 88.33333333333333,
+   "modes": 4,
+   "rates": {
+    "cube": 100.0,
+    "pusht": 88.0,
+    "reacher": 77.0
+   },
+   "temperature": 1.0
+  },
+  "gmmc_m8_t025_k300": {
+   "boundary_fraction_max": {
+    "cube": 0.06877333670854568,
+    "pusht": 0.036266665905714035,
+    "reacher": 0.0
+   },
+   "eligible": true,
+   "equal_task": 90.66666666666667,
+   "modes": 8,
+   "rates": {
+    "cube": 100.0,
+    "pusht": 84.0,
+    "reacher": 88.0
+   },
+   "temperature": 0.25
+  },
+  "gmmc_m8_t050_k300": {
+   "boundary_fraction_max": {
+    "cube": 0.07784000039100647,
+    "pusht": 0.03620000183582306,
+    "reacher": 0.002266666619107127
+   },
+   "eligible": true,
+   "equal_task": 87.66666666666667,
+   "modes": 8,
+   "rates": {
+    "cube": 100.0,
+    "pusht": 81.0,
+    "reacher": 82.0
+   },
+   "temperature": 0.5
+  },
+  "gmmc_m8_t075_k300": {
+   "boundary_fraction_max": {
+    "cube": 0.09384000301361084,
+    "pusht": 0.038866668939590454,
+    "reacher": 0.0281333327293396
+   },
+   "eligible": true,
+   "equal_task": 90.33333333333333,
+   "modes": 8,
+   "rates": {
+    "cube": 100.0,
+    "pusht": 83.0,
+    "reacher": 88.0
+   },
+   "temperature": 0.75
+  },
+  "gmmc_m8_t100_k300": {
+   "boundary_fraction_max": {
+    "cube": 0.10866666585206985,
+    "pusht": 0.041733331978321075,
+    "reacher": 0.08833333104848862
+   },
+   "eligible": true,
+   "equal_task": 90.0,
+   "modes": 8,
+   "rates": {
+    "cube": 100.0,
+    "pusht": 85.0,
+    "reacher": 85.0
+   },
+   "temperature": 1.0
+  }
+ },
+ "include_means": true,
+ "modes": 4,
+ "rule": "best development equal-task success among settings with the largest per-call clipped fraction below 0.25 on every task; ties to the larger temperature, then to M = 8",
+ "selected_arm": "gmmc_m4_t050_k300",
+ "study": "P1R1-CONTROLS C2",
+ "temperature": 0.5
+}
