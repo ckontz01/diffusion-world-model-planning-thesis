@@ -24,6 +24,6 @@ Every study below had its protocol and analysis code committed before its episod
 
 Other files:
 
-- [`STAGE2-HYPOTHESES.md`](STAGE2-HYPOTHESES.md): the planned extensions (a second world model, guidance as a temperature, Cube and more trained instances, PRISM's planner, a real robot, proposers trained with undemonstrated motions), each with its prediction and decision rule fixed before its data; the real-robot test is left to future work.
+- [`STAGE2-HYPOTHESES.md`](STAGE2-HYPOTHESES.md): the planned extensions (a second world model, guidance as a temperature, Cube and more trained instances, PRISM's planner, a real robot, proposers trained with undemonstrated motions, refinement that executes the best candidate, Cube with a cleared reset), each with its prediction and decision rule fixed before its data; the real-robot test is left to future work.
 - [`historical-outcomes/`](historical-outcomes/): paired outcomes of the earlier main and second cohorts (E11, E13) used by the re-analysis.
 - [`COMMIT-REMAP.tsv`](COMMIT-REMAP.tsv): maps commit hashes cited in the protocols to the current history.
