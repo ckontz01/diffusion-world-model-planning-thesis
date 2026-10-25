@@ -104,3 +104,29 @@ main text with the claim it bears on.
   if one does; otherwise not supported. With 100 starts the 95% interval of a change is about
   plus or minus 15 points, so the test is powered for changes of the simulated size (O2 +21, O1
   -16 points) and not for smaller ones.
+- Status (25 October 2026): withdrawn from the Stage 2 plan before any data; left as future work.
+
+## E6. Proposers trained with undemonstrated motions
+
+- Design: diffusion and the Gaussian retrained with the confirmation study's recipes and seeds
+  (6101 to 6103) on PushT windows from the demonstrations plus, from the recorded start of every
+  training-partition episode, one 50-action rollout of the P1R1-OOD controller (the block-near
+  random controller of the goal-property study) in the clean-initialized environment, rendered
+  with the corrected renderer and encoded by the frozen LeWorldModel encoder. Windows (a start
+  frame, the frame 24 steps later and the 25 actions between) are drawn from both sources as from
+  the demonstrations alone. The world model and its cost are unchanged. The five arms of the
+  goal-property study (CEM unchanged) on the 400 confirmation PushT starts, with familiar goals
+  (cell F) and with the scripted pusher's goals after 20 actions (cell P of P1R1-GOALPROP-PUSH),
+  so the added motions come from a different controller than the test goals.
+- Prediction: the familiar-to-pusher change in O1 (-12.5 points with the original proposers)
+  shrinks, and diffusion's familiar-goal success at K = 300 stays within 2 points of the original
+  proposers'.
+- Decision: one-sided paired test, by start, of the F-to-P change in O1 with the retrained
+  proposers minus the same change with the original proposers (P1R1-OUTLINE-GOALPROP cell F,
+  P1R1-GOALPROP-PUSH cell P). Supported if it is positive at the 5% level and the 90% interval of
+  diffusion's familiar-goal change at K = 300 (retrained minus original) lies above -2 points;
+  supported at a familiar-goal cost if only the first holds; not supported otherwise, in which case
+  the write-up attributes the changes to the frozen world model's ranking rather than to the
+  proposers' training data. The same comparison for O2, O4 and S is descriptive.
+- Status (25 October 2026): fixed before any rollout, retrained proposer or episode of this
+  extension; proposed for Stage 2.
