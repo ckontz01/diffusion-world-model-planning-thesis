@@ -150,6 +150,20 @@ E3A_ARMS = GOALPROP_ARMS
 # this many pixels (of 224 x 224); larger differences stop the episode.
 E3A_RENDER_TOLERANCE = dict(levels=2, pixels=50)
 
+# P1R1-CONTROLS (docs/p1r1/P1R1-CONTROLS-PROTOCOL.md). C2: the mixture with within-component temperature and its
+# component means among the candidates, calibrated on the development cohort (gmmc_* arms, block 6101), then the
+# selected setting (gmm_cal_k300) and vp_k300 rerun in the same jobs on the confirmation cohort. C3: cell A of the
+# Cube goal chain (cohort gca), the familiar goal's arm with the pusher's cube, the five P1R1-E3A arms.
+GMMCAL_ROOT = REMOTE / "results/p1r1-gmmcal"
+GMMCAL_SMOKE_ROOT = REMOTE / "results/p1r1-gmmcal-smoke"
+GMMCAL_CALIBRATION = Path(__file__).with_name("GMMCAL-CALIBRATION.json")
+GMMCAL_DEV_ARMS = tuple(f"gmmc_m{m}_t{t:03d}_k300" for m in (4, 8) for t in (25, 50, 75, 100))
+GMMCAL_ARMS = ("gmm_cal_k300", "vp_k300")
+CUBEARM_ROOT = REMOTE / "results/p1r1-cubearm"
+CUBEARM_SMOKE_ROOT = REMOTE / "results/p1r1-cubearm-smoke"
+CUBEARM_BUILD = REMOTE / "experiments/goalprop-cube-arm/p1r1-cubearm-20261025"
+GOALPROP_COHORTS = GOALPROP_COHORTS + ("gca",)
+
 
 def prism_head(task: str, seed: int, goal: str) -> Path:
     return REMOTE / f"results/acid-alternative/gdp-cem-e12/stage-b/{task}/seed-{seed}/prism-head-{goal}"
@@ -174,6 +188,14 @@ def arm_spec(arm: str, cal: dict | None = None) -> dict:
     elif arm.startswith("gauss_t"):  # development grid, e.g. gauss_t050_k300
         tau = int(arm.split("_")[1][1:]) / 100.0
         out = dict(family="gaussian", temperature=tau, include_mean=True, K=int(arm.split("_k")[-1]))
+    elif arm.startswith("gmmc_m"):  # P1R1-CONTROLS C2 development grid, e.g. gmmc_m8_t050_k300 (means included)
+        _, m, t, k = arm.split("_")
+        out = dict(family="gmm", fixed_modes=int(m[1:]), temperature=int(t[1:]) / 100.0, include_means=True,
+                   K=int(k[1:]))
+    elif arm == "gmm_cal_k300":  # P1R1-CONTROLS C2: the setting the development rule selected
+        g = json.loads(GMMCAL_CALIBRATION.read_text(encoding="utf-8"))
+        out = dict(family="gmm", fixed_modes=int(g["modes"]), temperature=float(g["temperature"]),
+                   include_means=True, K=300)
     elif arm.startswith("vp_w"):  # P1R1-E2 guidance sweep, e.g. vp_w050_k300 (guidance weight 0.5; the confirmation study's is 1.5)
         out = dict(family="velocity", K=int(arm.split("_k")[-1]), guidance=int(arm.split("_")[1][1:]) / 100.0)
     elif arm.startswith("gmm_m"):  # development grid, e.g. gmm_m4_k300
@@ -242,6 +264,8 @@ def manifest_dir(cohort: str, task: str) -> Path:
         return REMOTE / f"manifests/p1r1-goalprop-push/{task}"
     if cohort == "gpc":
         return REMOTE / f"manifests/p1r1-e3a/{task}"
+    if cohort == "gca":
+        return REMOTE / f"manifests/p1r1-cubearm/{task}"
     if cohort in GOALPROP_COHORTS:
         return REMOTE / f"manifests/p1r1-goalprop/{task}"
     return REMOTE / f"manifests/p1r1-{cohort}/{task}"
@@ -250,5 +274,5 @@ def manifest_dir(cohort: str, task: str) -> Path:
 def manifest_tsv(cohort: str, task: str) -> Path:
     name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv",
             "indep": "indep-fresh.tsv", "indep_smoke": "indep-smoke.tsv",
-            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv", "gpc": "gpc.tsv"}[cohort]
+            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv", "gpc": "gpc.tsv", "gca": "gca.tsv"}[cohort]
     return manifest_dir(cohort, task) / name

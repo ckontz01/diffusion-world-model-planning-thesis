@@ -169,3 +169,43 @@ class GMMSampler(GoalConditionedProposalSampler):
                        {"modes": self.proposal_model.modes,
                         "components_used": int((used > 0).sum().cpu()),
                         "max_component_share": float((used.max().float() / used.sum()).cpu())})
+
+
+class TemperedGMMSampler(GMMSampler):
+    """The conditional GMM with within-component temperature tau and, optionally, its M component means, ordered by
+    mixture weight, as the first M candidates (P1R1-CONTROLS C2). The random draws are GMMSampler's, in the same order,
+    so tau=1 without means reproduces its candidates exactly."""
+
+    def __init__(self, world_model, proposal_model, *, temperature: float, include_means: bool, **kwargs: Any) -> None:
+        super().__init__(world_model, proposal_model, **kwargs)
+        if not math.isfinite(temperature) or temperature < 0.0:
+            raise ValueError("invalid temperature")
+        self.temperature = float(temperature)
+        self.include_means = bool(include_means)
+
+    @torch.inference_mode()
+    def sample(self, context, *, count: int, generator: torch.Generator) -> torch.Tensor:
+        current, goal = context
+        before = hashlib.sha256(generator.get_state().cpu().numpy().tobytes()).hexdigest()
+        logits, means, log_stds = self.proposal_model(current, goal)
+        batch, modes, h, d = means.shape
+        log_probs = torch.log_softmax(logits.float(), dim=-1)
+        u = torch.rand((batch, count, modes), generator=generator, device=current.device, dtype=torch.float32)
+        gumbel = -torch.log(-torch.log(u.clamp(1e-12, 1.0 - 1e-7)))
+        component = torch.argmax(log_probs[:, None, :] + gumbel, dim=-1)
+        noise = torch.randn((batch, count, h, d), generator=generator, device=current.device, dtype=current.dtype)
+        index = component[:, :, None, None].expand(-1, -1, h, d)
+        value = torch.gather(means, 1, index) + self.temperature * torch.gather(log_stds, 1, index).exp() * noise
+        if self.include_means:
+            if count < modes:
+                raise ValueError("fewer candidates than mixture components")
+            order = torch.sort(log_probs, dim=-1, descending=True, stable=True).indices
+            value[:, :modes] = torch.gather(means, 1, order[:, :, None, None].expand(-1, -1, h, d))
+        if not torch.isfinite(value).all():
+            raise RuntimeError("tempered GMM sample is non-finite")
+        used = torch.bincount(component.reshape(-1).cpu(), minlength=self.proposal_model.modes)
+        return _finish(self, value, count, before, generator,
+                       {"modes": self.proposal_model.modes, "temperature": self.temperature,
+                        "include_means": self.include_means,
+                        "components_used": int((used > 0).sum().cpu()),
+                        "max_component_share": float((used.max().float() / used.sum()).cpu())})

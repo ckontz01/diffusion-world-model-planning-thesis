@@ -130,3 +130,50 @@ main text with the claim it bears on.
   proposers' training data. The same comparison for O2, O4 and S is descriptive.
 - Status (25 October 2026): fixed before any rollout, retrained proposer or episode of this
   extension; proposed for Stage 2.
+- Amendment 1 (25 October 2026, before any data of this extension): two additions and a corrected
+  reading.
+  (i) Availability and selection. At the first decision of every episode of the original and the
+  retrained diffusion and Gaussian proposers in cells F and P, each of the K = 300 candidates is
+  executed open-loop in the simulator from that decision's state for its 25 actions; a candidate is
+  useful if the success condition holds at any of those steps. Reported per cell and proposer: the
+  fraction of decisions whose bank holds a useful candidate (availability), the fraction whose
+  world-model-selected candidate is useful (selection), and the same for the candidate a simulator
+  oracle would select. These are one-decision quantities and are read beside episode success, not
+  in place of it.
+  (ii) A data control. A third retraining adds the same number of windows from demonstration
+  episodes of the reserved partition P3 (no cell of this extension evaluates them) instead of
+  controller rollouts, with the larger of the two additions subsampled to the smaller, so the two
+  retrainings add the same amount of data and differ in its kind.
+  (iii) Reading. The decision rule above stands, but a result against the prediction no longer
+  attributes the changes to the world model's ranking by itself; it is read with (i). If retraining
+  raises availability in cell P but not selection, ranking limits the gain; if it does not raise
+  availability, the augmentation did not supply the missing candidates and the ranking explanation
+  stays untested. If the data control moves the contrasts as much as the controller augmentation,
+  the effect is attributed to the amount of data, not its kind.
+
+## E7. Refinement that executes the best candidate
+
+- Design: the refinement study's three refined arms (diffusion, the tuned Gaussian and the mixture:
+  the ranked-once first-round bank, then 29 rounds of the released CEM update) on the confirmation
+  cohort and on the unfamiliar PushT references, executing (a) the best final-round candidate by
+  predicted cost and (b) the best candidate of any round, instead of the final elite mean. Every
+  arm records the predicted cost and the simulator outcome of the plan it executes.
+- Prediction: on familiar goals, refinement with either rule is not better than ranking once for
+  diffusion and the tuned Gaussian.
+- Decision: refined minus ranked-once for diffusion and the tuned Gaussian under each rule, read
+  with the confirmation rule, Holm across the four; supported if none is superior. The tuned
+  Gaussian's refinement gain on unfamiliar goals (+5.9 points with the elite mean) is reported for
+  each rule.
+- Status (25 October 2026): proposed for Stage 2.
+
+## E8. Cube with the simulator state cleared at reset
+
+- Design: P1R1-E3A's cells F_r and P rerun with each episode's environment cleared (MuJoCo's
+  mj_resetData) before the recorded state is applied, as the reference builder does, so no solver
+  state from the native reset's settling steps carries into the episode; the five arms, the three
+  trained instances, the confirmation streams. Cell F_r covers the familiar Cube goals.
+- Prediction: the changes of O1 and O2 from F_r to P keep their direction and significance.
+- Decision: P1R1-E3A's rule on the rerun cells; supported if both changes hold. Descriptive: every
+  arm's success with the cleared reset against the native reset, and the agreement of episode
+  outcomes between the two.
+- Status (25 October 2026): proposed for Stage 2.

@@ -36,7 +36,8 @@ def done_keys(path: Path) -> set:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24", "gpp", "gpc"), required=True)
+    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24", "gpp", "gpc", "gca"),
+                   required=True)
     p.add_argument("--task", choices=spec.TASKS, required=True)
     p.add_argument("--seed", type=int, choices=spec.ALL_SEEDS, required=True)
     p.add_argument("--shard", type=int, required=True)
@@ -54,8 +55,10 @@ def main() -> None:
                                     or (a.cohort == "p4" and a.goal_source != "render")):
         raise SystemExit("P1R1-E1 covers PushT cells F (p4, rendered goals) and M16 (gpk) with the corrected renderer")
     e3a_roots = (spec.E3A_ROOT, spec.E3A_SMOKE_ROOT)
+    cubearm_roots = (spec.CUBEARM_ROOT, spec.CUBEARM_SMOKE_ROOT)
+    gmmcal_roots = (spec.GMMCAL_ROOT, spec.GMMCAL_SMOKE_ROOT)
     if a.goal_source == "render" and not ((a.task in ("pusht", "reacher") and a.cohort == "p4")
-                                          or (a.task == "cube" and a.output_root in e3a_roots)):
+                                          or (a.task == "cube" and a.output_root in e3a_roots + cubearm_roots)):
         raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts; P1R1-E3A the Cube ones")
     if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24", "gpp", "d3")):
         # P1R1-OUTLINE (confirmation starts, dataset goal frames), P1R1-OUTLINE-OOD (unfamiliar
@@ -68,6 +71,19 @@ def main() -> None:
             or a.seed not in spec.SEEDS or set(arms) - set(spec.E3A_ARMS) or a.goal_source != "render"
             or a.outline != "native" or a.world_model != "lewm"):
         raise SystemExit("P1R1-E3A: Cube cells F_r (p4) and P (gpc), rendered goals, the five arms, its own root")
+    if (a.cohort == "gca" or a.output_root in cubearm_roots) and (
+            a.output_root not in cubearm_roots or a.cohort != "gca" or a.task != "cube" or a.seed not in spec.SEEDS
+            or set(arms) - set(spec.E3A_ARMS) or a.goal_source != "render" or a.outline != "native"
+            or a.world_model != "lewm"):
+        raise SystemExit("P1R1-CONTROLS C3: Cube cell A (gca), rendered goals, the five E3A arms, its own root")
+    calibrated = [x for x in arms if x.startswith("gmmc_") or x == "gmm_cal_k300"]
+    if (calibrated or a.output_root in gmmcal_roots) and (
+            a.output_root not in gmmcal_roots or a.goal_source != "dataset" or a.outline != "native"
+            or a.world_model != "lewm"
+            or not ((a.cohort == "dev" and a.seed == spec.SEEDS[0] and not set(arms) - set(spec.GMMCAL_DEV_ARMS))
+                    or (a.cohort == "p4" and a.seed in spec.SEEDS and not set(arms) - set(spec.GMMCAL_ARMS)))):
+        raise SystemExit("P1R1-CONTROLS C2: the development grid (dev, block 6101) or the calibrated mixture with vp_k300 "
+                         "(p4), dataset goals, its own root")
     e3b_roots = (spec.E3B_ROOT, spec.E3B_SMOKE_ROOT)
     if a.seed in spec.E3B_SEEDS and (a.cohort != "p4" or set(arms) - set(spec.E3B_ARMS) or a.output_root not in e3b_roots
                                      or a.goal_source != "dataset" or a.outline != "native" or a.world_model != "lewm"):
