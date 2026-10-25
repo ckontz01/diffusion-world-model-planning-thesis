@@ -255,8 +255,11 @@ class Runner:
         if row["goal_global_row"] != row["source_global_row"] + spec.GOAL_OFFSET - 1:
             raise RuntimeError("goal row differs from start+24")
         data = {k: np.asarray(self.group[k][row["source_global_row"]]) for k in KEYS[self.task]}
-        if "goal_step" in row and row.get("controller") == "cube_push":  # P1R1-E3A: the scripted cube pusher's
-            path = spec.E3A_BUILD / "references" / row["file"]               # state after k actions
+        if "goal_step" in row and row.get("controller") in ("cube_push", "cube_armfam"):
+            # P1R1-E3A: the scripted cube pusher's state after k actions; P1R1-CONTROLS C3 (cube_armfam): the familiar
+            # goal's robot joints with the pusher's cube, one composite state per start (goal_step 0)
+            build = spec.E3A_BUILD if row["controller"] == "cube_push" else spec.CUBEARM_BUILD
+            path = build / "references" / row["file"]
             if self.task != "cube" or sha(path) != row["sha256"]:
                 raise RuntimeError("E3A reference differs")
             k = row["goal_step"]
@@ -283,7 +286,7 @@ class Runner:
     # ------------------------------------------------------------------ solvers
     def solver(self, arm: str, seeds: dict):
         from gdp_cem_models import GoalConditionedProposalSampler, ProposalCEMSolver
-        from p1r1.models import GMMSampler, TemperedGaussianSampler
+        from p1r1.models import GMMSampler, TemperedGaussianSampler, TemperedGMMSampler
 
         s = self.arm_specs[arm]
         if s["family"] == "random":  # P1R1-REFINE: the released CEM first round, ranked once
@@ -344,10 +347,14 @@ class Runner:
         else:
             modes = s.get("fixed_modes") or int(s["modes_by_task"][self.task])
             model, p = self.models[("gmm", modes)]
-            sampler = GMMSampler(
-                self.wm, model, latent_mean=p["latent_mean"], latent_std=p["latent_std"],
-                action_mean=p["action_mean"], action_std=p["action_std"], robust_low=p["robust_low"],
-                robust_high=p["robust_high"], inference_steps=10, schedule_steps=100, guidance_scale=1.0)
+            common = dict(latent_mean=p["latent_mean"], latent_std=p["latent_std"], action_mean=p["action_mean"],
+                          action_std=p["action_std"], robust_low=p["robust_low"], robust_high=p["robust_high"],
+                          inference_steps=10, schedule_steps=100, guidance_scale=1.0)
+            if "temperature" in s:  # P1R1-CONTROLS C2: within-component temperature, component means as candidates
+                sampler = TemperedGMMSampler(self.wm, model, temperature=float(s["temperature"]),
+                                             include_means=bool(s["include_means"]), **common)
+            else:
+                sampler = GMMSampler(self.wm, model, **common)
             stream = seeds["gmm"]
         k = int(s["K"])
         if s.get("refine_steps"):  # P1R1-REFINE: same first-round bank, then released CEM rounds
