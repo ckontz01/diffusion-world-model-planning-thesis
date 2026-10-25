@@ -1,0 +1,23 @@
+{
+ "checks": "pusher cube joint equals its recorded pose; the clean environment holds every composite exactly; robot joints equal the familiar goal's",
+ "cube_distance_familiar_goal_to_A_goal_m": {
+  "p10": 0.0552,
+  "p50": 0.0994,
+  "p90": 0.2604
+ },
+ "manifest": {
+  "gca": {
+   "rows": 400,
+   "tsv_sha256": "6efa14cf9a025d043bc01dcca0c83463bcbc8d6ec02284aece15454b90015b2d"
+  }
+ },
+ "models_called": false,
+ "pusher_goal_step": 20,
+ "references": 400,
+ "robot_joint_distance_A_to_P_goal": {
+  "p10": 0.8742,
+  "p50": 1.3451,
+  "p90": 1.9581
+ },
+ "study": "P1R1-CONTROLS C3 references"
+}
