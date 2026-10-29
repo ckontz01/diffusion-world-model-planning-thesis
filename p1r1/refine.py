@@ -25,8 +25,14 @@ from gdp_cem_models import ProposalCEMSolver
 
 
 class RefinedProposalCEMSolver(ProposalCEMSolver):
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
+    def __init__(self, *args: Any, return_mode: str = "mean", **kwargs: Any) -> None:
+        # P1R1-E7: return_mode "best" executes the best final-round candidate and "best_any" the lowest-cost candidate
+        # of any round. The base class accepts "mean" and "best" only, so "best_any" is passed to it as "best" and the
+        # final selection below reads self.best_any. The CEM rounds themselves do not depend on the rule.
+        if return_mode not in ("mean", "best", "best_any"):
+            raise ValueError(f"unknown return_mode {return_mode!r}")
+        self.best_any = return_mode == "best_any"
+        super().__init__(*args, return_mode="best" if self.best_any else return_mode, **kwargs)
         self.decision_costs: list[dict[str, float]] = []
 
     @torch.inference_mode()
@@ -57,6 +63,7 @@ class RefinedProposalCEMSolver(ProposalCEMSolver):
             first_min = final_min = None
             final_batch_cost = None
             final_topk_candidates = None
+            best_any = best_any_cost = None
             for step in range(self.n_steps):
                 proposal_seconds = 0.0
                 if step == 0 and context is not None:
@@ -90,6 +97,13 @@ class RefinedProposalCEMSolver(ProposalCEMSolver):
                 if step == 0:
                     first_min = minimum
                 final_min = minimum
+                # P1R1-E7: the lowest-cost candidate of any round so far (a tie keeps the earlier round's candidate)
+                if step == 0:
+                    best_any, best_any_cost = topk_candidates[:, 0].clone(), topk_vals[:, 0].clone()
+                else:
+                    better = topk_vals[:, 0] < best_any_cost
+                    best_any = torch.where(better[:, None, None], topk_candidates[:, 0], best_any)
+                    best_any_cost = torch.where(better, topk_vals[:, 0], best_any_cost)
                 self.diagnostic_history.append({
                     "batch_start": start_idx, "iteration": step + 1,
                     "proposal_active": step == 0 and context is not None,
@@ -97,15 +111,28 @@ class RefinedProposalCEMSolver(ProposalCEMSolver):
                     "proposal_seconds": proposal_seconds,
                 })
             assert final_topk_candidates is not None and final_batch_cost is not None
-            selected = batch_mean if self.return_mode == "mean" else final_topk_candidates[:, 0]
+            if self.return_mode == "mean":
+                selected = batch_mean
+            elif self.best_any:
+                selected = best_any
+            else:
+                selected = final_topk_candidates[:, 0]
             mean[start_idx:end_idx] = selected
             var[start_idx:end_idx] = batch_var
             outputs["costs"].extend(final_batch_cost)
+            best_any_list = best_any_cost.cpu().tolist()
+            rule = "best_any" if self.best_any else self.return_mode
             for b in range(current_bs):
                 self.decision_costs.append({
                     "first_round_min": float(first_min[b]),
                     "final_round_min": float(final_min[b]),
                     "final_elite_mean": float(final_batch_cost[b]),
+                    # P1R1-E7: the rule, the lowest cost of any round, and the predicted cost of the executed plan
+                    # (the elite mean itself is never scored, so it has none)
+                    "rule": rule,
+                    "any_round_min": float(best_any_list[b]),
+                    "executed_cost": (None if rule == "mean" else
+                                      float(best_any_list[b]) if rule == "best_any" else float(final_min[b])),
                 })
         outputs["actions"] = mean.detach().cpu()
         outputs["mean"] = [mean.detach().cpu()]

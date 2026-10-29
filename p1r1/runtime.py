@@ -364,7 +364,9 @@ class Runner:
                                               refresh_mode="first", batch_size=1, num_samples=k, var_scale=1.0,
                                               n_steps=int(s["refine_steps"]), topk=30, device=self.device,
                                               seed=seeds["planner"], proposal_seed=stream,
-                                              return_mode="mean" if int(s["refine_steps"]) > 1 else "best",
+                                              # P1R1-E7 arms name their rule; otherwise the refinement study's
+                                              return_mode=s.get("return_mode") or (
+                                                  "mean" if int(s["refine_steps"]) > 1 else "best"),
                                               preserve_mean_candidate=False)
             return solver, sampler, cost
         solver = ProposalCEMSolver(cost, proposal_sampler=sampler, proposal_fraction=1.0, refresh_mode="first",
@@ -374,11 +376,19 @@ class Runner:
         return solver, sampler, cost
 
     # ------------------------------------------------------------------ episode
-    def run(self, arm: str, row: dict, cohort: str, goal_source: str = "dataset", outline: str = "native") -> dict:
+    def run(self, arm: str, row: dict, cohort: str, goal_source: str = "dataset", outline: str = "native",
+            cube_reset: str = "native") -> dict:
         from dtv_success_cost.episode import success as endpoint
         from dtv_success_cost_r4.native import environment  # the executed DTV-EFF1 lineage (R4)
         if outline == "dataset":  # P1R1-OUTLINE: PushT renders draw the target outline where the dataset does
             from p1r1.outline import environment
+        if cube_reset == "cleared":  # P1R1-E8: Cube with MuJoCo's simulation data cleared before the state is set
+            if self.task != "cube" or outline != "native":
+                raise RuntimeError("the cleared reset exists for Cube with the native renderer only")
+            from p1r1.cube_cleared import environment
+        elif cube_reset != "native":
+            raise RuntimeError(f"unknown cube_reset {cube_reset!r}")
+        self._cube_reset = cube_reset  # the goal render path uses the same environment (rendered_goal)
 
         swm = self.swm
         seeds = spec.episode_seeds(self.task, self.seed, row["eval_index"], spec.seed_cohort(cohort))
@@ -462,6 +472,7 @@ class Runner:
                 **({"goal_source": "render"} if goal_source == "render" else {}),
                 **(self._start_render_diff if self.task == "cube" and goal_source == "render" else {}),
                 **({"outline": "dataset"} if outline == "dataset" else {}),
+                **({"cube_reset": "cleared"} if cube_reset == "cleared" else {}),
                 **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
                 **({"controller": row["controller"]} if "controller" in row else {}),
                 **({"world_model": "dino"} if self.world_model == "dino" else {}),
@@ -503,6 +514,8 @@ class Runner:
                row.get("goal_step"))
         if key not in self._goal_cache:
             from dtv_success_cost_r4.native import environment
+            if getattr(self, "_cube_reset", "native") == "cleared":  # P1R1-E8: the episode's own (cleared) environment
+                from p1r1.cube_cleared import environment
 
             def render(state):
                 w, reset = environment(self.task, state, state, seeds["environment"])

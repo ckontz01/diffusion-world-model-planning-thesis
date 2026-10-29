@@ -50,27 +50,41 @@ def main() -> None:
                    help="P1R1-OUTLINE: 'dataset' draws the PushT target outline where the dataset frames show it")
     p.add_argument("--world-model", choices=("lewm", "dino"), default="lewm",
                    help="P1R1-E1: 'dino' plans with DINO-WM and proposers trained on its latents")
+    p.add_argument("--cube-reset", choices=("native", "cleared"), default="native",
+                   help="P1R1-E8: 'cleared' clears MuJoCo's simulation data before the recorded Cube state is applied")
     a = p.parse_args()
     if a.world_model == "dino" and (a.task != "pusht" or a.cohort not in ("p4", "gpk") or a.outline != "dataset"
                                     or (a.cohort == "p4" and a.goal_source != "render")):
         raise SystemExit("P1R1-E1 covers PushT cells F (p4, rendered goals) and M16 (gpk) with the corrected renderer")
     e3a_roots = (spec.E3A_ROOT, spec.E3A_SMOKE_ROOT)
+    e8_roots = (spec.E8_ROOT, spec.E8_SMOKE_ROOT)  # P1R1-E8: P1R1-E3A's cells with the cleared Cube reset
     cubearm_roots = (spec.CUBEARM_ROOT, spec.CUBEARM_SMOKE_ROOT)
     gmmcal_roots = (spec.GMMCAL_ROOT, spec.GMMCAL_SMOKE_ROOT)
     if a.goal_source == "render" and not ((a.task in ("pusht", "reacher") and a.cohort == "p4")
-                                          or (a.task == "cube" and a.output_root in e3a_roots + cubearm_roots)):
+                                          or (a.task == "cube" and a.output_root in e3a_roots + cubearm_roots + e8_roots)):
         raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts; P1R1-E3A the Cube ones")
+    if (a.cube_reset == "cleared") != (a.output_root in e8_roots):
+        raise SystemExit("P1R1-E8: the cleared Cube reset runs into its own roots, and only there")
     if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24", "gpp", "d3")):
         # P1R1-OUTLINE (confirmation starts, dataset goal frames), P1R1-OUTLINE-OOD (unfamiliar
         # references) and P1R1-OUTLINE-GOALPROP (the goal-property cohorts, and the confirmation
         # starts with rendered goals); rendered goal images come from the same corrected environment
         raise SystemExit("the outline correction covers the PushT confirmation, unfamiliar and goal-property cohorts only")
     arms = [x for x in a.arms.split(",") if x]
-    if (a.cohort == "gpc" or a.output_root in e3a_roots) and (
-            a.output_root not in e3a_roots or a.cohort not in ("p4", "gpc") or a.task != "cube"
+    if (a.cohort == "gpc" or a.output_root in e3a_roots + e8_roots) and (
+            a.output_root not in e3a_roots + e8_roots or a.cohort not in ("p4", "gpc") or a.task != "cube"
             or a.seed not in spec.SEEDS or set(arms) - set(spec.E3A_ARMS) or a.goal_source != "render"
             or a.outline != "native" or a.world_model != "lewm"):
-        raise SystemExit("P1R1-E3A: Cube cells F_r (p4) and P (gpc), rendered goals, the five arms, its own root")
+        raise SystemExit("P1R1-E3A and P1R1-E8: Cube cells F_r (p4) and P (gpc), rendered goals, the five arms, "
+                         "their own roots")
+    e7_roots = (spec.E7_ROOT, spec.E7_SMOKE_ROOT)
+    if (any(x.endswith(("_cem_bf", "_cem_ba")) for x in arms) or a.output_root in e7_roots) and (
+            a.output_root not in e7_roots or set(arms) - set(spec.E7_ARMS) or a.seed not in spec.SEEDS
+            or not (a.cohort == "p4" or (a.cohort == "indep" and a.task == "pusht"))
+            or a.goal_source != "dataset" or a.outline != ("dataset" if a.task == "pusht" else "native")
+            or a.world_model != "lewm" or a.cube_reset != "native"):
+        raise SystemExit("P1R1-E7: the refined best-candidate arms with their comparators on the confirmation starts and "
+                         "the unfamiliar PushT references, the corrected renderer on PushT, its own roots")
     if (a.cohort == "gca" or a.output_root in cubearm_roots) and (
             a.output_root not in cubearm_roots or a.cohort != "gca" or a.task != "cube" or a.seed not in spec.SEEDS
             or set(arms) - set(spec.E3A_ARMS) or a.goal_source != "render" or a.outline != "native"
@@ -119,14 +133,16 @@ def main() -> None:
     t0 = time.perf_counter()
     runner = Runner(a.task, a.seed, arms, world_model=a.world_model)
     setup = time.perf_counter() - t0
-    record = dict(runner.record, outline=a.outline, world_model=a.world_model, setup_seconds=setup, gpu=torch.cuda.get_device_name(0), host=platform.node(),
+    record = dict(runner.record, outline=a.outline, world_model=a.world_model, cube_reset=a.cube_reset,
+                  setup_seconds=setup, gpu=torch.cuda.get_device_name(0), host=platform.node(),
                   python=platform.python_version(), torch=torch.__version__,
                   slurm_job_id=os.environ.get("SLURM_JOB_ID"), started=time.time())
     with (out / f"job-{os.environ.get('SLURM_JOB_ID', 'local')}.json").open("w") as f:
         json.dump(record, f, indent=1, sort_keys=True)
     with torch.inference_mode(), episodes.open("a") as f:
         for r, arm in todo:
-            result = runner.run(arm, r, a.cohort, goal_source=a.goal_source, outline=a.outline)
+            result = runner.run(arm, r, a.cohort, goal_source=a.goal_source, outline=a.outline,
+                                cube_reset=a.cube_reset)
             result["gpu"] = record["gpu"]
             f.write(json.dumps(result, sort_keys=True, allow_nan=False) + "\n")
             f.flush()

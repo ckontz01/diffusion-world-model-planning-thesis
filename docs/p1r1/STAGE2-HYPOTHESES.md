@@ -165,6 +165,7 @@ main text with the claim it bears on.
   Gaussian's refinement gain on unfamiliar goals (+5.9 points with the elite mean) is reported for
   each rule.
 - Status (25 October 2026): proposed for Stage 2.
+- Status (29 October 2026): run before the Stage 1 submission under `P1R1-E7-PROTOCOL.md`, fixed before any of its episodes. Its PushT episodes use the corrected renderer, as the header above fixes, and the elite-mean arms of diffusion and the tuned Gaussian and the ranked-once comparators are rerun in the same jobs.
 
 ## E8. Cube with the simulator state cleared at reset
 
@@ -177,3 +178,4 @@ main text with the claim it bears on.
   arm's success with the cleared reset against the native reset, and the agreement of episode
   outcomes between the two.
 - Status (25 October 2026): proposed for Stage 2.
+- Status (29 October 2026): run before the Stage 1 submission under `P1R1-E8-PROTOCOL.md`, fixed before any of its episodes.

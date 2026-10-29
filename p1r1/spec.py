@@ -164,6 +164,21 @@ CUBEARM_SMOKE_ROOT = REMOTE / "results/p1r1-cubearm-smoke"
 CUBEARM_BUILD = REMOTE / "experiments/goalprop-cube-arm/p1r1-cubearm-20261025"
 GOALPROP_COHORTS = GOALPROP_COHORTS + ("gca",)
 
+# P1R1-E8 (docs/p1r1/P1R1-E8-PROTOCOL.md): P1R1-E3A's Cube cells F_r (p4) and P (gpc) rerun with MuJoCo's simulation
+# data cleared before the recorded state is applied (p1r1/cube_cleared.py), as the reference builders do; the five arms.
+E8_ROOT = REMOTE / "results/p1r1-e8"
+E8_SMOKE_ROOT = REMOTE / "results/p1r1-e8-smoke"
+# P1R1-E7 (docs/p1r1/P1R1-E7-PROTOCOL.md): the refinement study's three refined arms executing the best final-round
+# candidate (suffix _bf) or the lowest-cost candidate of any round (_ba) instead of the final elite mean, with the
+# elite-mean arms of diffusion and the tuned Gaussian and the ranked-once comparators rerun in the same jobs; PushT
+# with the corrected renderer (STAGE2-HYPOTHESES.md's default), Reacher and Cube native.
+E7_ROOT = REMOTE / "results/p1r1-e7"
+E7_SMOKE_ROOT = REMOTE / "results/p1r1-e7-smoke"
+E7_RULES = {"bf": "best", "ba": "best_any"}
+E7_REFINED = ("vp_cem", "gauss_tuned_cem", "gmm_cem")
+E7_ARMS = tuple(f"{a}_{r}" for a in E7_REFINED for r in E7_RULES) + (
+    "vp_cem", "gauss_tuned_cem", "vp_k300", "gauss_tuned_k300", "gmm_k300")
+
 
 def prism_head(task: str, seed: int, goal: str) -> Path:
     return REMOTE / f"results/acid-alternative/gdp-cem-e12/stage-b/{task}/seed-{seed}/prism-head-{goal}"
@@ -185,6 +200,9 @@ def arm_spec(arm: str, cal: dict | None = None) -> dict:
                    refine_steps=REFINE_STEPS)
     elif arm.endswith("_cem_r1"):  # smoke only: one round, best returned; must reproduce the ranked-once arm
         out = dict(arm_spec(arm[: -len("_r1")], cal), refine_steps=1)
+    elif arm.endswith(("_cem_bf", "_cem_ba")):  # P1R1-E7: the refined arm executing the best final-round candidate
+        # (bf) or the lowest-cost candidate of any round (ba); before "gauss_t", which would misread gauss_tuned_cem_*
+        out = dict(arm_spec(arm[:-3], cal), return_mode=E7_RULES[arm[-2:]])
     elif arm.startswith("gauss_t"):  # development grid, e.g. gauss_t050_k300
         tau = int(arm.split("_")[1][1:]) / 100.0
         out = dict(family="gaussian", temperature=tau, include_mean=True, K=int(arm.split("_k")[-1]))
