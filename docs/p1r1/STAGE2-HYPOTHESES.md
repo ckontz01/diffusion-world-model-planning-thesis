@@ -150,6 +150,10 @@ main text with the claim it bears on.
   availability, the augmentation did not supply the missing candidates and the ranking explanation
   stays untested. If the data control moves the contrasts as much as the controller augmentation,
   the effect is attributed to the amount of data, not its kind.
+- Amendment 2 (29 October 2026, before any data of this extension): the diagnostic of amendment 1 (i) runs now for
+  the original proposers, before the Stage 1 submission, under `P1R1-E6D-PROTOCOL.md` (diffusion, the tuned Gaussian and
+  the unit-temperature Gaussian at K = 300, cells F and P). The retrained proposers, the data control and the decision
+  rule above stay in Stage 2 unchanged.
 
 ## E7. Refinement that executes the best candidate
 
@@ -179,3 +183,26 @@ main text with the claim it bears on.
   outcomes between the two.
 - Status (25 October 2026): proposed for Stage 2.
 - Status (29 October 2026): run before the Stage 1 submission under `P1R1-E8-PROTOCOL.md`, fixed before any of its episodes.
+
+## E9. A fourth task: TwoRoom navigation
+
+- Design: TwoRoom from the LeWorldModel release, with its pretrained world model and dataset: a point agent steered by
+  2D velocity commands in two rooms joined by a door, successful within 16 pixels of the target; the expert drives
+  straight to the target, through the door first when the target is in the other room. Episodes split by identifier
+  hash as for the other tasks; diffusion and the Gaussian trained with the confirmation study's recipes and seeds (6101
+  to 6103); the tuned Gaussian's temperature set on development data by the confirmation study's rule. Cells, on 400
+  starts from a reserved partition: F, the familiar goals (the recorded state 24 steps after the start), and W, the
+  state of a random walker after k actions from the same start (a uniformly random direction at the agent's speed,
+  redrawn every five actions), with k chosen beforehand on state statistics of starts outside the cohort so that W's
+  median start-goal distance matches F's; both with the environment's render of the goal state as the goal image. The
+  five arms of the goal-property study, three blocks, the confirmation streams.
+- Prediction, from the working account of the papers: the demonstrations move the agent straight toward targets and
+  doors in every direction, so reaching a walker's position from its start calls for no behavior the demonstrations
+  lack, and the changes seen on PushT and Cube do not appear: O1 and O2 change little from F to W.
+- Decision: the changes of O1 and O2 from F to W, paired by start. Supported if neither moves significantly in the
+  PushT direction (O1 falls, O2 rises; one-sided, Holm across the two at 0.05) and the 90% interval of each change lies
+  inside (-5, +5) points (about a third of the smallest PushT controller-step change); contradicted if either moves
+  significantly in the PushT direction; inconclusive otherwise. A contradiction is reported as evidence that the goal
+  states, not missing behavior, carry the changes. The changes of O4 and S are descriptive.
+- Status (29 October 2026): proposed for Stage 2, fixed before any TwoRoom model, reference or episode of this
+  extension exists.

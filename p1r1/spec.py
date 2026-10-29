@@ -178,6 +178,12 @@ E7_RULES = {"bf": "best", "ba": "best_any"}
 E7_REFINED = ("vp_cem", "gauss_tuned_cem", "gmm_cem")
 E7_ARMS = tuple(f"{a}_{r}" for a in E7_REFINED for r in E7_RULES) + (
     "vp_cem", "gauss_tuned_cem", "vp_k300", "gauss_tuned_k300", "gmm_k300")
+# P1R1-E6D (docs/p1r1/P1R1-E6D-PROTOCOL.md): E6 amendment 1 (i) for the original proposers, before Stage 1. The
+# first-decision banks of the K = 300 proposal arms in the goal-property cells F (p4, rendered goals) and P (gpp), every
+# candidate executed open-loop from the start (p1r1/candidates.py), with the corrected renderer.
+E6D_ROOT = REMOTE / "results/p1r1-e6d"
+E6D_SMOKE_ROOT = REMOTE / "results/p1r1-e6d-smoke"
+E6D_ARMS = ("vp_k300", "gauss_tuned_k300", "gauss_k300")
 
 
 def prism_head(task: str, seed: int, goal: str) -> Path:
