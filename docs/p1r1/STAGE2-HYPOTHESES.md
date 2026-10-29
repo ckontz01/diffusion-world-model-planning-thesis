@@ -183,6 +183,10 @@ main text with the claim it bears on.
   outcomes between the two.
 - Status (25 October 2026): proposed for Stage 2.
 - Status (29 October 2026): run before the Stage 1 submission under `P1R1-E8-PROTOCOL.md`, fixed before any of its episodes.
+- Status (29 October 2026, result): run under `P1R1-E8-PROTOCOL.md` (12,000 episodes; `p1r1-outcomes/e8-analysis.json`).
+  Supported: with the simulation data cleared at reset, all 12,000 episodes end as they did with the native reset (1,200
+  of 1,200 for every arm in both cells), so every success rate and contrast equals P1R1-E3A's. From F_r to P, O1 falls
+  by 39.1 points (95% CI -44.9 to -33.3) and O2 rises by 11.7 (9.2 to 14.3), one-sided p < 0.001 each.
 
 ## E9. A fourth task: TwoRoom navigation
 
