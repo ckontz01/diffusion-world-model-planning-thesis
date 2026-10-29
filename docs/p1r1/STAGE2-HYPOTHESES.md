@@ -154,6 +154,15 @@ main text with the claim it bears on.
   the original proposers, before the Stage 1 submission, under `P1R1-E6D-PROTOCOL.md` (diffusion, the tuned Gaussian and
   the unit-temperature Gaussian at K = 300, cells F and P). The retrained proposers, the data control and the decision
   rule above stay in Stage 2 unchanged.
+- Status (30 October 2026, result of amendment 2): run under `P1R1-E6D-PROTOCOL.md` (7,200 first-decision banks, 2.16
+  million candidate rollouts; `p1r1-outcomes/e6d-analysis.json`). From F to P, the chance that one sample is useful falls
+  from 84.6 to 42.1% for diffusion, from 85.2 to 39.2% for the tuned Gaussian and from 74.8 to 23.7% for the
+  unit-temperature Gaussian. With 300 samples the bank still holds a useful candidate in 86.3% of P decisions for
+  diffusion (97.5% in F), 68.9% for the tuned Gaussian (94.6%) and 91.3% for the unit-temperature Gaussian (98.4%), and
+  the world model selects a useful one in 73.7% (90.3%), 73.5% (92.2%) and 61.5% (83.2%) of the banks that hold one.
+  Availability and selection both fall; sharpening the Gaussian costs availability on the pusher's goals. The executed
+  candidate matched its episode's first 25 actions in all 7,200 banks, and the closed-loop episodes reproduced the
+  goal-property studies' episodes in 7,195 of 7,200.
 
 ## E7. Refinement that executes the best candidate
 
