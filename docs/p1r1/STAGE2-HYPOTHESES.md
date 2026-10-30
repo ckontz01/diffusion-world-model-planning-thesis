@@ -163,6 +163,34 @@ main text with the claim it bears on.
   Availability and selection both fall; sharpening the Gaussian costs availability on the pusher's goals. The executed
   candidate matched its episode's first 25 actions in all 7,200 banks, and the closed-loop episodes reproduced the
   goal-property studies' episodes in 7,195 of 7,200.
+- Amendment 3 (31 October 2026, before any data of this extension): a secondary prediction on the model class, fixed
+  now so that either result counts. The design, the decision rule above and amendments 1 and 2 are unchanged; no arm or
+  episode is added.
+  (i) Prediction: with the controller-augmented retraining, diffusion turns the added behavior into a larger gain on the
+  pusher's goals than either Gaussian does. Rationale: an expressive proposer can keep the random controller's motions
+  as a separate mode beside the demonstrator's, while a Gaussian can only widen or move its single mode.
+  (ii) Quantity: for G each of the unit-temperature and the tuned Gaussian, on cell P at K = 300,
+  D_G = (diffusion retrained - diffusion original) - (G retrained - G original), paired by start; the original
+  proposers' episodes are P1R1-GOALPROP-PUSH cell P, as in the decision rule above. Every arm keeps the confirmation
+  study's inference settings before and after retraining (guidance weight 1.5; temperatures 1 and 0.25, the latter with
+  the mean as a candidate) and the retrained proposers are not recalibrated, so D_G isolates the effect of the training
+  data; the unit-temperature comparison involves no tuned setting, so the result cannot rest on a mis-set temperature.
+  (iii) Test: each D_G one-sided (positive) with the confirmation estimator, Holm across the two at 0.05. Readings as in
+  the confirmation study: "superior" after Holm; otherwise "practically equivalent" if the 90% interval lies inside
+  (-2, +2) points; otherwise "inconclusive"; "reversed" is flagged when the 95% interval lies entirely below zero. This
+  family is separate from the decision rule above, which is not adjusted for it.
+  (iv) Decision: supported if both D_G are superior and diffusion's familiar-goal condition of the decision rule above
+  holds (the 90% interval of its familiar-goal change above -2 points); supported at a familiar-goal cost if both are
+  superior but that condition fails; partly supported if one D_G is superior; not supported otherwise.
+  (v) Data control: D_G is computed and tested in the same way for the data-control retraining of amendment 1 (ii).
+  Diffusion's larger gain is attributed to the kind of added data only if, for each G whose D_G is superior, the data
+  control's D_G is smaller (point estimates) and not itself superior; otherwise the write-up attributes it at least in
+  part to the amount of added data.
+  (vi) Reading: supported means the model class matters once the training data contains the behavior the goals need,
+  reported as a qualification of the papers' "calibration matters more than the model class". Not supported means the
+  expressive model does not turn the added behavior into a larger gain, consistent with the confirmation study, and is
+  reported as such. The availability and selection diagnostic of amendment 1 (i) is read beside it, to show whether a
+  gain comes from proposals holding more successes or from the world model choosing them.
 
 ## E7. Refinement that executes the best candidate
 
