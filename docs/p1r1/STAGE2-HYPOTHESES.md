@@ -207,6 +207,16 @@ main text with the claim it bears on.
   each rule.
 - Status (25 October 2026): proposed for Stage 2.
 - Status (29 October 2026): run before the Stage 1 submission under `P1R1-E7-PROTOCOL.md`, fixed before any of its episodes. Its PushT episodes use the corrected renderer, as the header above fixes, and the elite-mean arms of diffusion and the tuned Gaussian and the ranked-once comparators are rerun in the same jobs.
+- Status (31 October 2026, result): run under `P1R1-E7-PROTOCOL.md` (52,800 episodes; `p1r1-outcomes/e7-analysis.json`).
+  Supported: on familiar goals no refined rule beats ranking once. Executing the best final-round candidate changes
+  equal-task success by -0.8 points for diffusion (95% CI -1.9 to +0.4) and -0.5 for the tuned Gaussian (-1.5 to +0.5),
+  both practically equivalent; executing the best candidate of any round changes them by -1.2 (-2.3 to -0.1;
+  inconclusive, flagged worse) and -0.4 (-1.4 to +0.6; practically equivalent). The three execution rules differ by less
+  than 1 point. On PushT every rule lowers diffusion's success by 3 to 4 points while the executed plan's predicted cost
+  is about half that of the ranked-once plan (median reduction 50%). On the unfamiliar PushT goals refinement raises the
+  tuned Gaussian by 8.5 to 9.8 points with every rule and diffusion by 1.5 to 1.8 (not significant). In 5 of 7,200
+  familiar-goal first decisions a proposer's refined arms did not see bitwise identical populations (largest cost
+  difference 4.4e-5, GPU rounding).
 
 ## E8. Cube with the simulator state cleared at reset
 
