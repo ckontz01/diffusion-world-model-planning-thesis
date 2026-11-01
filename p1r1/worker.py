@@ -34,10 +34,14 @@ def done_keys(path: Path) -> set:
     return keys
 
 
+def arms_of(a) -> list[str]:
+    return [x for x in a.arms.split(",") if x]
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24", "gpp", "gpc", "gca"),
-                   required=True)
+    p.add_argument("--cohort", choices=("p4", "d3", "dev", "indep", "indep_smoke", "gpk", "gp24", "gpp", "gpc", "gca")
+                   + tuple(spec.E10_VARIANTS), required=True)
     p.add_argument("--task", choices=spec.TASKS, required=True)
     p.add_argument("--seed", type=int, choices=spec.ALL_SEEDS, required=True)
     p.add_argument("--shard", type=int, required=True)
@@ -60,12 +64,23 @@ def main() -> None:
     e8_roots = (spec.E8_ROOT, spec.E8_SMOKE_ROOT)  # P1R1-E8: P1R1-E3A's cells with the cleared Cube reset
     cubearm_roots = (spec.CUBEARM_ROOT, spec.CUBEARM_SMOKE_ROOT)
     gmmcal_roots = (spec.GMMCAL_ROOT, spec.GMMCAL_SMOKE_ROOT)
+    e10_roots = (spec.E10_ROOT, spec.E10_SMOKE_ROOT)  # P1R1-E10: goals from AnyGoal's goal-shifted test sets
     if a.goal_source == "render" and not ((a.task in ("pusht", "reacher") and a.cohort == "p4")
-                                          or (a.task == "cube" and a.output_root in e3a_roots + cubearm_roots + e8_roots)):
+                                          or (a.task == "cube" and a.output_root in e3a_roots + cubearm_roots + e8_roots)
+                                          or a.cohort in spec.E10_VARIANTS):
         raise SystemExit("P1R1-RENDER covers the PushT and Reacher confirmation cohorts; P1R1-E3A the Cube ones")
+    if (a.cohort in spec.E10_VARIANTS or a.output_root in e10_roots) and (
+            a.output_root not in e10_roots or a.cohort not in spec.E10_VARIANTS
+            or a.task != spec.E10_VARIANTS[a.cohort][0] or a.seed not in spec.SEEDS
+            or set(arms_of(a)) - set(spec.E10_ARMS) or a.goal_source != "render"
+            or a.outline != ("dataset" if a.task == "pusht" else "native")
+            or a.world_model != "lewm" or a.cube_reset != "native"):
+        raise SystemExit("P1R1-E10: the AnyGoal cohorts of their own task, rendered goals, the five arms, the familiar cells' "
+                         "renderer and reset, its own roots")
     if (a.cube_reset == "cleared") != (a.output_root in e8_roots):
         raise SystemExit("P1R1-E8: the cleared Cube reset runs into its own roots, and only there")
-    if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24", "gpp", "d3")):
+    if a.outline == "dataset" and (a.task != "pusht" or a.cohort not in ("p4", "indep", "gpk", "gp24", "gpp", "d3",
+                                                                          "agst", "agag")):
         # P1R1-OUTLINE (confirmation starts, dataset goal frames), P1R1-OUTLINE-OOD (unfamiliar
         # references) and P1R1-OUTLINE-GOALPROP (the goal-property cohorts, and the confirmation
         # starts with rendered goals); rendered goal images come from the same corrected environment

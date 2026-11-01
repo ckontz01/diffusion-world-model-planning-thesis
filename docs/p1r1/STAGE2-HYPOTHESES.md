@@ -257,3 +257,16 @@ main text with the claim it bears on.
   states, not missing behavior, carry the changes. The changes of O4 and S are descriptive.
 - Status (29 October 2026): proposed for Stage 2, fixed before any TwoRoom model, reference or episode of this
   extension exists.
+
+## E10. Goals from AnyGoal's goal-shifted test sets
+
+- Design: the start and goal pairs of AnyGoal's StackT, PushT Antigoal and CubeDiagonal test sets (Nam et al., arXiv
+  2610.26844; concurrent work), one start per episode with the goal 24 steps later, the goal image the environment's
+  render of the goal state; the five arms of the goal-property study, the three trained instances; compared with the
+  familiar cells of the same task and settings (P1R1-OUTLINE-GOALPROP's cell F on PushT, P1R1-E3A's cell F_r on Cube).
+- Prediction, from the working account: these goals call for behavior the demonstrations lack, so from the familiar cell
+  to each AnyGoal cell O1 falls and O2 rises.
+- Decision: the six changes, one-sided, the cells' starts resampled independently, Holm across six. Supported if all
+  six hold; partly supported if at least one holds and none moves significantly the other way; not supported otherwise.
+- Status (1 November 2026): run before the Stage 1 submission under `P1R1-E10-PROTOCOL.md`, fixed before any reference
+  or episode of this extension.

@@ -249,6 +249,19 @@ class Runner:
             data = {"state": initial, "proprio": initial[[0, 1, 5, 6]], "reference": True}
             target = {"state": goal, "proprio": goal[[0, 1, 5, 6]]}
             return data, target, None  # goal image: the environment's render of the goal state
+        if "anygoal" in row:  # P1R1-E10: start and goal from the same AnyGoal episode, the goal 24 steps later
+            if spec.E10_VARIANTS[row["anygoal"]][0] != self.task:
+                raise RuntimeError("the AnyGoal test set belongs to another task")
+            f = self._anygoal_file(row["anygoal"])
+            g = f["data"] if "data" in f and hasattr(f["data"], "keys") else f
+            e, s = row["episode_id"], row["start_step"]
+            if int(f["ep_offset"][e]) + s != row["source_global_row"] or s + spec.GOAL_OFFSET > int(f["ep_len"][e]):
+                raise RuntimeError("AnyGoal source row offset or episode length differs")
+            if row["goal_global_row"] != row["source_global_row"] + spec.GOAL_OFFSET - 1:
+                raise RuntimeError("AnyGoal goal row differs from start+24")
+            data = {k: np.asarray(g[k][row["source_global_row"]]) for k in KEYS[self.task]}
+            target = {k: np.asarray(g[k][row["goal_global_row"]]) for k in KEYS[self.task]}
+            return data, target, None  # goal image: the environment's render of the goal state
         e, s = row["episode_id"], row["start_step"]
         if int(self.h5["ep_offset"][e]) + s != row["source_global_row"] or s + spec.GOAL_OFFSET > int(self.h5["ep_len"][e]):
             raise RuntimeError("source row offset or episode length differs")
@@ -282,6 +295,17 @@ class Runner:
         if pixels.dtype != np.uint8 or pixels.ndim != 3 or pixels.shape[-1] != 3:
             raise RuntimeError("goal frame interface differs")
         return data, target, pixels
+
+    def _anygoal_file(self, cohort: str):
+        """P1R1-E10: an AnyGoal test set, opened once per job after its SHA-256 is checked against the published one."""
+        files = self.__dict__.setdefault("_anygoal_files", {})
+        if cohort not in files:
+            _, name, digest = spec.E10_VARIANTS[cohort]
+            path = spec.E10_DATA / name
+            if sha(path) != digest:
+                raise RuntimeError(f"AnyGoal test set differs from its published SHA-256: {name}")
+            files[cohort] = h5py.File(path, "r")
+        return files[cohort]
 
     # ------------------------------------------------------------------ solvers
     def solver(self, arm: str, seeds: dict):
@@ -475,6 +499,7 @@ class Runner:
                 **({"cube_reset": "cleared"} if cube_reset == "cleared" else {}),
                 **({"goal_step": row["goal_step"], "reference_file": row["file"]} if "goal_step" in row else {}),
                 **({"controller": row["controller"]} if "controller" in row else {}),
+                **({"anygoal": row["anygoal"]} if "anygoal" in row else {}),
                 **({"world_model": "dino"} if self.world_model == "dino" else {}),
                 "study": spec.STUDY, "cohort": cohort, "task": self.task, "seed": self.seed, "arm": arm,
                 "eval_index": row["eval_index"], "episode_id": row.get("episode_id"),
@@ -582,3 +607,5 @@ class Runner:
 
     def close(self):
         self.h5.close()
+        for f in self.__dict__.get("_anygoal_files", {}).values():
+            f.close()

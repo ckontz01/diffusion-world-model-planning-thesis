@@ -184,6 +184,20 @@ E7_ARMS = tuple(f"{a}_{r}" for a in E7_REFINED for r in E7_RULES) + (
 E6D_ROOT = REMOTE / "results/p1r1-e6d"
 E6D_SMOKE_ROOT = REMOTE / "results/p1r1-e6d-smoke"
 E6D_ARMS = ("vp_k300", "gauss_tuned_k300", "gauss_k300")
+# P1R1-E10 (docs/p1r1/P1R1-E10-PROTOCOL.md): goals from AnyGoal's goal-shifted test sets (arXiv 2610.26844; Apache-2.0;
+# Hugging Face dataset HazelNam/anygoal, files checked against their published SHA-256). Each start and its goal come from
+# the same AnyGoal episode, the goal 24 steps after the start as in the familiar cells; the goal image is the environment's
+# render of the goal state; the five P1R1-GOALPROP arms. Familiar comparators, not rerun: P1R1-OUTLINE-GOALPROP's cell F
+# (PushT) and P1R1-E3A's cell F_r (Cube). Cohort -> (task, file, sha256).
+E10_ROOT = REMOTE / "results/p1r1-e10"
+E10_SMOKE_ROOT = REMOTE / "results/p1r1-e10-smoke"
+E10_DATA = REMOTE / "data/anygoal"
+E10_VARIANTS = {
+    "agst": ("pusht", "stackt_test.h5", "9aa71b759b866cf88f8829f50f559e4f17da67327434b3401ddfea8ee08e625f"),
+    "agag": ("pusht", "pusht_antigoal_test.h5", "c589e6a536af3c7e85e580d383e96f89a99b0f81756fb37368b4953ba438aec0"),
+    "agcd": ("cube", "cube_diagonal_test.h5", "ce0039b41512562cf3e9fed483a35c7e85d6394b9ca4734a4c117ca70b0bd354"),
+}
+E10_ARMS = GOALPROP_ARMS
 
 
 def prism_head(task: str, seed: int, goal: str) -> Path:
@@ -290,6 +304,8 @@ def manifest_dir(cohort: str, task: str) -> Path:
         return REMOTE / f"manifests/p1r1-e3a/{task}"
     if cohort == "gca":
         return REMOTE / f"manifests/p1r1-cubearm/{task}"
+    if cohort in E10_VARIANTS:
+        return REMOTE / f"manifests/p1r1-e10/{task}"
     if cohort in GOALPROP_COHORTS:
         return REMOTE / f"manifests/p1r1-goalprop/{task}"
     return REMOTE / f"manifests/p1r1-{cohort}/{task}"
@@ -298,5 +314,6 @@ def manifest_dir(cohort: str, task: str) -> Path:
 def manifest_tsv(cohort: str, task: str) -> Path:
     name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv",
             "indep": "indep-fresh.tsv", "indep_smoke": "indep-smoke.tsv",
-            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv", "gpc": "gpc.tsv", "gca": "gca.tsv"}[cohort]
+            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv", "gpc": "gpc.tsv", "gca": "gca.tsv",
+            "agst": "agst.tsv", "agag": "agag.tsv", "agcd": "agcd.tsv"}[cohort]
     return manifest_dir(cohort, task) / name
