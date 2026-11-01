@@ -270,3 +270,10 @@ main text with the claim it bears on.
   six hold; partly supported if at least one holds and none moves significantly the other way; not supported otherwise.
 - Status (1 November 2026): run before the Stage 1 submission under `P1R1-E10-PROTOCOL.md`, fixed before any reference
   or episode of this extension.
+- Status (1 November 2026, result): run under `P1R1-E10-PROTOCOL.md` (17,880 episodes; `p1r1-outcomes/e10-analysis.json`).
+  Partly supported: four of the six changes hold and none moves the other way. On both PushT sets the familiar-goal
+  conclusions change as on the project's own unfamiliar goals. From the familiar cell to StackT and to Antigoal, O1 falls
+  by 11.3 and 10.7 points (to -3.3 and -2.7) and O2 rises by 16.4 and 13.3 (to +19.4 and +16.3); descriptively, O4
+  rises by 18.0 and 20.8 and S falls by 8.2 and 8.3. On CubeDiagonal neither changes (O1 -1.5, 95% CI -7.3 to +4.3; O2
+  +0.2): every learned proposer still succeeds in 98 to 99% of episodes. The CEM arm's success on StackT and Antigoal
+  (46.7 and 52.7%) is close to AnyGoal's published LeWorldModel CEM results (46.0 and 56.7%).
