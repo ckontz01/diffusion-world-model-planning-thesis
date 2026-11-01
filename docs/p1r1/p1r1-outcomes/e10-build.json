@@ -1,0 +1,218 @@
+{
+ "cohorts": {
+  "agag": {
+   "cohort": "agag",
+   "eligible_episodes": 400,
+   "episodes": 400,
+   "file": "pusht_antigoal_test.h5",
+   "manifest": "/lustreFS/data/superworld/ckontzias/thesis/manifests/p1r1-e10/pusht/agag.tsv",
+   "manifest_sha256": "9d6dcfa9ccbf5aa8245f3912c6f554d1f5c0f6ec68c781e56b956504b7d3c284",
+   "replay": {
+    "angle": {
+     "p100": 0.003922756963218976,
+     "p50": 1.2880580202434544e-07,
+     "p90": 9.029873443644486e-07,
+     "p99": 0.0026726417313411317
+    },
+    "position": {
+     "p100": 0.5166137207342558,
+     "p50": 2.4098626553836766e-05,
+     "p90": 6.735426718194049e-05,
+     "p99": 0.30154039420396245
+    }
+   },
+   "replay_bound": {
+    "angle": 0.02,
+    "position": 1.0
+   },
+   "replay_flagged": 0,
+   "selected": 400,
+   "sha256": "c589e6a536af3c7e85e580d383e96f89a99b0f81756fb37368b4953ba438aec0",
+   "state_statistics": {
+    "already_solved_fraction": 0.0025,
+    "block_displacement": {
+     "p10": 0.0,
+     "p25": 15.95,
+     "p50": 18.39,
+     "p75": 72.57,
+     "p90": 114.02
+    },
+    "block_rotation_deg": {
+     "p10": 0.0,
+     "p25": 2.78,
+     "p50": 12.4,
+     "p75": 14.23,
+     "p90": 15.18
+    },
+    "n": 400,
+    "pusher_displacement": {
+     "p10": 64.28,
+     "p25": 99.68,
+     "p50": 136.75,
+     "p75": 177.35,
+     "p90": 214.46
+    },
+    "success_metric_distance": {
+     "p10": 74.94,
+     "p25": 112.0,
+     "p50": 145.18,
+     "p75": 194.57,
+     "p90": 224.44
+    }
+   },
+   "task": "pusht"
+  },
+  "agcd": {
+   "cohort": "agcd",
+   "eligible_episodes": 400,
+   "episodes": 400,
+   "file": "cube_diagonal_test.h5",
+   "manifest": "/lustreFS/data/superworld/ckontzias/thesis/manifests/p1r1-e10/cube/agcd.tsv",
+   "manifest_sha256": "9652acc6fd9a8f8f9aced97d286534f0fd91feb7c9c4c6a7b32502dcd15a60a8",
+   "replay": {
+    "cube_position": {
+     "p100": 0.14452652756135484,
+     "p50": 0.00012263095667722212,
+     "p90": 0.0003475886872090661,
+     "p99": 0.0008816563138652595
+    },
+    "qpos": {
+     "p100": 1.1966414570429402,
+     "p50": 0.002404293404494856,
+     "p90": 0.009530730460156239,
+     "p99": 0.0204981765078761
+    }
+   },
+   "replay_bound": {
+    "cube_position": 0.005
+   },
+   "replay_flagged": 2,
+   "selected": 400,
+   "sha256": "ce0039b41512562cf3e9fed483a35c7e85d6394b9ca4734a4c117ca70b0bd354",
+   "state_statistics": {
+    "cube_displacement_m": {
+     "p10": 0.0,
+     "p25": 0.0008,
+     "p50": 0.0786,
+     "p75": 0.1784,
+     "p90": 0.2588
+    },
+    "cube_moved_less_than_4cm_fraction": 0.4225,
+    "n": 400
+   },
+   "task": "cube"
+  },
+  "agst": {
+   "cohort": "agst",
+   "eligible_episodes": 392,
+   "episodes": 400,
+   "file": "stackt_test.h5",
+   "manifest": "/lustreFS/data/superworld/ckontzias/thesis/manifests/p1r1-e10/pusht/agst.tsv",
+   "manifest_sha256": "a14dd808b3fef2f97f70ad0a409df49f4d6ddc481111e6d160f78a233e434536",
+   "replay": {
+    "angle": {
+     "p100": 0.017240703967764226,
+     "p50": 1.5874304004626083e-07,
+     "p90": 1.9031780292611075e-06,
+     "p99": 0.010190750945630836
+    },
+    "position": {
+     "p100": 1.395927866006673,
+     "p50": 2.3608098871363836e-05,
+     "p90": 0.0001879933130396723,
+     "p99": 0.843503347699123
+    }
+   },
+   "replay_bound": {
+    "angle": 0.02,
+    "position": 1.0
+   },
+   "replay_flagged": 3,
+   "selected": 392,
+   "sha256": "9aa71b759b866cf88f8829f50f559e4f17da67327434b3401ddfea8ee08e625f",
+   "state_statistics": {
+    "already_solved_fraction": 0.0,
+    "block_displacement": {
+     "p10": 7.57,
+     "p25": 23.27,
+     "p50": 32.69,
+     "p75": 58.04,
+     "p90": 110.72
+    },
+    "block_rotation_deg": {
+     "p10": 1.05,
+     "p25": 3.11,
+     "p50": 7.24,
+     "p75": 11.92,
+     "p90": 17.55
+    },
+    "n": 392,
+    "pusher_displacement": {
+     "p10": 40.0,
+     "p25": 70.16,
+     "p50": 131.28,
+     "p75": 172.67,
+     "p90": 209.35
+    },
+    "success_metric_distance": {
+     "p10": 54.45,
+     "p25": 89.26,
+     "p50": 146.97,
+     "p75": 184.38,
+     "p90": 227.88
+    }
+   },
+   "task": "pusht"
+  }
+ },
+ "familiar": {
+  "cube": {
+   "cube_displacement_m": {
+    "p10": 0.0,
+    "p25": 0.0011,
+    "p50": 0.0939,
+    "p75": 0.2182,
+    "p90": 0.2939
+   },
+   "cube_moved_less_than_4cm_fraction": 0.3775,
+   "n": 400
+  },
+  "pusht": {
+   "already_solved_fraction": 0.0025,
+   "block_displacement": {
+    "p10": 0.0,
+    "p25": 5.34,
+    "p50": 22.49,
+    "p75": 62.01,
+    "p90": 96.53
+   },
+   "block_rotation_deg": {
+    "p10": 0.0,
+    "p25": 2.35,
+    "p50": 9.65,
+    "p75": 34.35,
+    "p90": 62.13
+   },
+   "n": 400,
+   "pusher_displacement": {
+    "p10": 59.25,
+    "p25": 89.71,
+    "p50": 120.44,
+    "p75": 169.94,
+    "p90": 210.85
+   },
+   "success_metric_distance": {
+    "p10": 69.56,
+    "p25": 96.32,
+    "p50": 134.41,
+    "p75": 179.54,
+    "p90": 224.79
+   }
+  }
+ },
+ "goal": "recorded state 24 rows after the start (the familiar cells' offset)",
+ "models_called": false,
+ "outcomes_read": false,
+ "selection_rule": "per episode with at least 26 rows: start with min SHA256('p1r1-e10' NUL cohort NUL '2026110101' NUL episode NUL start) over start < length - 25; sort by digest; first 400",
+ "study": "P1R1-E10 build"
+}
