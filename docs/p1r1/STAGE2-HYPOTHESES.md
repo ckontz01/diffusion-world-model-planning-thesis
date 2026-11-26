@@ -277,3 +277,19 @@ main text with the claim it bears on.
   rises by 18.0 and 20.7 and S falls by 8.1 and 8.3. On CubeDiagonal neither changes (O1 -1.5, 95% CI -7.3 to +4.3; O2
   +0.2): every learned proposer still succeeds in 98 to 99% of episodes. The CEM arm's success on StackT and Antigoal
   (46.7 and 52.7%) is close to AnyGoal's published LeWorldModel CEM results (46.0 and 56.7%).
+
+## E11. The mixture and guidance 1.0 on unfamiliar goals
+
+- Design: the untuned mixture (M = 8, unit temperature), the mixture as P1R1-CONTROLS C2 calibrated it and diffusion at
+  guidance 1.0, on the cells of the earlier studies (familiar and six unfamiliar PushT goal sets with the corrected
+  renderer; Cube F_r, P and A; familiar and unfamiliar Reacher), each with its cell's cohort, goal image and renderer, so
+  that the new arms pair start by start with the arms already run there.
+- Prediction: calibrating the mixture on familiar goals lowers its success on unfamiliar PushT goals, as lowering the
+  temperature does for the Gaussian. If guidance acts like a temperature, raising it from 1.0 to 1.5 lowers success on
+  unfamiliar PushT goals and raises it on familiar Reacher goals. No direction for diffusion against the mixtures.
+- Decision: five two-sided tests, Holm across five, the PushT contrasts pooled over the six unfamiliar sets: diffusion
+  minus each mixture, the calibrated minus the untuned mixture, and guidance 1.5 minus 1.0 (pooled PushT and familiar
+  Reacher). The readings decide what the write-up may say about the model class, the mixture's calibration and guidance
+  (`P1R1-E11-PROTOCOL.md`).
+- Status (26 November 2026): run before the Stage 1 submission under `P1R1-E11-PROTOCOL.md`, fixed before any episode of
+  this extension.

@@ -198,6 +198,33 @@ E10_VARIANTS = {
     "agcd": ("cube", "cube_diagonal_test.h5", "ce0039b41512562cf3e9fed483a35c7e85d6394b9ca4734a4c117ca70b0bd354"),
 }
 E10_ARMS = GOALPROP_ARMS
+# P1R1-E11 (docs/p1r1/P1R1-E11-PROTOCOL.md; extension E11 of STAGE2-HYPOTHESES.md, unrelated to the historical E11
+# cohort of gdp_cem_e11_specs): the confirmation study's mixture (gmm_k300, M = 8, unit temperature), the
+# mixture as P1R1-CONTROLS C2 calibrated it (gmm_cal_k300) and diffusion at guidance 1.0 (vp_w100_k300), run on the cells
+# of earlier studies with each cell's cohort, goal image and renderer, so that the new arms pair start by start with the
+# arms already run there. The familiar PushT cell with dataset goal frames shares cohort p4 with the rendered-goal cell,
+# so it writes to its own root ("fd").
+E11_ROOT = REMOTE / "results/p1r1-e11"
+E11_SMOKE_ROOT = REMOTE / "results/p1r1-e11-smoke"
+E11_FD_ROOT = REMOTE / "results/p1r1-e11-fd"
+E11_FD_SMOKE_ROOT = REMOTE / "results/p1r1-e11-fd-smoke"
+E11_ARMS = ("gmm_k300", "gmm_cal_k300", "vp_w100_k300")
+# cell -> (root key, cohort, task, goal source, outline, new arms, earlier roots holding the comparison arms)
+E11_CELLS = {
+    "pusht_F_dataset": ("fd", "p4", "pusht", "dataset", "dataset", ("vp_w100_k300",), ("p1r1-outline", "p1r1-e2")),
+    "pusht_F": ("main", "p4", "pusht", "render", "dataset", E11_ARMS, ("p1r1-outline-goalprop",)),
+    "pusht_M16": ("main", "gpk", "pusht", "dataset", "dataset", E11_ARMS, ("p1r1-outline-goalprop", "p1r1-e2")),
+    "pusht_M24": ("main", "gp24", "pusht", "dataset", "dataset", E11_ARMS, ("p1r1-outline-goalprop",)),
+    "pusht_U": ("main", "indep", "pusht", "dataset", "dataset", E11_ARMS, ("p1r1-outline-ood",)),
+    "pusht_P20": ("main", "gpp", "pusht", "dataset", "dataset", E11_ARMS, ("p1r1-goalprop-push",)),
+    "pusht_StackT": ("main", "agst", "pusht", "render", "dataset", E11_ARMS, ("p1r1-e10",)),
+    "pusht_Antigoal": ("main", "agag", "pusht", "render", "dataset", E11_ARMS, ("p1r1-e10",)),
+    "cube_F": ("main", "p4", "cube", "render", "native", E11_ARMS, ("p1r1-e3a",)),
+    "cube_P": ("main", "gpc", "cube", "render", "native", E11_ARMS, ("p1r1-e3a",)),
+    "cube_A": ("main", "gca", "cube", "render", "native", E11_ARMS, ("p1r1-cubearm",)),
+    "reacher_F": ("main", "p4", "reacher", "dataset", "native", ("vp_w100_k300",), ("p1r1", "p1r1-gmmcal", "p1r1-e2")),
+    "reacher_U": ("main", "indep", "reacher", "dataset", "native", ("gmm_cal_k300", "vp_w100_k300"), ("p1r1-ood-reacher",)),
+}
 
 
 def prism_head(task: str, seed: int, goal: str) -> Path:
