@@ -293,3 +293,13 @@ main text with the claim it bears on.
   (`P1R1-E11-PROTOCOL.md`).
 - Status (26 November 2026): run before the Stage 1 submission under `P1R1-E11-PROTOCOL.md`, fixed before any episode of
   this extension.
+- Status (26 November 2026, result): run under `P1R1-E11-PROTOCOL.md` (40,728 episodes; `p1r1-outcomes/e11-analysis.json`).
+  The calibration prediction is supported and the guidance reading is inconclusive. Pooled over the six unfamiliar PushT
+  sets, diffusion leads the untuned mixture by 5.87 points (95% CI 4.59 to 7.13) and the calibrated mixture by 8.84
+  (7.53 to 10.15), both positive after Holm. Per set, its lead is significant on four of the six sets against the
+  untuned mixture (M24 and P20 inconclusive) and on all six against the calibrated one. Calibration changes the
+  mixture's success by -2.97 points (-4.18 to -1.76), negative as predicted. Raising guidance from 1.0 to 1.5 changes
+  success by +0.77 on the unfamiliar PushT sets (90% CI -0.10 to +1.63, practically equivalent) and by -0.33 on familiar
+  Reacher goals (95% CI -2.83 to +2.17, inconclusive). On M16, P1R1-E2's gain from guidance 0.5 to 1.5 lies almost all
+  below 1.0 (55.1, 66.9 and 68.1% at 0.5, 1.0 and 1.5). Descriptively, the untuned mixture is the best learned proposer
+  on Cube P and A (50.3 and 27.9%, diffusion 45.3 and 16.4%), and tuning lowers both simple proposers' success there.
