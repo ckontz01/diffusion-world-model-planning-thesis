@@ -97,7 +97,7 @@ def load_episodes_table(root: Path, cohort: str, task: str, arms: list[str] | No
     meta = {}
     for arm in found_arms:
         mat = np.zeros((len(seeds), len(all_starts)), dtype=np.float64)
-        dec_s, ep_s = [], []
+        dec_s, ep_s, bf_s = [], [], []
         cnt = 0
         for si, sd in enumerate(seeds):
             for ii, idx in enumerate(all_starts):
@@ -109,6 +109,8 @@ def load_episodes_table(root: Path, cohort: str, task: str, arms: list[str] | No
                     dec_s.extend(r["decision_seconds"])
                 if r.get("episode_seconds") is not None:
                     ep_s.append(float(r["episode_seconds"]))
+                if r.get("boundary_fraction_max") is not None:
+                    bf_s.append(float(r["boundary_fraction_max"]))
                 cnt += 1
         tbl[arm] = mat.mean(axis=0)  # (n_starts,)
         meta[arm] = {
@@ -119,6 +121,8 @@ def load_episodes_table(root: Path, cohort: str, task: str, arms: list[str] | No
             "per_seed_pp": {str(sd): float(mat[si].mean()) for si, sd in enumerate(seeds)},
             "median_decision_s": float(np.median(dec_s)) if dec_s else None,
             "median_episode_s": float(np.median(ep_s)) if ep_s else None,
+            "boundary_fraction_max": max(bf_s) if bf_s else None,
+            "boundary_fraction_mean": float(np.mean(bf_s)) if bf_s else None,
         }
     return tbl, meta, all_starts
 
@@ -491,6 +495,89 @@ def run_e6() -> dict:
             "P20": summarize_banks_dir(e6_root / "banks" / var / "P20", "gpp", ["vp_k300", "gauss_tuned_k300", "gauss_k300"]),
         }
 
+    # Common-action-bound control (optional eval_origbounds: both mixtures evaluated under base P1 clipping bounds)
+    cb_root = e6_root / "eval_origbounds"
+    common_bounds = None
+    if cb_root.exists():
+        cb_ok = True
+        cb_vars = {}
+        cb_clip = {}
+        for var in ("e6_ctrl", "e6_demo_ctrl"):
+            try:
+                tF, mF, _ = load_episodes_table(cb_root / var / "F_render", "p4", "pusht", e6_arms)
+                tP, mP, _ = load_episodes_table(cb_root / var / "P20", "gpp", "pusht", e6_arms)
+                cb_vars[var] = {"F": {**tF, "plain_cem": cem_F}, "P": {**tP, "plain_cem": cem_P}}
+                cb_clip[var] = {
+                    "F_render": {a: {"max_boundary_fraction": mF[a]["boundary_fraction_max"], "mean_boundary_fraction": mF[a]["boundary_fraction_mean"]} for a in e6_arms},
+                    "P20": {a: {"max_boundary_fraction": mP[a]["boundary_fraction_max"], "mean_boundary_fraction": mP[a]["boundary_fraction_mean"]} for a in e6_arms},
+                }
+            except Exception as exc:
+                cb_ok = False
+                common_bounds = {"incomplete": True, "reason": str(exc)}
+                break
+        if cb_ok:
+            cb_summary = {}
+            cb_dec = {}
+            for var in ("e6_ctrl", "e6_demo_ctrl"):
+                vF, vP = cb_vars[var]["F"], cb_vars[var]["P"]
+                vcF, vcP = contrasts_for(vF), contrasts_for(vP)
+                cb_summary[var] = {
+                    "F_rates_pp": {a: float(vF[a].mean()) for a in (*e6_arms, "plain_cem")},
+                    "P20_rates_pp": {a: float(vP[a].mean()) for a in (*e6_arms, "plain_cem")},
+                    "F_contrasts": {k: summarize_draws(float(v.mean()), v[idx].mean(axis=1)) for k, v in vcF.items()},
+                    "P20_contrasts": {k: summarize_draws(float(v.mean()), v[idx].mean(axis=1)) for k, v in vcP.items()},
+                    "shift_F_to_P20": {k: summarize_draws(float((vcP[k] - vcF[k]).mean()), (vcP[k] - vcF[k])[idx].mean(axis=1)) for k in vcF},
+                }
+                shift_O1_diff = (vcP["O1"] - vcF["O1"]) - orig_shift_O1
+                fam_ret = vF["vp_k300"] - variants["original"]["F"]["vp_k300"]
+                p20_gains = {
+                    a: summarize_draws(float((vP[a] - variants["original"]["P"][a]).mean()),
+                                       (vP[a] - variants["original"]["P"][a])[idx].mean(axis=1))
+                    for a in e6_arms
+                }
+                f_gains = {
+                    a: summarize_draws(float((vF[a] - variants["original"]["F"][a]).mean()),
+                                       (vF[a] - variants["original"]["F"][a])[idx].mean(axis=1))
+                    for a in e6_arms
+                }
+                vp_gain_P = vP["vp_k300"] - variants["original"]["P"]["vp_k300"]
+                amend3, amend3_p = {}, {}
+                for g_arm in ("gauss_k300", "gauss_tuned_k300"):
+                    dg = vp_gain_P - (vP[g_arm] - variants["original"]["P"][g_arm])
+                    s = summarize_draws(float(dg.mean()), dg[idx].mean(axis=1))
+                    amend3[f"D_{g_arm}"] = s
+                    amend3_p[f"D_{g_arm}"] = s["p_one_sided_pos"]
+                amend3["holm_one_sided_pos"] = holm_adjust(amend3_p)
+                cb_dec[var] = {
+                    "primary_O1_shift_recovery": summarize_draws(float(shift_O1_diff.mean()), shift_O1_diff[idx].mean(axis=1)),
+                    "familiar_retention_vp_k300": summarize_draws(float(fam_ret.mean()), fam_ret[idx].mean(axis=1)),
+                    "p20_arm_gains_vs_original": p20_gains,
+                    "f_arm_gains_vs_original": f_gains,
+                    "amendment3_model_class": amend3,
+                }
+            cb_vs = {"F_render": {}, "P20": {}}
+            for cell_k, label in (("F", "F_render"), ("P", "P20")):
+                for a in e6_arms:
+                    d = cb_vars["e6_ctrl"][cell_k][a] - cb_vars["e6_demo_ctrl"][cell_k][a]
+                    cb_vs[label][a] = summarize_draws(float(d.mean()), d[idx].mean(axis=1))
+            c_sh = contrasts_for(cb_vars["e6_ctrl"]["P"])["O1"] - contrasts_for(cb_vars["e6_ctrl"]["F"])["O1"]
+            d_sh = contrasts_for(cb_vars["e6_demo_ctrl"]["P"])["O1"] - contrasts_for(cb_vars["e6_demo_ctrl"]["F"])["O1"]
+            cb_vs["O1_shift_ctrl_minus_demo"] = summarize_draws(float((c_sh - d_sh).mean()), (c_sh - d_sh)[idx].mean(axis=1))
+            # Direct fitted vs original-bounds contrast within e6_ctrl
+            ctrl_fit_vs_cb = {"F_render": {}, "P20": {}}
+            for cell_k, label in (("F", "F_render"), ("P", "P20")):
+                for a in e6_arms:
+                    d = cb_vars["e6_ctrl"][cell_k][a] - variants["e6_ctrl"][cell_k][a]
+                    ctrl_fit_vs_cb[label][a] = summarize_draws(float(d.mean()), d[idx].mean(axis=1))
+            common_bounds = {
+                "description": "Common action-clipping bound control: each retrained model keeps its own trained normalization while clipping generated actions to the original P1 0.1st-99.9th percentiles [-3.7397, -3.4675] to [4.2593, 3.6449]",
+                "variants": cb_summary,
+                "decisions": cb_dec,
+                "ctrl_minus_demo_ctrl": cb_vs,
+                "e6_ctrl_origbounds_minus_fitted": ctrl_fit_vs_cb,
+                "clipping_diagnostics": cb_clip,
+            }
+
     merge_meta = json.loads((e6_root / "cache/merge_manifest.json").read_text()) if (e6_root / "cache/merge_manifest.json").exists() else None
     res = {
         "study": "P1R1-E6",
@@ -500,6 +587,7 @@ def run_e6() -> dict:
         "decisions": decisions,
         "ctrl_minus_demo_ctrl": ctrl_vs_demo,
         "banks_amendment1i": banks_diag,
+        "common_action_bounds_control": common_bounds,
         "elapsed_seconds": round(time.perf_counter() - t0, 2),
     }
     (OUT_DIR / "e6-analysis.json").write_text(json.dumps(res, indent=2, sort_keys=True))
