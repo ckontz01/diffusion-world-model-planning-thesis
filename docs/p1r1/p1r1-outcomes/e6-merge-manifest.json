@@ -1,0 +1,39 @@
+{
+  "e6_ctrl": {
+    "added_windows": 179748,
+    "file": "e6_ctrl.h5",
+    "latents": 2242578,
+    "robust_high": [
+      4.7737345695495605,
+      4.71345853805542
+    ],
+    "robust_low": [
+      -4.650065898895264,
+      -4.725965976715088
+    ],
+    "total_windows": 1492750,
+    "train_windows": 1363262,
+    "val_windows": 129488
+  },
+  "e6_demo_ctrl": {
+    "added_windows": 179748,
+    "file": "e6_demo_ctrl.h5",
+    "latents": 1865725,
+    "robust_high": [
+      4.259786605834961,
+      3.623739719390869
+    ],
+    "robust_low": [
+      -3.736492872238159,
+      -3.46478533744812
+    ],
+    "total_windows": 1492750,
+    "train_windows": 1363262,
+    "val_windows": 129488
+  },
+  "elapsed_seconds": 42.67,
+  "n_add_matched": 179748,
+  "n_ctrl_available": 306826,
+  "n_p3_available": 179748,
+  "subsample_seed": 20261205
+}

@@ -164,6 +164,68 @@ CUBEARM_SMOKE_ROOT = REMOTE / "results/p1r1-cubearm-smoke"
 CUBEARM_BUILD = REMOTE / "experiments/goalprop-cube-arm/p1r1-cubearm-20261025"
 GOALPROP_COHORTS = GOALPROP_COHORTS + ("gca",)
 
+# P1R1-E8 (docs/p1r1/P1R1-E8-PROTOCOL.md): P1R1-E3A's Cube cells F_r (p4) and P (gpc) rerun with MuJoCo's simulation
+# data cleared before the recorded state is applied (p1r1/cube_cleared.py), as the reference builders do; the five arms.
+E8_ROOT = REMOTE / "results/p1r1-e8"
+E8_SMOKE_ROOT = REMOTE / "results/p1r1-e8-smoke"
+# P1R1-E7 (docs/p1r1/P1R1-E7-PROTOCOL.md): the refinement study's three refined arms executing the best final-round
+# candidate (suffix _bf) or the lowest-cost candidate of any round (_ba) instead of the final elite mean, with the
+# elite-mean arms of diffusion and the tuned Gaussian and the ranked-once comparators rerun in the same jobs; PushT
+# with the corrected renderer (STAGE2-HYPOTHESES.md's default), Reacher and Cube native.
+E7_ROOT = REMOTE / "results/p1r1-e7"
+E7_SMOKE_ROOT = REMOTE / "results/p1r1-e7-smoke"
+E7_RULES = {"bf": "best", "ba": "best_any"}
+E7_REFINED = ("vp_cem", "gauss_tuned_cem", "gmm_cem")
+E7_ARMS = tuple(f"{a}_{r}" for a in E7_REFINED for r in E7_RULES) + (
+    "vp_cem", "gauss_tuned_cem", "vp_k300", "gauss_tuned_k300", "gmm_k300")
+# P1R1-E6D (docs/p1r1/P1R1-E6D-PROTOCOL.md): E6 amendment 1 (i) for the original proposers, before Stage 1. The
+# first-decision banks of the K = 300 proposal arms in the goal-property cells F (p4, rendered goals) and P (gpp), every
+# candidate executed open-loop from the start (p1r1/candidates.py), with the corrected renderer.
+E6D_ROOT = REMOTE / "results/p1r1-e6d"
+E6D_SMOKE_ROOT = REMOTE / "results/p1r1-e6d-smoke"
+E6D_ARMS = ("vp_k300", "gauss_tuned_k300", "gauss_k300")
+# P1R1-E10 (docs/p1r1/P1R1-E10-PROTOCOL.md): goals from AnyGoal's goal-shifted test sets (arXiv 2610.26844; Apache-2.0;
+# Hugging Face dataset HazelNam/anygoal, files checked against their published SHA-256). Each start and its goal come from
+# the same AnyGoal episode, the goal 24 steps after the start as in the familiar cells; the goal image is the environment's
+# render of the goal state; the five P1R1-GOALPROP arms. Familiar comparators, not rerun: P1R1-OUTLINE-GOALPROP's cell F
+# (PushT) and P1R1-E3A's cell F_r (Cube). Cohort -> (task, file, sha256).
+E10_ROOT = REMOTE / "results/p1r1-e10"
+E10_SMOKE_ROOT = REMOTE / "results/p1r1-e10-smoke"
+E10_DATA = REMOTE / "data/anygoal"
+E10_VARIANTS = {
+    "agst": ("pusht", "stackt_test.h5", "9aa71b759b866cf88f8829f50f559e4f17da67327434b3401ddfea8ee08e625f"),
+    "agag": ("pusht", "pusht_antigoal_test.h5", "c589e6a536af3c7e85e580d383e96f89a99b0f81756fb37368b4953ba438aec0"),
+    "agcd": ("cube", "cube_diagonal_test.h5", "ce0039b41512562cf3e9fed483a35c7e85d6394b9ca4734a4c117ca70b0bd354"),
+}
+E10_ARMS = GOALPROP_ARMS
+# P1R1-E11 (docs/p1r1/P1R1-E11-PROTOCOL.md; extension E11 of STAGE2-HYPOTHESES.md, unrelated to the historical E11
+# cohort of gdp_cem_e11_specs): the confirmation study's mixture (gmm_k300, M = 8, unit temperature), the
+# mixture as P1R1-CONTROLS C2 calibrated it (gmm_cal_k300) and diffusion at guidance 1.0 (vp_w100_k300), run on the cells
+# of earlier studies with each cell's cohort, goal image and renderer, so that the new arms pair start by start with the
+# arms already run there. The familiar PushT cell with dataset goal frames shares cohort p4 with the rendered-goal cell,
+# so it writes to its own root ("fd").
+E11_ROOT = REMOTE / "results/p1r1-e11"
+E11_SMOKE_ROOT = REMOTE / "results/p1r1-e11-smoke"
+E11_FD_ROOT = REMOTE / "results/p1r1-e11-fd"
+E11_FD_SMOKE_ROOT = REMOTE / "results/p1r1-e11-fd-smoke"
+E11_ARMS = ("gmm_k300", "gmm_cal_k300", "vp_w100_k300")
+# cell -> (root key, cohort, task, goal source, outline, new arms, earlier roots holding the comparison arms)
+E11_CELLS = {
+    "pusht_F_dataset": ("fd", "p4", "pusht", "dataset", "dataset", ("vp_w100_k300",), ("p1r1-outline", "p1r1-e2")),
+    "pusht_F": ("main", "p4", "pusht", "render", "dataset", E11_ARMS, ("p1r1-outline-goalprop",)),
+    "pusht_M16": ("main", "gpk", "pusht", "dataset", "dataset", E11_ARMS, ("p1r1-outline-goalprop", "p1r1-e2")),
+    "pusht_M24": ("main", "gp24", "pusht", "dataset", "dataset", E11_ARMS, ("p1r1-outline-goalprop",)),
+    "pusht_U": ("main", "indep", "pusht", "dataset", "dataset", E11_ARMS, ("p1r1-outline-ood",)),
+    "pusht_P20": ("main", "gpp", "pusht", "dataset", "dataset", E11_ARMS, ("p1r1-goalprop-push",)),
+    "pusht_StackT": ("main", "agst", "pusht", "render", "dataset", E11_ARMS, ("p1r1-e10",)),
+    "pusht_Antigoal": ("main", "agag", "pusht", "render", "dataset", E11_ARMS, ("p1r1-e10",)),
+    "cube_F": ("main", "p4", "cube", "render", "native", E11_ARMS, ("p1r1-e3a",)),
+    "cube_P": ("main", "gpc", "cube", "render", "native", E11_ARMS, ("p1r1-e3a",)),
+    "cube_A": ("main", "gca", "cube", "render", "native", E11_ARMS, ("p1r1-cubearm",)),
+    "reacher_F": ("main", "p4", "reacher", "dataset", "native", ("vp_w100_k300",), ("p1r1", "p1r1-gmmcal", "p1r1-e2")),
+    "reacher_U": ("main", "indep", "reacher", "dataset", "native", ("gmm_cal_k300", "vp_w100_k300"), ("p1r1-ood-reacher",)),
+}
+
 
 def prism_head(task: str, seed: int, goal: str) -> Path:
     return REMOTE / f"results/acid-alternative/gdp-cem-e12/stage-b/{task}/seed-{seed}/prism-head-{goal}"
@@ -185,6 +247,9 @@ def arm_spec(arm: str, cal: dict | None = None) -> dict:
                    refine_steps=REFINE_STEPS)
     elif arm.endswith("_cem_r1"):  # smoke only: one round, best returned; must reproduce the ranked-once arm
         out = dict(arm_spec(arm[: -len("_r1")], cal), refine_steps=1)
+    elif arm.endswith(("_cem_bf", "_cem_ba")):  # P1R1-E7: the refined arm executing the best final-round candidate
+        # (bf) or the lowest-cost candidate of any round (ba); before "gauss_t", which would misread gauss_tuned_cem_*
+        out = dict(arm_spec(arm[:-3], cal), return_mode=E7_RULES[arm[-2:]])
     elif arm.startswith("gauss_t"):  # development grid, e.g. gauss_t050_k300
         tau = int(arm.split("_")[1][1:]) / 100.0
         out = dict(family="gaussian", temperature=tau, include_mean=True, K=int(arm.split("_k")[-1]))
@@ -266,6 +331,8 @@ def manifest_dir(cohort: str, task: str) -> Path:
         return REMOTE / f"manifests/p1r1-e3a/{task}"
     if cohort == "gca":
         return REMOTE / f"manifests/p1r1-cubearm/{task}"
+    if cohort in E10_VARIANTS:
+        return REMOTE / f"manifests/p1r1-e10/{task}"
     if cohort in GOALPROP_COHORTS:
         return REMOTE / f"manifests/p1r1-goalprop/{task}"
     return REMOTE / f"manifests/p1r1-{cohort}/{task}"
@@ -274,5 +341,6 @@ def manifest_dir(cohort: str, task: str) -> Path:
 def manifest_tsv(cohort: str, task: str) -> Path:
     name = {"d3": "d3-untouched.tsv", "p4": "p4-fresh.tsv", "dev": "p2-dev.tsv",
             "indep": "indep-fresh.tsv", "indep_smoke": "indep-smoke.tsv",
-            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv", "gpc": "gpc.tsv", "gca": "gca.tsv"}[cohort]
+            "gpk": "gpk.tsv", "gp24": "gp24.tsv", "gpp": "gpp.tsv", "gpc": "gpc.tsv", "gca": "gca.tsv",
+            "agst": "agst.tsv", "agag": "agag.tsv", "agcd": "agcd.tsv"}[cohort]
     return manifest_dir(cohort, task) / name

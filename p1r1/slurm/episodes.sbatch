@@ -29,4 +29,4 @@ extra=()
 run_py 1 -m p1r1.worker --cohort "${COHORT}" --task "${TASK}" --seed "${SEED}" --shard "${SHARD}" \
   --arms "${ARMS}" "${extra[@]}" ${OUTPUT_ROOT:+--output-root "${OUTPUT_ROOT}"} \
   ${GOAL_SOURCE:+--goal-source "${GOAL_SOURCE}"} ${OUTLINE:+--outline "${OUTLINE}"} \
-  ${WORLD_MODEL:+--world-model "${WORLD_MODEL}"}
+  ${WORLD_MODEL:+--world-model "${WORLD_MODEL}"} ${CUBE_RESET:+--cube-reset "${CUBE_RESET}"}

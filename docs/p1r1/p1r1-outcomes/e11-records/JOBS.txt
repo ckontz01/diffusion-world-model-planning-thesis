@@ -1,0 +1,6 @@
+snapshot=/lustreFS/data/superworld/ckontzias/thesis/snapshots/p1r1-e11-frozen-9651567a15d9 (commit 9651567), launched 2026-11-26T00:30:34Z
+smoke (two starts of block 6101, shard 0, every cell; all completed, every episode with its cell's seeds and start): Fd=326713 F=326714 M16=326715 M24=326716 U=326717 P20=326718 St=326719 Ag=326720 CF=326721 CP=326722 CA=326723 RF=326724 RU=326725
+episodes, partition defq (RTX A5000): Fd=326726 F=326727 M16=326728 M24=326729 U=326730 RF=326731
+episodes, partition a6000 (RTX 6000 Ada): P20=326732 St=326733 Ag=326734 CF=326735 CP=326736 CA=326737 RU=326738
+analysis 326739 (afterok on all thirteen arrays; 312 of 312 array tasks completed)
+GPU-hours: Fd 0.26, F 0.48, M16 0.59, M24 0.65, U 0.65, P20 0.62, StackT 0.69, Antigoal 0.62, Cube F_r 1.82, Cube P 2.00, Cube A 2.05, Reacher familiar 0.36, Reacher unfamiliar 0.51 (total 11.30); smoke 0.13

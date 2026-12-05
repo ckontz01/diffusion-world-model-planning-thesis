@@ -1,0 +1,606 @@
+{
+  "confirm_cube": {
+    "acid_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.9436403454164974,
+      "dec_p90_s": 4.329343669582158,
+      "ep_median_s": 5.040994140450493,
+      "n_decisions": 1514,
+      "wm_cost_calls_median": 30.0
+    },
+    "gauss_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.15250123292207718,
+      "dec_p90_s": 0.16869966877857223,
+      "ep_median_s": 1.068092614528723,
+      "n_decisions": 1203,
+      "wm_cost_calls_median": 1.0
+    },
+    "gauss_mean_k1 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        1
+      ],
+      "dec_median_s": 0.08289708546362817,
+      "dec_p90_s": 0.08564072198350914,
+      "ep_median_s": 0.9917677199700847,
+      "n_decisions": 1202,
+      "wm_cost_calls_median": 1.0
+    },
+    "gauss_tuned_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.15253039047820494,
+      "dec_p90_s": 0.16876956831256396,
+      "ep_median_s": 1.0586646520678187,
+      "n_decisions": 1200,
+      "wm_cost_calls_median": 1.0
+    },
+    "gauss_tuned_keq [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        600
+      ],
+      "dec_median_s": 0.23826352099422365,
+      "dec_p90_s": 0.26048026531643703,
+      "ep_median_s": 1.1509243435575627,
+      "n_decisions": 1200,
+      "wm_cost_calls_median": 1.0
+    },
+    "gmm_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.15286657901015133,
+      "dec_p90_s": 0.17197089270630386,
+      "ep_median_s": 1.070078763877973,
+      "n_decisions": 1202,
+      "wm_cost_calls_median": 1.0
+    },
+    "plain_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.7581067888531834,
+      "dec_p90_s": 4.171058907941915,
+      "ep_median_s": 4.944542951488984,
+      "n_decisions": 1603,
+      "wm_cost_calls_median": 30.0
+    },
+    "vp_k1 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        1
+      ],
+      "dec_median_s": 0.10793131351238117,
+      "dec_p90_s": 0.1114861439971719,
+      "ep_median_s": 1.0214360525133088,
+      "n_decisions": 1200,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k16 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        16
+      ],
+      "dec_median_s": 0.11315393800032325,
+      "dec_p90_s": 0.11914300477365032,
+      "ep_median_s": 1.021709305990953,
+      "n_decisions": 1200,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.17803410103078932,
+      "dec_p90_s": 0.19416806180379353,
+      "ep_median_s": 1.0968740594835253,
+      "n_decisions": 1200,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k4 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        4
+      ],
+      "dec_median_s": 0.10992872646602336,
+      "dec_p90_s": 0.11380160160770174,
+      "ep_median_s": 1.0178087014937773,
+      "n_decisions": 1200,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k64 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        64
+      ],
+      "dec_median_s": 0.12314602447440848,
+      "dec_p90_s": 0.13154067473951728,
+      "ep_median_s": 1.0267109829583205,
+      "n_decisions": 1200,
+      "wm_cost_calls_median": 1.0
+    }
+  },
+  "confirm_pusht_corr": {
+    "acid_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 4.052499781499819,
+      "dec_p90_s": 4.721297855499415,
+      "ep_median_s": 4.419045058499819,
+      "n_decisions": 1496,
+      "wm_cost_calls_median": 30.0
+    },
+    "gauss_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.15348259400002462,
+      "dec_p90_s": 0.1797972737002056,
+      "ep_median_s": 0.2892957960000331,
+      "n_decisions": 1390,
+      "wm_cost_calls_median": 1.0
+    },
+    "gauss_mean_k1 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        1
+      ],
+      "dec_median_s": 0.08255687299993042,
+      "dec_p90_s": 0.08840031210005464,
+      "ep_median_s": 0.21091301699993892,
+      "n_decisions": 1360,
+      "wm_cost_calls_median": 1.0
+    },
+    "gauss_tuned_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.15341025049974633,
+      "dec_p90_s": 0.17811922970013258,
+      "ep_median_s": 0.28620816550005657,
+      "n_decisions": 1354,
+      "wm_cost_calls_median": 1.0
+    },
+    "gauss_tuned_keq [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        600
+      ],
+      "dec_median_s": 0.24004464899985578,
+      "dec_p90_s": 0.28070303100003,
+      "ep_median_s": 0.3716024819999575,
+      "n_decisions": 1341,
+      "wm_cost_calls_median": 1.0
+    },
+    "gmm_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.15463679999993474,
+      "dec_p90_s": 0.1819853031997809,
+      "ep_median_s": 0.2910690635001174,
+      "n_decisions": 1379,
+      "wm_cost_calls_median": 1.0
+    },
+    "plain_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.8888536414999635,
+      "dec_p90_s": 4.5151685614003325,
+      "ep_median_s": 4.282215702999963,
+      "n_decisions": 1532,
+      "wm_cost_calls_median": 30.0
+    },
+    "vp_k1 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        1
+      ],
+      "dec_median_s": 0.10781862700014244,
+      "dec_p90_s": 0.11812665900015418,
+      "ep_median_s": 0.23996812599989426,
+      "n_decisions": 1381,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k16 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        16
+      ],
+      "dec_median_s": 0.11179701050002677,
+      "dec_p90_s": 0.12254226859972732,
+      "ep_median_s": 0.2456830245000674,
+      "n_decisions": 1350,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.17937734150018514,
+      "dec_p90_s": 0.20820541699958994,
+      "ep_median_s": 0.3124572930000795,
+      "n_decisions": 1336,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k4 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        4
+      ],
+      "dec_median_s": 0.10903218100065715,
+      "dec_p90_s": 0.11859617780010014,
+      "ep_median_s": 0.2402777890000607,
+      "n_decisions": 1357,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k64 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        64
+      ],
+      "dec_median_s": 0.12188581300017631,
+      "dec_p90_s": 0.1342392163000568,
+      "ep_median_s": 0.2541794830000299,
+      "n_decisions": 1338,
+      "wm_cost_calls_median": 1.0
+    }
+  },
+  "confirm_reacher": {
+    "acid_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.981461383518763,
+      "dec_p90_s": 4.381949433489353,
+      "ep_median_s": 7.5312114609987475,
+      "n_decisions": 1866,
+      "wm_cost_calls_median": 60.0
+    },
+    "gauss_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.1513395585352555,
+      "dec_p90_s": 0.1730978520354256,
+      "ep_median_s": 0.6345730400353204,
+      "n_decisions": 1858,
+      "wm_cost_calls_median": 2.0
+    },
+    "gauss_mean_k1 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        1
+      ],
+      "dec_median_s": 0.0826910164905712,
+      "dec_p90_s": 0.08781256849761121,
+      "ep_median_s": 0.5386043815378798,
+      "n_decisions": 2006,
+      "wm_cost_calls_median": 2.0
+    },
+    "gauss_tuned_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.1511776214465499,
+      "dec_p90_s": 0.17135990428214426,
+      "ep_median_s": 0.6284580430510687,
+      "n_decisions": 1878,
+      "wm_cost_calls_median": 2.0
+    },
+    "gauss_tuned_keq [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        600
+      ],
+      "dec_median_s": 0.23651624599006027,
+      "dec_p90_s": 0.2685775037913118,
+      "ep_median_s": 0.7945153075270355,
+      "n_decisions": 1877,
+      "wm_cost_calls_median": 2.0
+    },
+    "gmm_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.15147287503350526,
+      "dec_p90_s": 0.1729678175994195,
+      "ep_median_s": 0.6241644864931004,
+      "n_decisions": 1849,
+      "wm_cost_calls_median": 2.0
+    },
+    "plain_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.80795749797835,
+      "dec_p90_s": 4.204353262600489,
+      "ep_median_s": 6.897754690493457,
+      "n_decisions": 1852,
+      "wm_cost_calls_median": 60.0
+    },
+    "vp_k1 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        1
+      ],
+      "dec_median_s": 0.10814662699704058,
+      "dec_p90_s": 0.11586380400403869,
+      "ep_median_s": 0.5422677315364126,
+      "n_decisions": 1850,
+      "wm_cost_calls_median": 2.0
+    },
+    "vp_k16 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        16
+      ],
+      "dec_median_s": 0.11238667694851756,
+      "dec_p90_s": 0.12030172298545949,
+      "ep_median_s": 0.5183024170110002,
+      "n_decisions": 1796,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.1770281840581447,
+      "dec_p90_s": 0.1997497393982485,
+      "ep_median_s": 0.6209597849956481,
+      "n_decisions": 1789,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k4 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        4
+      ],
+      "dec_median_s": 0.10947615245822817,
+      "dec_p90_s": 0.11710303888830821,
+      "ep_median_s": 0.5157894229923841,
+      "n_decisions": 1798,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_k64 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        64
+      ],
+      "dec_median_s": 0.12209265599085484,
+      "dec_p90_s": 0.13251343104057015,
+      "ep_median_s": 0.5454845000058413,
+      "n_decisions": 1808,
+      "wm_cost_calls_median": 2.0
+    }
+  },
+  "e4_prism_cube": {
+    "gauss_tuned_k300 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.1346906684921123,
+      "dec_p90_s": 0.136439232097473,
+      "ep_median_s": 1.0252400934696198,
+      "n_decisions": 1200,
+      "wm_cost_calls_median": 1.0
+    },
+    "mppi_k128 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        3840
+      ],
+      "dec_median_s": 1.6459192739566788,
+      "dec_p90_s": 1.6601826327852904,
+      "ep_median_s": 4.236874360998627,
+      "n_decisions": 1803,
+      "wm_cost_calls_median": 60.0
+    },
+    "prism_endframe_k128 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        3840
+      ],
+      "dec_median_s": 1.6702105310978368,
+      "dec_p90_s": 1.6845659834332765,
+      "ep_median_s": 2.570511314959731,
+      "n_decisions": 1369,
+      "wm_cost_calls_median": 30.0
+    },
+    "prism_h25_k128 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        3840
+      ],
+      "dec_median_s": 1.67012928891927,
+      "dec_p90_s": 1.684594059851952,
+      "ep_median_s": 2.560837517026812,
+      "n_decisions": 1227,
+      "wm_cost_calls_median": 30.0
+    }
+  },
+  "e4_prism_pusht_orig": {
+    "gauss_tuned_k300 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.13278236996848136,
+      "dec_p90_s": 0.1345172667875886,
+      "ep_median_s": 0.2387143344967626,
+      "n_decisions": 1429,
+      "wm_cost_calls_median": 1.0
+    },
+    "mppi_k128 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        3840
+      ],
+      "dec_median_s": 1.64055528503377,
+      "dec_p90_s": 1.652633914432954,
+      "ep_median_s": 3.4537143199704587,
+      "n_decisions": 1930,
+      "wm_cost_calls_median": 60.0
+    },
+    "prism_endframe_k128 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        3840
+      ],
+      "dec_median_s": 1.6647903209668584,
+      "dec_p90_s": 1.6769885935122146,
+      "ep_median_s": 1.7936348710209131,
+      "n_decisions": 1692,
+      "wm_cost_calls_median": 30.0
+    },
+    "prism_h25_k128 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        3840
+      ],
+      "dec_median_s": 1.6651726335985586,
+      "dec_p90_s": 1.6776391278603113,
+      "ep_median_s": 1.7855794084607624,
+      "n_decisions": 1594,
+      "wm_cost_calls_median": 30.0
+    }
+  },
+  "e7_pusht_F": {
+    "gauss_tuned_cem [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.534834114499972,
+      "dec_p90_s": 3.671073094399617,
+      "ep_median_s": 3.6849545695004053,
+      "n_decisions": 1414,
+      "wm_cost_calls_median": 30.0
+    },
+    "gauss_tuned_cem_ba [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.5291361690015037,
+      "dec_p90_s": 3.6855774790987197,
+      "ep_median_s": 3.6785471145012707,
+      "n_decisions": 1410,
+      "wm_cost_calls_median": 30.0
+    },
+    "gauss_tuned_cem_bf [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.532543655999689,
+      "dec_p90_s": 3.681138047003333,
+      "ep_median_s": 3.6878946124998038,
+      "n_decisions": 1410,
+      "wm_cost_calls_median": 30.0
+    },
+    "gauss_tuned_k300 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.14300099099818908,
+      "dec_p90_s": 0.15260782329933137,
+      "ep_median_s": 0.27961197149852524,
+      "n_decisions": 1354,
+      "wm_cost_calls_median": 1.0
+    },
+    "gmm_cem_ba [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.526310614997783,
+      "dec_p90_s": 3.671631960299419,
+      "ep_median_s": 3.684116273499967,
+      "n_decisions": 1418,
+      "wm_cost_calls_median": 30.0
+    },
+    "gmm_cem_bf [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.534717044502031,
+      "dec_p90_s": 3.675172516098246,
+      "ep_median_s": 3.6912912420011708,
+      "n_decisions": 1418,
+      "wm_cost_calls_median": 30.0
+    },
+    "gmm_k300 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.14307796200591838,
+      "dec_p90_s": 0.15255153040125152,
+      "ep_median_s": 0.2834432880008535,
+      "n_decisions": 1377,
+      "wm_cost_calls_median": 1.0
+    },
+    "vp_cem [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.556768552498397,
+      "dec_p90_s": 3.694453683001484,
+      "ep_median_s": 3.7099267465018784,
+      "n_decisions": 1416,
+      "wm_cost_calls_median": 30.0
+    },
+    "vp_cem_ba [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.555419691499992,
+      "dec_p90_s": 3.705379790600273,
+      "ep_median_s": 3.713959161997991,
+      "n_decisions": 1414,
+      "wm_cost_calls_median": 30.0
+    },
+    "vp_cem_bf [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.5576584354967054,
+      "dec_p90_s": 3.7341280260981877,
+      "ep_median_s": 3.7189284405030776,
+      "n_decisions": 1414,
+      "wm_cost_calls_median": 30.0
+    },
+    "vp_k300 [NVIDIA RTX 6000 Ada Generation]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.16894684199905896,
+      "dec_p90_s": 0.17835304599975643,
+      "ep_median_s": 0.3057918279992009,
+      "n_decisions": 1336,
+      "wm_cost_calls_median": 1.0
+    }
+  },
+  "refine_pusht_orig": {
+    "gauss_tuned_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.8027963779999254,
+      "dec_p90_s": 4.252791785999875,
+      "ep_median_s": 4.144788119499935,
+      "n_decisions": 1536,
+      "wm_cost_calls_median": 30.0
+    },
+    "gmm_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.7999729019998085,
+      "dec_p90_s": 4.250646743200013,
+      "ep_median_s": 4.142127774000073,
+      "n_decisions": 1533,
+      "wm_cost_calls_median": 30.0
+    },
+    "random_k300 [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        300
+      ],
+      "dec_median_s": 0.1252753589999429,
+      "dec_p90_s": 0.1426858748000086,
+      "ep_median_s": 0.4981663420001041,
+      "n_decisions": 2212,
+      "wm_cost_calls_median": 2.0
+    },
+    "vp_cem [NVIDIA RTX A5000]": {
+      "candidates_per_decision": [
+        9000
+      ],
+      "dec_median_s": 3.8262411694998946,
+      "dec_p90_s": 4.302519541499987,
+      "ep_median_s": 4.175600602000031,
+      "n_decisions": 1530,
+      "wm_cost_calls_median": 30.0
+    }
+  }
+}
