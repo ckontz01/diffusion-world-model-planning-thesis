@@ -187,10 +187,30 @@ main text with the claim it bears on.
   control's D_G is smaller (point estimates) and not itself superior; otherwise the write-up attributes it at least in
   part to the amount of added data.
   (vi) Reading: supported means the model class matters once the training data contains the behavior the goals need,
-  reported as a qualification of the papers' "calibration matters more than the model class". Not supported means the
+  reported as a qualification of the earlier finding that calibration matters more than the model class. Not supported means the
   expressive model does not turn the added behavior into a larger gain, consistent with the confirmation study, and is
   reported as such. The availability and selection diagnostic of amendment 1 (i) is read beside it, to show whether a
   gain comes from proposals holding more successes or from the world model choosing them.
+- Status (5 December 2026, result of E6, amendments 1 and 3): run under `p1r1/e6_build.py`, `p1r1/e6_train.py`,
+  `p1r1/ext_worker.py`, `p1r1/e6_candidates.py` and `p1r1/analyze_ext.py` (12 retrained proposers across seeds
+  6101 to 6103, matched 1,363,262 training windows adding 179,748 P1-train controller-rollout windows or 179,748 P3
+  demonstration windows, 19,200 closed-loop episodes and 14,400 first-decision banks across cells F and P;
+  `p1r1-outcomes/e6-merge-manifest.json`, `p1r1-outcomes/e6-analysis.json`). Primary E6 rule supported: with controller
+  rollouts added, the F-to-P change in O1 shrinks by +3.17 points (95% CI +0.42 to +6.00, one-sided p = 0.011; P20
+  diffusion K = 300 rises +2.92 from 79.92% to 82.83%, within -1.58 of CEM 84.42%; K = 1 rises +5.42 from 56.58% to
+  62.00%) while familiar PushT-F diffusion stays at 94.00% (-0.25, 90% CI -1.42 to +0.92, above -2). The equal-size P3
+  demonstration control yields -0.33 points of O1 shift recovery (95% CI -2.83 to +2.17, p = 0.82; direct data-kind
+  difference +3.50, 95% CI +0.67 to +6.33, p = 0.015), attributing recovery to the kind of added motion rather than
+  training volume; recovery remains partial (+3.17 of -12.50, leaving -9.33). Amendment 3 partly supported: on P20
+  with controller rollouts, diffusion gains +9.67 points more than the unit-temperature Gaussian (95% CI +5.83 to
+  +13.50, Holm one-sided p < 1e-4; untuned Gaussian drops -6.75 from 74.50% to 67.75%, whereas the P3 demo control
+  gives -2.17), while the tuned Gaussian rises +6.75 from 65.58% to 72.33% (flipping sharpening S on P20 from -8.92 to
+  +4.58; D_tuned = -3.83, 95% CI -7.67 to +0.08, not superior, still 10.50 points below diffusion). Amendment 1 (i)
+  first-decision banks on P20 confirm the mechanism: controller rollouts raise diffusion's random-bank hit rate R from
+  41.3% to 46.6%, oracle availability A from 86.3% to 92.7% and selected S from 63.7% to 67.4% (vs. flat A = 86.8%
+  under extra demos), whereas untuned Gaussian's A rises from 91.3% to 95.3% while R drops from 24.3% to 20.7%,
+  headroom A - S expands from 35.2 to 44.6 points and S falls from 56.2% to 50.7%; tuned Gaussian's A rises from 68.9%
+  to 80.7% and S from 50.7% to 54.9%.
 
 ## E7. Refinement that executes the best candidate
 
