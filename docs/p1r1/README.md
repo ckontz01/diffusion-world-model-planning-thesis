@@ -1,6 +1,6 @@
-# P1R1 studies (October 2026)
+# P1R1 studies (October–December 2026)
 
-Every study below had its protocol and analysis code committed before its episodes ran. The code is in [`p1r1/`](../../p1r1/); large episode records and checkpoints stay on the cluster and the external backup.
+The core October studies and E6 retraining hypotheses followed dated, versioned protocols (E6 design and Amendments 1–3 committed Oct 25–31 at `798c1a6`, `ba9531e`, `aea43c0`, and `f592865`). The December 2026 matched-budget K=300, corrected/shifted PRISM, realized-terminal-latent replay, and common-action-bound experiments are follow-up studies for which prospective registration is not claimed. Reanalyses of existing records are identified as post-hoc. The code is in [`p1r1/`](../../p1r1/); large episode records and checkpoints stay on the cluster and the external backup.
 
 | Protocol | Study | Episodes | Outcome files |
 |---|---|---:|---|
