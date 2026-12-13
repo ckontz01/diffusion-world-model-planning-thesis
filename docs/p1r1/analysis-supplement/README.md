@@ -1,28 +1,29 @@
 # Paired goal and search-budget analyses
 
-This release contains two sets of analyses for *Evaluation Goals Reverse What Matters in Frozen World-Model Planning*. Recompute the estimates from the supplied data on a CPU. Once NumPy is installed, verification needs no network, simulator, model checkpoint, GPU or cluster account.
+This release contains three sets of analyses for *Evaluation Goals Reverse What Matters in Frozen World-Model Planning*. Recompute the estimates from the supplied data on a CPU. Once NumPy is installed, verification needs no network, simulator, model checkpoint, GPU or cluster account.
 
-## Reproduce both analyses
+## Reproduce the analyses
 
-Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.2-p1r1-20261213.zip) and extract it. Open a terminal in `docs/p1r1/analysis-supplement`. For a standalone copy, use the directory containing this README. Use Python 3.10 in a fresh environment. The reference dependency is NumPy 1.26.4.
+Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.3-p1r1-20261213.zip) and extract it. Open a terminal in `docs/p1r1/analysis-supplement`. For a standalone copy, use the directory containing this README. Use Python 3.10 in a fresh environment. The reference dependency is NumPy 1.26.4.
 
 ```sh
 python -m pip install -r requirements.txt
 python verify.py
 ```
 
-The second command checks the file hashes and matches seven arrays of PushT counts across analyses. It also checks the earlier two baselines for each shared start. In a full repository download it compares 30 block estimates with the earlier study record. After both checks pass, the command prints the original and matched PushT rates, median solver times and two paired comparisons. Run Python with assertions enabled.
+The second command checks the file hashes and matches seven arrays of PushT counts across analyses. It also checks the earlier two baselines for each shared start. In a full repository download it compares 30 block estimates with the earlier study record. After the checks pass, the command prints the original and matched PushT rates, median solver times and two paired comparisons. Run Python with assertions enabled.
 
 | Analysis | Outputs to expect | Data and code |
 | --- | --- | --- |
 | Paired estimates | 361 verified values | [Per-start counts](counts.npz), [calculation](reproduce.py), [reference estimates](results.json) |
 | Equal-budget follow-up and sensitivity checks | 432 verified values plus checks of the pilot and 144 evaluation jobs | [Documentation](budget/README.md), [paired outcomes](budget/budget.npz), [calculation](budget/verify.py), [reference estimates](budget/results.json) |
+| Matched first round, PRISM, retraining and sensitivity checks | 954 verified values | [Data guide](CONTROLS.md), [outcomes](outcomes.npz), [calculation](controls.py), [reference estimates](controls.json) |
 
-To print the unrounded estimates separately, run `python reproduce.py` and `python budget/verify.py --json`. To verify one set only, run `python verify_paired.py` or `python budget/verify.py`.
+To print unrounded estimates, run `python reproduce.py`, `python budget/verify.py --json` or `python controls.py --json`. In a full download the controls are also checked against 406 values from three earlier study records. The [allocation ledger](compute.csv) covers the earlier and later studies. See [the data guide](CONTROLS.md) for units, denominators, seeds and scope.
 
 ## What the public data support
 
-The follow-up includes 25,200 closed-loop PushT outcomes, timings, checks of the initial proposals, reduced job summaries, the compute ledger and records of the cross-device diagnostic. The [experiment protocol](budget/experiment/PROTOCOL.md) distinguishes this exploratory comparison from the earlier studies. The launch example and reducer are provided for teams with the original simulation setup.
+The control analyses add the unlearned first round, both training mixtures, the corrected PRISM comparison and the checks before replanning and against random selection. The equal-budget follow-up includes 25,200 closed-loop PushT outcomes, timings, checks of the initial proposals, reduced job summaries, the compute ledger and records of the cross-device diagnostic. The [experiment protocol](budget/experiment/PROTOCOL.md) distinguishes this exploratory comparison from the earlier studies. The launch example and reducer are provided for teams with the original simulation setup.
 
 The [study index](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.0-p1r1-20261206/docs/p1r1) links the protocols, code and aggregate outcomes. The earlier [paired release](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.1-p1r1-20261212/docs/p1r1/analysis-supplement) supplies the same counts, calculation and reference estimates as the first row above. This supplement reproduces the listed analyses. It omits the trained models, full historical episodes, images and candidate trajectories needed to repeat all original experiments.
 
@@ -32,7 +33,7 @@ The original software and documentation are available under the [MIT License](LI
 
 The per-start arrays in counts.npz contain success counts from zero through three per start, summed across the three trained-instance and random-stream blocks. The reduction preserves the paired start averages used by these analyses. It discards block identity. There are no images, states, action sequences or original episode identifiers.
 
-* Each of the 14 keys without a double underscore describes a closed-loop goal set. The columns count successes for one diffusion draw, ranked diffusion at 300 and CEM at 9,000. The units are 400 starts per set except StackT with 392. PushT F and Cube F use rendered targets. DINO-WM shares the physical PushT starts. The 15th comparison, CubeDiagonal, uses only the three published aggregate E10 counts in the script. It does not contribute to any interval in this package.
+* Each of the 14 keys without a double underscore describes a closed-loop goal set. The columns count successes for one diffusion draw, ranked diffusion at 300 and CEM at 9,000. The units are 400 starts per set except StackT with 392. PushT F and Cube F use rendered targets. DINO-WM shares the physical PushT starts. The earlier script uses three aggregate E10 counts for CubeDiagonal. The control calculation also gives that comparison from individual outcomes. It does not contribute to any interval in this package.
 * Twelve keys of the form TEST__GOAL__ARM represent the 7,200 original first-decision banks. They store counts for S, L and A in that order. S uses the sequence with the lowest predicted cost, L the sequence with the lowest observed endpoint cost and A any successful sequence in the bank. Observed costs always use the terminal observation. terminal_native requires the task predicate at action 25. anytime_native permits a hit at actions 1 through 25.
 * bank_success_totals holds a single additional aggregate per replay condition for the empirical random-selection rate R, with 360,000 candidate outcomes per condition. Its axes are test (terminal, anytime), goal (F, P20) and proposer (diffusion, tuned Gaussian, untuned Gaussian).
 * vp_k300, gauss_tuned_k300 and gauss_k300 denote diffusion, the tuned Gaussian and the untuned Gaussian. The same row index links F and P20, all six replay conditions for each test, and the paired shifted goals M16 and M24. U, StackT and Antigoal are independent samples for pooling. Matching numerical row indices across unrelated sets do not imply shared starts.

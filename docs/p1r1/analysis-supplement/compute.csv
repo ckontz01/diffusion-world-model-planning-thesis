@@ -1,0 +1,66 @@
+scope,activity,gpu,cpu_count,host_memory_G,state,jobs,shortest_seconds,longest_seconds,total_seconds
+Core,Confirmation and re-evaluation,A5000,6,32,COMPLETED,144,54,1249,76149
+Core,Corrected PushT-U,A5000,6,32,COMPLETED,49,232,922,27273
+Core,Corrected goal properties,A5000,6,32,COMPLETED,73,302,496,29442
+Core,DINO-WM,6000 Ada,6,32,COMPLETED,48,4602,5532,243216
+Core,Development and timing,A5000,6,32,COMPLETED,9,126,581,2607
+Core,First-decision banks,6000 Ada,6,32,COMPLETED,50,39,616,28617
+Core,Goal properties,6000 Ada,6,32,COMPLETED,24,35,46,1026
+Core,Goal properties,A5000,6,32,COMPLETED,48,392,505,21327
+Core,Goal-image control,6000 Ada,6,32,COMPLETED,25,269,341,7642
+Core,Guidance and temperature,6000 Ada,6,32,COMPLETED,72,76,146,7941
+Core,Mixtures and guidance,6000 Ada,6,32,COMPLETED,168,74,317,29878
+Core,Mixtures and guidance,A5000,6,32,COMPLETED,144,34,115,10727
+Core,Other checks and preparation,6000 Ada,4,24,COMPLETED,8,15,728,1369
+Core,Other checks and preparation,6000 Ada,4,24,FAILED,2,12,12,24
+Core,Other checks and preparation,6000 Ada,4,48,COMPLETED,1,24,24,24
+Core,Other checks and preparation,6000 Ada,4,48,FAILED,2,20,24,44
+Core,Other checks and preparation,6000 Ada,6,32,COMPLETED,9,31,417,1226
+Core,Other checks and preparation,6000 Ada,6,48,COMPLETED,1,65,65,65
+Core,Other checks and preparation,6000 Ada,6,48,FAILED,1,20,20,20
+Core,Other checks and preparation,6000 Ada,6,64,COMPLETED,1,534,534,534
+Core,Other checks and preparation,A5000,6,32,COMPLETED,19,22,92,901
+Core,Other checks and preparation,A5000,6,32,FAILED,6,29,37,190
+Core,Outline and main cohort,6000 Ada,6,32,COMPLETED,24,58,64,1448
+Core,Outline and main cohort,A5000,6,32,COMPLETED,25,604,859,17907
+Core,Proposal fitting,6000 Ada,6,32,COMPLETED,5,399,415,2032
+Core,Proposal fitting,6000 Ada,8,64,COMPLETED,18,415,438,7649
+Core,Proposal fitting,A5000,6,48,COMPLETED,18,408,456,7562
+Core,PushT-U,A5000,6,32,CANCELLED,7,24,261,957
+Core,PushT-U,A5000,6,32,COMPLETED,24,1420,1782,37220
+Core,PushT-U,A5000,6,32,FAILED,7,71,244,1074
+Core,Reacher-U,6000 Ada,4,24,COMPLETED,1,199,199,199
+Core,Reacher-U,6000 Ada,6,32,COMPLETED,24,982,1093,24580
+Core,Refinement,A5000,6,32,COMPLETED,72,750,1228,63812
+Core,Scripted pusher,6000 Ada,6,32,COMPLETED,24,289,351,7740
+Core,Shared evaluation launcher,6000 Ada,6,32,CANCELLED,1,22,22,22
+Core,Shared evaluation launcher,6000 Ada,6,32,COMPLETED,494,22,2716,363340
+Core,Shared evaluation launcher,6000 Ada,6,32,FAILED,14,21,386,2839
+December,Common bounds,A5000,6,32,COMPLETED,96,73,158,10023
+December,Corrected PRISM,A5000,6,32,COMPLETED,96,370,526,41483
+December,Cross-device replay,6000 Ada,4,24,COMPLETED,3,105,179,429
+December,Cross-device replay,A5000,4,24,COMPLETED,3,107,197,464
+December,Mixture data preparation,A5000,6,32,COMPLETED,9,263,326,2797
+December,Mixture training,A5000,6,48,COMPLETED,12,406,481,5079
+December,Mixture-specific bounds,A5000,6,32,COMPLETED,96,75,140,9759
+December,One unlearned batch,A5000,6,32,COMPLETED,192,39,60,9058
+December,One unlearned batch,A5000,6,32,FAILED,12,0,509,1026
+December,Original endpoint replay,6000 Ada,6,32,COMPLETED,48,664,684,32198
+December,Pilot and equal-budget comparison,A5000,4,24,COMPLETED,145,77,573,38561
+December,Training-mixture replay,A5000,6,32,COMPLETED,96,532,641,54935
+Diagnostics,Alternative scoring,6000 Ada,4,8,COMPLETED,2880,21,87,166886
+Diagnostics,Alternative scoring,6000 Ada,4,8,FAILED,3,19,21,59
+Diagnostics,Saved-bank analysis,CPU only,4,8,COMPLETED,1,39,39,39
+Diagnostics,Saved-bank source campaign,6000 Ada,4,8,COMPLETED,130,19,2157,97013
+Diagnostics,Saved-bank source campaign,6000 Ada,4,8,FAILED,1,79,79,79
+Historical,Earlier cohort D3,6000 Ada,8,64,COMPLETED,576,41,466,135348
+Historical,Earlier cohort D4,6000 Ada,8,64,COMPLETED,360,38,111,23402
+Historical,PRISM prior heads,6000 Ada,8,64,COMPLETED,12,532,583,6687
+Historical,PRISM prior heads,6000 Ada,8,64,FAILED,18,15,553,3415
+Historical,PRISM-DP training,6000 Ada,12,96,CANCELLED,1,105,105,105
+Historical,PRISM-DP training,6000 Ada,12,96,COMPLETED,9,28163,42712,330185
+Historical,Proposal training arrays,6000 Ada,8,64,COMPLETED,33,390,425,13449
+Longer horizons,Independent PushT evaluation,6000 Ada,4,24,CANCELLED,2,6,6,12
+Longer horizons,Independent PushT evaluation,6000 Ada,4,24,COMPLETED,450,222,1974,237169
+Longer horizons,Independent PushT evaluation,6000 Ada,4,24,FAILED,4,9,10,38
+Longer horizons,Training arrays for precursor models,6000 Ada,8,64,COMPLETED,22,450,477,10084
