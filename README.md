@@ -8,6 +8,12 @@ This project studies learned action proposals for planning with a frozen latent 
 
 `main` contains the commits of every branch. Each study also keeps its own branch, unchanged at the commit where the study ended; the [branch index](#branches) lists all of them.
 
+## Reproduce the paired analyses
+
+[Release v1.2-p1r1-20261213](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.2-p1r1-20261213/docs/p1r1/analysis-supplement) includes the paired counts, the 25,200-episode PushT follow-up, the evaluation code and two offline analyses. Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.2-p1r1-20261213.zip), extract it and run `python docs/p1r1/analysis-supplement/verify.py` from its root with Python 3.10 and NumPy 1.26.4. The checks run on CPU. The release documents the additional assets needed to collect new episodes.
+
+The original software and accompanying documentation are available under the [MIT License](LICENSE). Third-party software, datasets, model weights and other external assets retain their respective terms.
+
 ## P1R1 studies (October–December 2026)
 
 Code is in [`p1r1/`](p1r1/). Protocols and outcomes are in [`docs/p1r1/`](docs/p1r1/). The core October studies and E6 retraining hypotheses followed dated, versioned protocols (E6 design and Amendments 1–3 committed Oct 25–31 at `798c1a6`, `ba9531e`, `aea43c0`, and `f592865`). The December 2026 matched-budget K=300, corrected/shifted PRISM, realized-terminal-latent replay, and common-action-bound experiments are follow-up studies for which prospective registration is not claimed. Reanalyses of existing records are identified as post-hoc. Every study uses clean initialization: each episode starts in a fresh environment set directly to the recorded physical state.
