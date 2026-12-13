@@ -10,7 +10,7 @@ This project studies learned action proposals for planning with a frozen latent 
 
 ## Reproduce the paired analyses
 
-[Release v1.2-p1r1-20261213](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.2-p1r1-20261213/docs/p1r1/analysis-supplement) includes the paired counts, the 25,200-episode PushT follow-up, the evaluation code and two offline analyses. Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.2-p1r1-20261213.zip), extract it and run `python docs/p1r1/analysis-supplement/verify.py` from its root with Python 3.10 and NumPy 1.26.4. The checks run on CPU. The release documents the additional assets needed to collect new episodes.
+[Release v1.3-p1r1-20261213](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.3-p1r1-20261213/docs/p1r1/analysis-supplement) includes the paired goal comparisons, the 25,200-episode PushT follow-up, first-round and PRISM controls, retraining outcomes and a compute ledger. Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.3-p1r1-20261213.zip), extract it and run `python docs/p1r1/analysis-supplement/verify.py` from its root with Python 3.10 and NumPy 1.26.4. The checks run on CPU. The release documents the additional assets needed to collect new episodes.
 
 The original software and accompanying documentation are available under the [MIT License](LICENSE). Third-party software, datasets, model weights and other external assets retain their respective terms.
 
