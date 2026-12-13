@@ -2,9 +2,11 @@
 
 This release contains three sets of analyses for *Evaluation Goals Reverse What Matters in Frozen World-Model Planning*. Recompute the estimates from the supplied data on a CPU. Once NumPy is installed, verification needs no network, simulator, model checkpoint, GPU or cluster account.
 
+See [Sources and licenses](ASSETS.md) for the dataset and model records, [third-party notices](THIRD_PARTY_NOTICES.md) and [environment inventory](runtime-licenses.csv).
+
 ## Reproduce the analyses
 
-Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.3-p1r1-20261213.zip) and extract it. Open a terminal in `docs/p1r1/analysis-supplement`. For a standalone copy, use the directory containing this README. Use Python 3.10 in a fresh environment. The reference dependency is NumPy 1.26.4.
+Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.4-p1r1-20261213.zip) and extract it. Open a terminal in `docs/p1r1/analysis-supplement`. For a standalone copy, use the directory containing this README. Use Python 3.10 in a fresh environment. The reference dependency is NumPy 1.26.4.
 
 ```sh
 python -m pip install -r requirements.txt
