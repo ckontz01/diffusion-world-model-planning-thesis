@@ -1,6 +1,6 @@
 # Paired goal and search-budget analyses
 
-[Download the tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.5-p1r1-20261214.zip) for `v1.5-p1r1-20261214`. This supplement combines the earlier analyses with equal-budget comparisons on PushT and Cube. It includes the reduced, paired outcomes for all 42,000 main episodes across the three equal-budget studies, the analysis code, the study protocols and the compute ledger.
+[Download the tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.5.1-p1r1-20261214.zip) for `v1.5.1-p1r1-20261214`. This supplement combines the earlier analyses with equal-budget comparisons on PushT and Cube. It includes the reduced, paired outcomes for all 42,000 main episodes across the three equal-budget studies, the analysis code, the study protocols and the compute ledger.
 
 ## Run the checks
 
@@ -14,6 +14,10 @@ python verify.py
 The numerical checks require only NumPy 1.26.4. Once it is installed, verification runs offline on a CPU. No GPU, cluster account, simulator or checkpoint is required. Optional plot scripts have extra dependencies.
 
 The command checks SHA-256 digests, runs the three study verifiers, compares overlapping records across studies, rebuilds the five typeset tables below and checks the GPU ledger. It prints the pooled counts, estimates and intervals and finishes with `All analysis, table and compute checks passed.` A failed check exits with a nonzero status.
+
+### Windows checkouts
+
+This patch handles Git's CRLF conversion in the four historical JSON records outside the supplement. In v1.5 a Windows checkout could fail the comparison even when every value matched. Use this tag for a fresh checkout. The v1.5 source ZIP also retains the original line endings. All SHA-256 checks on files in this supplement remain byte-exact. The data, analyses and numerical results are unchanged.
 
 ## Why the goal sets matter
 

@@ -49,7 +49,10 @@ def manifest():
         assert name in seen
         archive = ROOT.parent / name
         if archive.is_file():
-            assert checksum(ROOT / name) == checksum(archive), record
+            # The full repo can use Git's CRLF conversion for files outside
+            # this directory. Only that external copy may change line endings.
+            external = archive.read_bytes().replace(b"\r\n", b"\n")
+            assert (ROOT / name).read_bytes() == external, record
     print(f"Checked {len(seen)} SHA-256 digests and the earlier analysis manifest.", flush=True)
 
 
