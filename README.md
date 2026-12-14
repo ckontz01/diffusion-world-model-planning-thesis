@@ -10,9 +10,9 @@ This project studies learned action proposals for planning with a frozen latent 
 
 ## Reproduce the paired analyses
 
-[Release v1.5-p1r1-20261214](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.5-p1r1-20261214/docs/p1r1/analysis-supplement) includes the paired goal comparisons, first-round and PRISM controls, retraining outcomes and the compute ledger. The equal-budget studies cover Le-WM on PushT (25,200 episodes), DINO-WM on PushT (7,200) and Le-WM on Cube (9,600).
+[Release v1.5.1-p1r1-20261214](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.5.1-p1r1-20261214/docs/p1r1/analysis-supplement) includes the paired goal comparisons, first-round and PRISM controls, retraining outcomes and the compute ledger. The equal-budget studies cover Le-WM on PushT (25,200 episodes), DINO-WM on PushT (7,200) and Le-WM on Cube (9,600).
 
-Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.5-p1r1-20261214.zip) and extract it. From the repository root, use Python 3.10 in a fresh environment and run
+Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.5.1-p1r1-20261214.zip) and extract it. From the repository root, use Python 3.10 in a fresh environment and run
 
 ```sh
 python -m pip install -r docs/p1r1/analysis-supplement/requirements.txt
@@ -21,7 +21,7 @@ python docs/p1r1/analysis-supplement/verify.py
 
 The checks use NumPy 1.26.4 and run offline on a CPU after installation. The supplement documents which assets are needed to collect new episodes.
 
-The original software and accompanying documentation are available under the [MIT License](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for reused code and the [asset register](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.5-p1r1-20261214/docs/p1r1/analysis-supplement/original/ASSETS.md) for source versions, file hashes and licenses. Upstream software, datasets and weights retain their own terms.
+The original software and accompanying documentation are available under the [MIT License](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for reused code and the [asset register](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.5.1-p1r1-20261214/docs/p1r1/analysis-supplement/original/ASSETS.md) for source versions, file hashes and licenses. Upstream software, datasets and weights retain their own terms.
 
 ## P1R1 studies (October–December 2026)
 
