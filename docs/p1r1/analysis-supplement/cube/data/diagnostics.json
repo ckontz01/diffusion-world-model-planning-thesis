@@ -1,0 +1,126 @@
+{
+  "Fr": {
+    "by_arm": {
+      "cem_best": {
+        "initial_matches": 453,
+        "lower_than_initial_batch": 1199,
+        "retained_first_batch": 1,
+        "still_unsolved_at_25": 402,
+        "successes_after_action_25": 5,
+        "successes_at_action_1": 478,
+        "successes_at_action_50": 1,
+        "successes_from_initial_matches": 453,
+        "trials": 1200
+      },
+      "diff9000": {
+        "initial_matches": 453,
+        "lower_than_initial_batch": 1169,
+        "retained_first_batch": 31,
+        "still_unsolved_at_25": 0,
+        "successes_after_action_25": 0,
+        "successes_at_action_1": 488,
+        "successes_at_action_50": 0,
+        "successes_from_initial_matches": 453,
+        "trials": 1200
+      },
+      "vp_k300": {
+        "initial_matches": 453,
+        "lower_than_initial_batch": 0,
+        "retained_first_batch": 1200,
+        "still_unsolved_at_25": 0,
+        "successes_after_action_25": 0,
+        "successes_at_action_1": 485,
+        "successes_at_action_50": 0,
+        "successes_from_initial_matches": 453,
+        "trials": 1200
+      },
+      "vp_refine": {
+        "initial_matches": 453,
+        "lower_than_initial_batch": 1187,
+        "retained_first_batch": 13,
+        "still_unsolved_at_25": 0,
+        "successes_after_action_25": 0,
+        "successes_at_action_1": 487,
+        "successes_at_action_50": 0,
+        "successes_from_initial_matches": 453,
+        "trials": 1200
+      }
+    },
+    "control_replay": {
+      "archived_hits_only": 0,
+      "different_action_count": 0,
+      "new_hits_only": 0
+    },
+    "first_decision": {
+      "lower_more_cost_but_only_switch_hits25": 0,
+      "lower_switch_cost_but_only_more_hits25": 0,
+      "more_lower": 100,
+      "same_cost": 2,
+      "same_sequence": 2,
+      "switch_lower": 1098,
+      "tied_cost_only_one_hits25": 0
+    }
+  },
+  "P": {
+    "by_arm": {
+      "cem_best": {
+        "initial_matches": 33,
+        "lower_than_initial_batch": 1193,
+        "retained_first_batch": 7,
+        "still_unsolved_at_25": 592,
+        "successes_after_action_25": 31,
+        "successes_at_action_1": 37,
+        "successes_at_action_50": 0,
+        "successes_from_initial_matches": 33,
+        "trials": 1200
+      },
+      "diff9000": {
+        "initial_matches": 33,
+        "lower_than_initial_batch": 1153,
+        "retained_first_batch": 47,
+        "still_unsolved_at_25": 699,
+        "successes_after_action_25": 94,
+        "successes_at_action_1": 35,
+        "successes_at_action_50": 12,
+        "successes_from_initial_matches": 33,
+        "trials": 1200
+      },
+      "vp_k300": {
+        "initial_matches": 33,
+        "lower_than_initial_batch": 0,
+        "retained_first_batch": 1200,
+        "still_unsolved_at_25": 734,
+        "successes_after_action_25": 78,
+        "successes_at_action_1": 34,
+        "successes_at_action_50": 10,
+        "successes_from_initial_matches": 33,
+        "trials": 1200
+      },
+      "vp_refine": {
+        "initial_matches": 33,
+        "lower_than_initial_batch": 1198,
+        "retained_first_batch": 2,
+        "still_unsolved_at_25": 597,
+        "successes_after_action_25": 21,
+        "successes_at_action_1": 35,
+        "successes_at_action_50": 6,
+        "successes_from_initial_matches": 33,
+        "trials": 1200
+      }
+    },
+    "control_replay": {
+      "archived_hits_only": 0,
+      "different_action_count": 0,
+      "new_hits_only": 0
+    },
+    "first_decision": {
+      "lower_more_cost_but_only_switch_hits25": 1,
+      "lower_switch_cost_but_only_more_hits25": 18,
+      "more_lower": 27,
+      "same_cost": 0,
+      "same_sequence": 0,
+      "switch_lower": 1173,
+      "tied_cost_only_one_hits25": 0
+    }
+  }
+}

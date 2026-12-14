@@ -1,0 +1,25 @@
+# DINO-WM and PushT | paired continuation experiment
+
+Dated 13 December 2026, before executing the two new DINO-WM planning strategies. This is a prospective plan for a follow-up prompted by the known Le-WM results and the historical DINO-WM comparison at different budgets. It reuses evaluation episodes. It is not a public preregistration or a new independent test set.
+
+## Question and outcomes
+
+Does the difference between switching to CEM and continuing diffusion change from rendered demonstration goals (F) to random-controller goals reached in 16 steps (M16) on the same starts with DINO-WM? We expect a positive change, as for Le-WM. We will report results regardless of signs.
+
+Use the 400 original P4 physical starts with paired F and M16 goals, all three original DINO-WM diffusion proposers and the P4 random streams for blocks 6101, 6102 and 6103. The same 1,200 start/block pairs appear for both goals. Retain initially satisfied cases in the primary analysis. Each goal and block uses both continuations and a ranked-once 300-proposal check. This gives 4,800 primary episodes and 2,400 baseline episodes. The previous plain CEM (Gaussian start, final elite mean) is a historical reference, distinct from the learned-start CEM policy here.
+
+Use the frozen P1R1 E11 snapshot 9651567a15d9 and its existing E1 DINO-WM mode with pool7 PCA features, the original checkpoint trained by Oberweger et al., frozen DINOv2 and the three corresponding velocity checkpoints. Score the mean squared patch error using the original DINO-WM implementation (100 candidates per predictor chunk). Use the existing fresh initialization, dataset outline, rendered goal, native action scaling, action cadence and endpoint test. Fit no new parameters. Execute the plan until the first hit or action 25. Replan at action 25 only if the task remains unsolved. The primary outcome is any native success after an action through action 50.
+
+## Policies and checks
+
+- D9k scores 30 batches of 300 diffusion proposals from an unchanged policy, with its original guidance and bounds.
+- D+CEM scores the same initial batch of 300, then 29 batches of 300, refitting a diagonal normal to the 30 elites after each round. Each update inserts the current mean and samples 299 other candidates. Both continuations return the best score over all 30 batches and preserve the earlier candidate on an exact cross-batch tie.
+- D300 returns the best of the shared first batch. Use the same frozen cost throughout. Only the continuation arms have matched budgets. Their states and random streams may differ after the first decision.
+- Check every first decision using full ordered candidate and score hashes, as well as equality of the initial state, goal and seed identities. Check candidate counts at each decision and compare the D300 control to archived E1 records. Use the same GPU for all six episodes of a start/block in the main comparison. Prefer the A5000 partition, as for the matched Le-WM follow-up. If capacity requires multiple GPU types, assign whole paired units by a fixed rule independent of results, retain hardware labels and report sensitivity. Do not mix hardware within pairs.
+- Technical pilot with start 0 and seed 6101 for both goals. Check timing, memory, equality to the original D300 solver, validity of costs, streams, counts and execution. Exclude all pilot runs. Rerun start 0 in the main experiment. Technical fixes or rescheduling must retain all planned observations. No performance-based stopping or exclusions.
+
+## Estimation
+
+For each start and goal, average the three block-level differences in success (D+CEM minus D9k). The primary contrast is the paired M16 minus F change in those differences. Report the two within-goal effects and the change in percentage points with two-sided 95% percentile bootstrap intervals. Resample 400 starts with replacement 100,000 times using NumPy default_rng seed 2026121307, preserving all pairings within each start. Inference conditions on the three fitted instances and streams. A positive primary interval supports a positive shift. A directionally replicated reversal requires a negative point estimate on F and positive on M16. Call both signs individually resolved only when both respective intervals exclude zero in those directions. A positive change alone does not establish a reversal. Report uncertainty even if inconclusive.
+
+Supporting analyses include the same contrasts through action 25, individual blocks, starts meeting neither initial predicate, differences from D300, paired discordances, and decision latencies with initialization separated. Compare against the released matched Le-WM study via a direct paired difference in the two changes, DINO-WM minus Le-WM, after verifying start correspondence. These secondary intervals are unadjusted. Show a Bonferroni sensitivity across the primary change and the two within-goal contrasts. Distinguish the value of the two full continuation policies from the isolated effect of repeated adaptation. Report compute and all deviations separately.

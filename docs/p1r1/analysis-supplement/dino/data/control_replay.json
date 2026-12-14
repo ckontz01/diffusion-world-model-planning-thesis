@@ -1,0 +1,77 @@
+{
+  "changed_digests_by_stage": {
+    "current": 36,
+    "initial_noise": 0,
+    "samples": 36,
+    "state": 0,
+    "target": 36
+  },
+  "check_indices": [
+    0,
+    1,
+    100,
+    199,
+    300,
+    399
+  ],
+  "checks_on_a5000": 36,
+  "comparisons": {
+    "F": {
+      "ada_replay_hits": 1148,
+      "different_choices": 1200,
+      "different_first_banks": 1200,
+      "different_first_indices": 531,
+      "different_first_scores": 1200,
+      "different_goals": 0,
+      "different_start_frames": 0,
+      "flags_different_from_historical": 0,
+      "flags_different_from_main": 23,
+      "historical_ada_hits": 1148,
+      "length_different_from_historical": 0,
+      "length_different_from_main": 333,
+      "main_hits": 1143,
+      "trials": 1200
+    },
+    "M16": {
+      "ada_replay_hits": 791,
+      "different_choices": 1200,
+      "different_first_banks": 1200,
+      "different_first_indices": 494,
+      "different_first_scores": 1200,
+      "different_goals": 0,
+      "different_start_frames": 0,
+      "flags_different_from_historical": 0,
+      "flags_different_from_main": 123,
+      "historical_ada_hits": 791,
+      "length_different_from_historical": 0,
+      "length_different_from_main": 448,
+      "main_hits": 806,
+      "trials": 1200
+    }
+  },
+  "control_replay_analysis": "post-run diagnostic only",
+  "diagnostic_allocations": {
+    "a5000": {
+      "allocations": 3,
+      "device": "NVIDIA RTX A5000",
+      "elapsed_s": 247,
+      "episodes": 36,
+      "first_utc": "2026-12-14T03:38:18",
+      "gpu_hours": 0.06861111111111111,
+      "last_utc": "2026-12-14T03:42:47",
+      "peak_allocated_GiB": 6.31777811050415
+    },
+    "ada": {
+      "allocations": 12,
+      "device": "NVIDIA RTX 6000 Ada Generation",
+      "elapsed_s": 8449,
+      "episodes": 2400,
+      "first_utc": "2026-12-14T03:44:09",
+      "gpu_hours": 2.3469444444444445,
+      "last_utc": "2026-12-14T04:55:47",
+      "peak_allocated_GiB": 6.3178277015686035
+    }
+  },
+  "dino_total_including_replay_gpu_hours": 180.3827777777778,
+  "extra_gpu_hours": 2.4155555555555557
+}

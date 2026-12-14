@@ -1,0 +1,247 @@
+{
+  "counts": {
+    "checked_slot_scores": 48,
+    "completed_slots": 48,
+    "decisions": 12624,
+    "decisions_cem_best": 3394,
+    "decisions_diff9000": 3099,
+    "decisions_vp_k300": 3134,
+    "decisions_vp_refine": 2997,
+    "direct_scores_checked": 14400,
+    "episodes": 9600,
+    "internal_render_differences": 16,
+    "paired_units": 1200,
+    "repeated_first_actions": 93,
+    "sequences": 86350200,
+    "sequences_cem_best": 30546000,
+    "sequences_diff9000": 27891000,
+    "sequences_vp_k300": 940200,
+    "sequences_vp_refine": 26973000,
+    "shared_frame_corrections": 15,
+    "varying_goals_across_blocks": 0,
+    "varying_start_frames_across_cells": 4,
+    "verified_first_banks": 2400
+  },
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "jobs": 48,
+  "matched_hardware": true,
+  "max_absolute_score_error": 0.0,
+  "max_initialization_error": 0,
+  "plan": "3cff74b8899ca52bca96a2b81283cea2005779e416ce7cec60bdb1bc1f7303ea",
+  "render_details": [
+    [
+      170,
+      1,
+      1,
+      0,
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      170,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      170,
+      1,
+      1,
+      2,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      170,
+      1,
+      1,
+      3,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      273,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3
+    ],
+    [
+      273,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      3
+    ],
+    [
+      273,
+      1,
+      1,
+      3,
+      0,
+      0,
+      1,
+      3
+    ],
+    [
+      273,
+      1,
+      2,
+      0,
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      273,
+      1,
+      2,
+      1,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      273,
+      1,
+      2,
+      2,
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      273,
+      1,
+      2,
+      3,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      273,
+      0,
+      2,
+      2,
+      0,
+      0,
+      1,
+      3
+    ],
+    [
+      279,
+      0,
+      1,
+      2,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      279,
+      0,
+      2,
+      3,
+      1,
+      7,
+      0,
+      0
+    ],
+    [
+      279,
+      0,
+      2,
+      0,
+      1,
+      7,
+      1,
+      7
+    ],
+    [
+      279,
+      0,
+      2,
+      1,
+      1,
+      7,
+      1,
+      7
+    ],
+    [
+      279,
+      0,
+      2,
+      2,
+      1,
+      7,
+      0,
+      0
+    ],
+    [
+      327,
+      0,
+      2,
+      3,
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      327,
+      0,
+      2,
+      0,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      327,
+      0,
+      2,
+      1,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      327,
+      0,
+      2,
+      2,
+      1,
+      3,
+      1,
+      3
+    ]
+  ],
+  "render_levels_max": 1,
+  "render_pixels_max": 7,
+  "script": "dde433488b62fbdf3616af536d4bc25492ccca1a8b4807dcaafcceda28700998",
+  "setup_excluded": 48
+}

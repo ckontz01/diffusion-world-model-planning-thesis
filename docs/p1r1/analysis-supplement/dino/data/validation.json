@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "completed_slots": 240,
+    "decisions": 8876,
+    "decisions_diff9000": 2966,
+    "decisions_vp_k300": 3145,
+    "decisions_vp_refine": 2765,
+    "episodes": 7200,
+    "paired_units": 1200,
+    "repeated_first_actions": 110,
+    "sequences": 52522500,
+    "sequences_diff9000": 26694000,
+    "sequences_vp_k300": 943500,
+    "sequences_vp_refine": 24885000,
+    "verified_first_banks": 2400
+  },
+  "device": "NVIDIA RTX A5000",
+  "jobs": 240,
+  "matched_hardware": true,
+  "plan": "61281e89e5ff07b9cca2d9f9fc299bea55e103f289b0404d3514d6183e694dc7",
+  "script": "f6efc07908d08a582b978b45e850c3dae902fc6384e2efdec1b46cd2e854444d",
+  "setup_excluded": 240
+}

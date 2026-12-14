@@ -1,5 +1,6 @@
-"""Verify all three sets of analyses offline, from any working directory."""
+"""Verify the bundled analysis, links between studies, printed tables and ledger."""
 from pathlib import Path
+import ast
 import hashlib
 import json
 import os
@@ -7,176 +8,193 @@ import subprocess
 import sys
 
 if not __debug__:
-    raise SystemExit("Run verification with Python assertions enabled (omit -O and -OO).")
-for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
-    os.environ[key] = "1"
-
+    raise SystemExit("Run verification with assertions enabled. Omit -O and -OO.")
+for var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
+    os.environ[var]="1"
+os.environ.update(PYTHONOPTIMIZE="0",PYTHONDONTWRITEBYTECODE="1",PYTHONUTF8="1")
+sys.dont_write_bytecode=True
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-BUDGET = ROOT / "budget"
+OLD = ROOT / "original"
+ORIGINAL_MANIFEST = "97b5c9e6b0ab5578a419281ec685ef63e35240460fd6e2cf284acdc110d209ef"
 
 
-def check_files():
-    files = set()
-    for entry in (ROOT / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
-        expected, name = entry.split("  ", 1)
-        path = (ROOT / name).resolve()
-        if ROOT not in path.parents or name in files or not path.is_file():
-            raise ValueError(f"Invalid, duplicate or missing file: {name}")
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError(f"SHA256 mismatch: {name}")
-        files.add(name)
-    if not {"verify.py", "verify_paired.py", "reproduce.py", "budget/verify.py",
-            "results.json", "budget/results.json", "counts.npz", "budget/budget.npz",
-            "controls.py", "controls.json", "compute.csv", "outcomes.npz"} <= files:
-        raise ValueError("Incomplete manifest")
-    print(f"Verified the SHA256 checksums of {len(files)} files.", flush=True)
+def checksum(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def check_overlap():
-    with (np.load(ROOT / "counts.npz", allow_pickle=False) as counts,
-          np.load(BUDGET / "legacy.npz", allow_pickle=False) as legacy,
-          np.load(BUDGET / "budget.npz", allow_pickle=False) as followup):
-        assert len(legacy.files) == 7
-        for key in legacy.files:
-            np.testing.assert_array_equal(legacy[key], counts[key], err_msg=key)
-        for i, goal in enumerate(followup["goals"]):
-            np.testing.assert_array_equal(followup["original"][:, i].sum(axis=1),
-                                          counts["pusht_" + goal][:, 1:], err_msg=str(goal))
-    print("Matched all seven PushT count arrays and both earlier baselines for F, M16 and P20.", flush=True)
-    # The complete repository additionally has the independent, earlier block-level source file.
-    source = ROOT.parent / "p1r1-outcomes" / "reanalysis-crossed-instance.json"
-    if source.is_file():
-        source_values = json.loads(source.read_text(encoding="utf-8"))
-        blocks = json.loads((BUDGET / "seed-estimates.json").read_text(encoding="utf-8"))
-        n = 0
-        for group, rows in blocks.items():
-            for label, expected in rows.items():
-                reference = source_values[group][label]["per_instance_pp"]
-                assert [reference[str(seed)] for seed in range(6101, 6104)] == expected
-                n += len(expected)
-        assert n == 30
-        print("Matched all 30 block estimates to the earlier study record.", flush=True)
-
-
-def check_controls():
-    """Compare with independent study records when run inside the full tag."""
-    import csv
-    with (ROOT / "compute.csv").open(newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    totals = {}
+def manifest():
+    entries = (ROOT/"SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
     seen = set()
-    for r in rows:
-        key = tuple(r[k] for k in ("scope", "activity", "gpu", "cpu_count", "host_memory_G", "state"))
-        assert key not in seen
-        seen.add(key)
-        n, lo, hi, seconds = [int(r[k]) for k in ("jobs", "shortest_seconds", "longest_seconds", "total_seconds")]
-        assert n > 0 and n*lo <= seconds <= n*hi
-        if r["gpu"] != "CPU only":
-            state = "complete" if r["state"] == "COMPLETED" else "other"
-            totals[state] = totals.get(state, 0) + seconds
-    assert totals == {"complete": 2248462, "other": 9904}
-    print(f"Recorded GPU allocations: {sum(totals.values())/3600:.2f} h, "
-          f"including {totals['other']/3600:.2f} h in unsuccessful jobs.", flush=True)
-
-    def read_json(path):
-        return json.loads(path.read_text(encoding="utf-8"))
-
-    results = read_json(ROOT / "controls.json")
-    ref = ROOT.parent / "p1r1-outcomes"
-    main = read_json(BUDGET / "results.json")["followup"]
-    np.testing.assert_allclose(results["exploratory"]["success_by_50"]["paired_pp"],
-                               main["contrasts"]["vp_refine - diff9000"], rtol=0., atol=1e-8)
-    if not ref.is_dir():
-        return
-
-    count = 0
-
-    def compare(observed, expected):
-        nonlocal count
-        np.testing.assert_allclose(observed, expected, rtol=0., atol=1e-8)
-        count += np.size(observed)
-
-    def contrast(x):
-        return [x["difference_pp"], *x["ci95"]]
-
-    for bounds in ("fitted", "common"):
-        study = read_json(ref / "e6-analysis.json")
-        if bounds == "common":
-            study = study["common_action_bounds_control"]
-        actual = results[bounds]
-        for label, key in [("controller", "e6_ctrl"), ("demo", "e6_demo_ctrl")]:
-            r = study["decisions"][key]
-            for what, name in [("recovery", "primary_O1_shift_recovery"), ("retention", "familiar_retention_vp_k300")]:
-                compare(actual["contrasts"][label+"_"+what], contrast(r[name]))
-            compare(actual["one_sided"][label+"_recovery"], r["primary_O1_shift_recovery"]["p_one_sided_pos"])
-            for arm in ("gauss_k300", "gauss_tuned_k300"):
-                compare(actual["contrasts"][label+"_versus_"+arm], contrast(r["amendment3_model_class"]["D_"+arm]))
-            for i, arm in enumerate(("vp_k1", "vp_k300", "gauss_k300", "gauss_tuned_k300")):
-                compare(actual["contrasts"][label+"_gain_"+arm], contrast(r["p20_arm_gains_vs_original"][arm]))
-                for g, goal in enumerate(["F_rates_pp", "P20_rates_pp"]):
-                    compare(actual["rates"][label][g][i], study["variants"][key][goal][arm])
-            if bounds == "fitted":
-                for goal in ["F_render", "P20"]:
-                    for arm in ("vp_k300", "gauss_k300", "gauss_tuned_k300"):
-                        b = study["banks_amendment1i"][key][goal][arm]
-                        compare(results["banks"][f"mixture_banks_{label}_{goal}__{arm}__anytime"],
-                                [b["R_pp"], b["S_pp"], b["A_pp"], 100*b["eta"]])
-        d = study["ctrl_minus_demo_ctrl"]
-        compare(actual["contrasts"]["difference_in_recovery"], contrast(d["O1_shift_ctrl_minus_demo"]))
-        compare(actual["contrasts"]["difference_on_P20"], contrast(d["P20"]["vp_k300"]))
-
-    study = read_json(ref / "random-k300-analysis.json")
-    for g, vec in results["unlearned"].items():
-        r = study["pooled_6_unfamiliar_shared_start"] if g == "six_sets" else study["cells"][g]
-        m = r["random_k300"]
-        compare(vec[0], [m["mean_pp" if g == "six_sets" else "success_pp"], *m["ci95"]])
-        for i, arm in enumerate(["vp_k300", "gauss_k300", "gauss_tuned_k300", "plain_cem", "vp_k1"], 1):
-            compare(vec[i], contrast(r["contrasts"][arm+" - random_k300"]))
-
-    study = read_json(ref / "e4-outline-shifted-analysis.json")
-    for g, vec in results["prism"].items():
-        r = study["cells"][g]
-        for i, arm in enumerate(["mppi_k128", "vp_k300", "plain_cem"], 6):
-            compare(vec[i], contrast(r["contrasts"]["prism_h25_k128 - "+arm]))
-        for i, arm in enumerate(["prism_h25_k128", "prism_endframe_k128", "mppi_k128", "gauss_tuned_k300"]):
-            compare(vec[i][0], r["arms"][arm]["success_pp"])
-    assert count == 406
-    print(f"Matched {count} control values to the three earlier study records.", flush=True)
+    for entry in entries:
+        digest, name = entry.split("  ",1)
+        p = (ROOT/name).resolve()
+        if ROOT not in p.parents or name in seen or not p.is_file():
+            raise ValueError(f"Bad manifest entry {name}")
+        if checksum(p)!=digest:
+            raise ValueError(f"Failed hash check for {name}")
+        seen.add(name)
+    for folder in ("original","dino","cube"):
+        assert folder+"/verify.py" in seen and folder+"/SHA256SUMS.txt" in seen
+    assert {"verify.py","table_rows.py","appendix_rows.py","ledger.py","compute.csv",
+            "switch-rows.tex","paired.py","README.md","requirements.txt"} <= seen
+    assert checksum(OLD/"SHA256SUMS.txt")==ORIGINAL_MANIFEST
+    # Four public records travel with the standalone archive so the earlier
+    # verifier always performs the 30 block and 406 control comparisons.
+    records = {"e6-analysis.json", "e4-outline-shifted-analysis.json",
+               "random-k300-analysis.json", "reanalysis-crossed-instance.json"}
+    for record in records:
+        name = "p1r1-outcomes/" + record
+        assert name in seen
+        archive = ROOT.parent / name
+        if archive.is_file():
+            assert checksum(ROOT / name) == checksum(archive), record
+    print(f"Checked {len(seen)} SHA-256 digests and the earlier analysis manifest.", flush=True)
 
 
-def show_results():
-    """Present validated estimates in the same units as the reported tables."""
-    paired = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
-    data = json.loads((BUDGET / "results.json").read_text(encoding="utf-8"))["followup"]
-    print("\nOriginal PushT comparison (success %, then ranking gain in pp)")
-    print("Goal    One draw   Rank 300   CEM 9000       Gain")
-    for goal in ("F", "M16", "P20"):
-        one, rank, cem = paired["survey_one_ranked_cem_pct"]["pusht_" + goal]
-        print(f"{goal:<6} {one:9.2f} {rank:10.2f} {cem:10.2f} {rank-one:+10.2f}")
-    print("\nMatched rerun (success %, with median solver seconds per decision)")
-    print("Planner            F      M16      P20  Seconds")
-    rates = np.asarray(data["success_percent"]).T
-    for i, name in enumerate(data["arms"]):
-        med = data["decision_seconds"]["1"][i][1]
-        print(f"{name:<12}" + "".join(f"{r:9.2f}" for r in rates[i]) + f"{med:9.3f}")
-    print("\nPaired differences in pp [unadjusted 95% intervals, fixed blocks]")
-    for contrast in ("diff9000 - plain_cem", "vp_refine - diff9000"):
-        print(contrast)
-        for label, (point, lo, hi) in zip(("F", "M16", "P20", "M16 minus F", "P20 minus F"),
-                                          data["contrasts"][contrast]):
-            print(f"  {label:<12} {point:+6.2f} [{lo:+6.2f}, {hi:+6.2f}]")
+def overlap():
+    total=0
+    with np.load(OLD/"outcomes.npz",allow_pickle=False) as archive:
+        for folder in ["dino","cube"]:
+            base=ROOT/folder
+            assert checksum(base/"code"/"reference_loop.py")==checksum(OLD/"budget"/"experiment"/"evaluate.py")
+            with np.load(base/"data"/"paired.npz",allow_pickle=False) as d:
+                for i,goal in enumerate(d["goals"]):
+                    key=("dino_pusht_" if folder=="dino" else "cube_")+("F" if goal=="Fr" else goal)
+                    for j,arm in enumerate(d["historical_arms"]):
+                        truth=archive[key+"__"+arm]
+                        np.testing.assert_array_equal(d["historical"][:,i,:,j,0],truth)
+                        total+=truth.size
+                if folder=="dino":
+                    with np.load(OLD/"budget"/"budget.npz",allow_pickle=False) as le:
+                        np.testing.assert_array_equal(le["goals"][:2],d["goals"])
+                        idx=[le["arms"].tolist().index(x) for x in d["lewm_arms"]]
+                        for j,k in enumerate(["success","steps"]):
+                            np.testing.assert_array_equal(d["lewm"][...,j],le[k][:,:2][...,idx])
+    assert total==9600
+    print("Matched 9,600 historical flags and 9,600 Le-WM outcome and length pairs to the tagged data.",flush=True)
 
 
-if __name__ == "__main__":
-    check_files()
-    check_overlap()
-    for label, script in [("Paired analyses", ROOT / "verify_paired.py"),
-                          ("Equal-budget follow-up", BUDGET / "verify.py"),
-                          ("Controls and sensitivity checks", ROOT / "controls.py")]:
-        print(label, flush=True)
-        subprocess.run([sys.executable, "-B", str(script)], cwd=script.parent, check=True)
-    check_controls()
-    print("All three sets of analyses passed.")
-    show_results()
+def goal_comparisons():
+    """Reconstruct the pooled counts and distinguish the two CEM comparisons."""
+    with np.load(OLD / "budget" / "budget.npz", allow_pickle=False) as data:
+        goals = data["goals"].tolist()
+        arms = data["arms"].tolist()
+        columns = [arms.index(a) for a in ("diff9000", "vp_refine", "plain_cem")]
+        outcome = data["success"][:, :, :, columns].astype(int)
+    assert goals == ["F", "M16", "P20"] and outcome.shape == (400, 3, 3, 3)
+    trials = outcome.shape[0] * outcome.shape[2]
+    totals = outcome.sum(axis=(0, 2))
+    np.testing.assert_array_equal(totals, [[1137, 1085, 1035],
+                                           [880, 933, 910],
+                                           [1003, 1020, 1014]])
+    # Include exactly the two equally sized sets F and M16, with P20 separate.
+    pooled = totals[:2, :2].sum(axis=0)
+    assert pooled.tolist() == [2017, 2018] and 2 * trials == 2400
+    print("Le-WM PushT successes through action 50")
+    print("Goal    Trials per policy     D9k    D+CEM    Standard CEM")
+    for goal, (d, switch, standard) in zip(goals, totals):
+        print(f"{goal:<6} {trials:>17,} {d:>7,} {switch:>8,} {standard:>15,}")
+    print(f"F and M16 combined, {2*trials:,} trials per policy. "
+          f"D9k {pooled[0]:,}, D+CEM {pooled[1]:,}.")
+    # The earlier verifier independently recomputes these paired intervals.
+    results = json.loads((OLD / "budget" / "results.json").read_bytes())
+    contrasts = results["followup"]["contrasts"]
+    plain = np.array(contrasts["diff9000 - plain_cem"][:3])
+    switch = np.array(contrasts["vp_refine - diff9000"][:3])
+    np.testing.assert_allclose(plain[:, 0], (totals[:, 0] - totals[:, 2]) * 100 / trials)
+    np.testing.assert_allclose(switch[:, 0], (totals[:, 1] - totals[:, 0]) * 100 / trials)
+    assert np.all(plain[1:, 1] < 0) and np.all(plain[1:, 2] > 0)
+    assert switch[0, 2] < 0 < switch[1, 1]
+    print("D9k minus standard CEM spans zero on M16 and P20. "
+          "D+CEM minus D9k changes sign from F to M16.", flush=True)
+
+
+def main_text():
+    """Cross-check the quantities linking the original experiments to the two extensions."""
+    with np.load(OLD/"counts.npz",allow_pickle=False) as t:
+        f,m = [t[k].sum(axis=0) for k in ["pusht_F","pusht_M16"]]
+        df,dm = [t[k].sum(axis=0) for k in ["dino_pusht_F","dino_pusht_M16"]]
+        # Counts per 1,200. Divide each signed count by 12 for percentage points.
+        assert [f[1]-f[0],m[1]-m[0],f[1]-f[2],m[1]-m[2]] == [36,287,96,-93]
+        assert [df[2]-f[2],dm[2]-m[2],df[1]-f[1],dm[1]-m[1]] == [-79,129,17,-26]
+        net = (dm-m)-(df-f)
+        assert [net[2],net[1],net[1]-net[2]] == [208,-43,-251]
+    with np.load(OLD/"outcomes.npz",allow_pickle=False) as y:
+        f,m = [y["replay_"+key+"__vp_k300"].astype(int) for key in ["F","P20"]]
+        s,l,a = m[:,:,0,1:].sum(axis=(0,1))
+        assert (s,l,a)==(659,887,943)
+        change = m[:,:,0,2]-m[:,:,0,1]
+        assert ((change>0).sum(),(change<0).sum()) == (235,7)
+        loss = (f-m).sum(axis=(0,1))
+        np.testing.assert_array_equal(np.rint(loss[:,3]*100/loss[:,1]),[58,46])
+        assert round(100*(l-s)/(a-s),1)==80.3
+    with np.load(OLD/"budget"/"budget.npz",allow_pickle=False) as le:
+        arms=le["arms"].tolist()
+        s=le["success"].sum(axis=(0,2))
+        u = s[:,arms.index("cem_best")]-s[:,arms.index("iid9000")]
+        assert u[:2].tolist()==[260,127]
+        v = s[:,arms.index("vp_refine")]-s[:,arms.index("diff9000")]
+        assert v.tolist()==[-52,53,17]
+    for folder in ["dino","cube"]:
+        with np.load(ROOT/folder/"data"/"paired.npz",allow_pickle=False) as t:
+            y=t["success"].astype(int)
+            first=y*(t["steps"]<=25)
+            effect=(y[...,2]-y[...,1]).sum(axis=(0,2))
+            by25=(first[...,2]-first[...,1]).sum(axis=(0,2))
+            old=t["historical"][...,0,:]
+            changed=[np.count_nonzero(old[...,j]!=t[k][...,0]) for j,k in enumerate(["success","steps"])]
+            if folder=="dino":
+                assert effect.tolist()==[10,83] and by25.tolist()==[32,169]
+                assert np.diff(effect)[0]-np.diff(v)[0]==-32 and changed==[146,781]
+            else:
+                assert effect.tolist()==[0,29] and by25.tolist()==[0,102]
+                assert (y-first)[:,1,:,1:3].sum(axis=(0,1)).tolist()==[94,21] and changed==[0,0]
+    print("Original gaps, model comparisons, replay denominators and follow-up counts agree.",flush=True)
+
+
+def tables():
+    sys.path.insert(0,str(ROOT))
+    import table_rows
+    import appendix_rows
+    generated = {"switch-rows.tex":table_rows.rows(), **appendix_rows.make()}
+    for name,value in generated.items():
+        assert value==(ROOT/name).read_text(encoding="utf-8"),name
+    # Compare the code printed in the paper with both sets of reference intervals.
+    wanted=[]
+    for group,prefix,goals in [("dino","DINO",["F","M16"]),("cube","Cube",["Fr","P"])]:
+        r = json.loads((ROOT/group/"data"/"results.json").read_bytes())["contrasts"]
+        for key in goals+["shift"]:
+            item = r[prefix+"_"+key]
+            wanted.append([item["pp"],*item["ci95"]])
+    p=(ROOT/"paired.py").read_text(encoding="utf-8")
+    assignments=[line for line in ast.parse(p).body if isinstance(line,ast.Assign)]
+    hist=ast.literal_eval(assignments[0].value.args[0])
+    rows = [list(map(int,q.split("&")[2:])) for q in
+            (line.removesuffix(r"\\").strip() for line in generated["frequencies-rows.tex"].splitlines() if "&" in line)]
+    assert hist==rows
+    out=subprocess.check_output([sys.executable,"-I","-B",str(ROOT/"paired.py")],text=True)
+    actual=np.fromstring(out.replace("["," ").replace("]"," "),sep=" ").reshape(6,3)
+    np.testing.assert_allclose(actual,np.round(wanted,2),rtol=0,atol=1.e-10)
+    print("All five generated table inputs match. Independent estimates and 95% limits in paper order (pp)",flush=True)
+    print(out,flush=True)
+
+
+def main():
+    print(f"Python {sys.version.split()[0]}, NumPy {np.__version__}",flush=True)
+    manifest()
+    for name in ("original","dino","cube"):
+        folder=ROOT/name
+        print(f"\nChecking {name}",flush=True)
+        subprocess.run([sys.executable,"-I","-B",str(folder/"verify.py")],cwd=folder,check=True)
+    overlap()
+    goal_comparisons()
+    main_text()
+    tables()
+    subprocess.run([sys.executable,"-I","-B",str(ROOT/"ledger.py")],cwd=ROOT,check=True)
+    print("All analysis, table and compute checks passed.",flush=True)
+
+
+if __name__=="__main__":
+    main()
