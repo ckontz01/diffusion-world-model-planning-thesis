@@ -2,26 +2,33 @@
 
 **Christoforos Kontzias · University of Cyprus**
 
-Thesis code and experiment records.
+## How Goals and Planners Shape World Model Rankings
 
-This project studies learned action proposals for planning with a frozen latent world model, LeWorldModel (Le-WM). A proposer samples candidate action sequences conditioned on the current and goal images, Le-WM predicts where each sequence leads, and the planner executes the candidate whose predicted outcome is closest to the goal. The question is which part of such a planner produces its gains: learning a goal-conditioned proposal at all, the generative model class (diffusion, Gaussian or Gaussian mixture), or the world model's ranking of the samples. The tasks are PushT, Reacher and Cube from the Le-WM release.
+[Download the analysis ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.6.0-p1r1-20261217/world-model-rankings-v1.6.0.zip) · [Browse the results](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings) · [Trial records](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings/data) · [Methods](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings/METHODS.md) · [GPU ledger](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings/compute)
 
-`main` contains the commits of every branch. Each study also keeps its own branch, unchanged at the commit where the study ended; the [branch index](#branches) lists all of them.
+Which world model would you choose for PushT? With standard cross-entropy planning (CEM), Le-WM led on demonstration goals and DINO-WM led on controller goals. The ranking reversed on two disjoint cohorts of 400 starts. With the same learned proposer and the same 9,000-candidate budget, DINO-WM led on both goal sets on the second cohort.
 
-## Reproduce the paired analyses
+[![PushT success gaps for DINO-WM minus Le-WM. The goal shift was 17.50 and 19.08 points with CEM. On the second cohort it was 3.67 with continued sampling and 5.25 with refinement.](docs/p1r1/figures/pusht-rankings.svg)](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings/results/paired-comparisons.csv)
 
-[Release v1.5.1-p1r1-20261214](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.5.1-p1r1-20261214/docs/p1r1/analysis-supplement) includes the paired goal comparisons, first-round and PRISM controls, retraining outcomes and the compute ledger. The equal-budget studies cover Le-WM on PushT (25,200 episodes), DINO-WM on PushT (7,200) and Le-WM on Cube (9,600).
+The [study guide](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings) separates this result from a second question. For Le-WM alone, the ranking of continued sampling and refinement also reversed on the original starts. That planner reversal did **not** replicate. The guide covers the third model, Reacher, Cube, StackT and Antigoal, along with checkpoint, exposure and replay checks.
 
-Download the [tagged source ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/archive/refs/tags/v1.5.1-p1r1-20261214.zip) and extract it. From the repository root, use Python 3.10 in a fresh environment and run
+### Reproduce the results
+
+Extract the [standalone ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.6.0-p1r1-20261217/world-model-rankings-v1.6.0.zip). From the folder containing `verify.py`, use a fresh Python 3.10 environment. The first command checks the counts with the standard library. The next two install NumPy and run the complete offline analysis on a CPU.
 
 ```sh
-python -m pip install -r docs/p1r1/analysis-supplement/requirements.txt
-python docs/p1r1/analysis-supplement/verify.py
+python rankings/overview.py
+python -m pip install -r requirements.txt
+python verify.py
 ```
 
-The checks use NumPy 1.26.4 and run offline on a CPU after installation. The supplement documents which assets are needed to collect new episodes.
+The [versioned supplement](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement) lives on the [v1.6.0-p1r1-20261217 release](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/tag/v1.6.0-p1r1-20261217). It includes the earlier analyses and 68,328 additional evaluation episodes. For a Git checkout, use that tag and run the commands from `docs/p1r1/analysis-supplement`. The package reproduces results from recorded trials. Model weights and source datasets remain with their providers.
 
-The original software and accompanying documentation are available under the [MIT License](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) for reused code and the [asset register](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.5.1-p1r1-20261214/docs/p1r1/analysis-supplement/original/ASSETS.md) for source versions, file hashes and licenses. Upstream software, datasets and weights retain their own terms.
+### Thesis code and earlier studies
+
+This repository studies how a learned policy proposes action sequences and a frozen world model ranks them. The original experiments compare diffusion, Gaussian and mixture proposals on PushT, Reacher and Cube. The [branch index](#branches) links the individual studies. The [previous analysis tag](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.5.1-p1r1-20261214/docs/p1r1/analysis-supplement) remains available.
+
+The original software and documentation are available under the [MIT License](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) and [asset register](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/original/ASSETS.md) for source versions, hashes and upstream terms.
 
 ## P1R1 studies (October–December 2026)
 
