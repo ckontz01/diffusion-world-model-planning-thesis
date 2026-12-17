@@ -1,0 +1,41 @@
+Second cohort. Rows F, M16. Columns CEM, shared D9k, shared D+CEM.
+Each column contains counts for DINO-WM, Le-WM, out of 1200.
+[[[ 907  990]
+  [1174 1137]
+  [1183 1091]]
+
+ [[1024  878]
+  [ 964  883]
+  [1033  878]]]
+Per-goal changes are shared search minus standard CEM.
+Interaction is F change minus M16 change. Pointwise 95% limits in pp.
+D9k F                          +10.00000 [+5.50000, +14.50000]
+D+CEM F                        +14.58333 [+10.08125, +19.16667]
+D9k M16                        -5.41667 [-9.91667, -0.91667]
+D+CEM M16                      +0.75000 [-3.50000, +5.08333]
+D9k interaction                +15.41667 [+9.33333, +21.66667]
+D+CEM interaction              +13.83333 [+7.66667, +20.00000]
+Paired 97.5% limits for the two planned contrasts
+[[ 8.5        22.5       ]
+ [ 6.83333333 20.83333333]]
+Block displacement below 20 px on second cohort, F and M16 [190 124]
+Post hoc. Per-goal gap changes conditional on target block displacement.
+below 20 D9k F                 +21.57895 [+15.01832, +28.20513]
+below 20 D+CEM F               +23.85965 [+17.51144, +30.25641]
+below 20 D9k M16               +3.49462 [-3.13390, +10.14493]
+below 20 D+CEM M16             +7.79570 [+2.04678, +13.77410]
+at least 20 D9k F              -0.47619 [-6.31918, +5.47009]
+at least 20 D+CEM F            +6.19048 [+0.00000, +12.60365]
+at least 20 D9k M16            -9.42029 [-15.11772, -3.67647]
+at least 20 D+CEM M16          -2.41546 [-7.97101, +3.26358]
+below minus at least D9k F     +22.05514 [+13.17522, +30.87632]
+below minus at least D+CEM F   +17.66917 [+8.65701, +26.62935]
+below minus at least D9k M16   +12.91491 [+4.14801, +21.64561]
+below minus at least D+CEM M16 +10.21116 [+2.15137, +18.33801]
+Unsmoothed log-odds point estimates, ordered CEM, D9k and D+CEM
+shifts [ 1.17852033 -0.53422563 -1.11995981] interactions [1.71274597 2.29848014]
+Pooled CEM, 400 starts per cohort. Pointwise 95% limits in pp.
+Intercept at zero difference   +15.18961 [+11.49182, +18.93090]
+Slope per 20 pixels            +5.12595 [+3.80247, +6.48297]
+Observed displacement changes in pixels, min, mean and max -173.40846206064674 12.10335159709091 222.83523726381847
+The intercept gives a fitted value at equal displacement. The analysis is observational.

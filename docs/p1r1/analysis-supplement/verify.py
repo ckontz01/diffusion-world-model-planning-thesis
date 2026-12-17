@@ -1,5 +1,6 @@
 """Verify the bundled analysis, links between studies, printed tables and ledger."""
 from pathlib import Path
+import argparse
 import ast
 import hashlib
 import json
@@ -35,7 +36,7 @@ def manifest():
         if checksum(p)!=digest:
             raise ValueError(f"Failed hash check for {name}")
         seen.add(name)
-    for folder in ("original","dino","cube"):
+    for folder in ("original","dino","cube","rankings"):
         assert folder+"/verify.py" in seen and folder+"/SHA256SUMS.txt" in seen
     assert {"verify.py","table_rows.py","appendix_rows.py","ledger.py","compute.csv",
             "switch-rows.tex","paired.py","README.md","requirements.txt"} <= seen
@@ -185,8 +186,18 @@ def tables():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rankings-only", action="store_true",
+                        help="check the archive digests and run only the new comparisons and their supporting controls")
+    args = parser.parse_args()
     print(f"Python {sys.version.split()[0]}, NumPy {np.__version__}",flush=True)
     manifest()
+    print("Archive checksums match. Checking model and planner comparisons.",flush=True)
+    subprocess.run([sys.executable,"-I","-B",str(ROOT/"rankings"/"verify.py")],
+                   cwd=ROOT/"rankings",check=True)
+    if args.rankings_only:
+        return
+    print("\nChecking studies through v1.5.1. The next ledger is the earlier subtotal.",flush=True)
     for name in ("original","dino","cube"):
         folder=ROOT/name
         print(f"\nChecking {name}",flush=True)
@@ -196,6 +207,7 @@ def main():
     main_text()
     tables()
     subprocess.run([sys.executable,"-I","-B",str(ROOT/"ledger.py")],cwd=ROOT,check=True)
+    print("For cumulative compute including the new studies, see rankings/compute/summary.csv.",flush=True)
     print("All analysis, table and compute checks passed.",flush=True)
 
 

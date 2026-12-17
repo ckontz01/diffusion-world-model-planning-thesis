@@ -1,0 +1,9 @@
+study,jobs,min_s,max_s,completed_gpu_s,other_gpu_s,cpu_only_elapsed_s
+preparation,1,6,6,0,0,6
+training,2,13634,13736,109480,0,0
+pilot,3,35,46,80,46,0
+rate-matched CEM,120,2289,3472,345356,0,0
+held-out CEM,120,193,349,31060,0,0
+geometry,1,5,5,0,0,5
+opening checks,6,44,54,293,0,0
+analysis,2,9,13,0,0,22

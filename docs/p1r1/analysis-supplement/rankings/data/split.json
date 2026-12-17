@@ -1,0 +1,62 @@
+{
+  "excluded": 800,
+  "excluded_rows": 107016,
+  "full_episodes": 18685,
+  "orders": {
+    "3073": {
+      "actions": 2225836,
+      "hashes": [
+        "93836116b9fc0e4c7155e0ad1a586674a1213bb9587629c674895914b2d3087a",
+        "ca73f8452adc2c751f6ae48fa1f524310a2a968c12aa719bd9d3040652f0cfaf",
+        "e7c4e659c95d7fbd839169525f49752f468cbf7f00ea70bede96519def4604e7",
+        "1cba3155622b3afe94a4be06856d538170b32dfaeb4345129a2966a60e9550c8",
+        "25b6b96538c0d38fe94e7726857f9cee7d3b1322ecaeceb87a23a6448c5ff786",
+        "3dc9c5b4c00d83f72454a43b1bd37abec1a52fd618b0be53a572da5f8e6c5aea",
+        "ec22beceb30bce6d992d56637b2890faad623e393269c5a422e9075ab4996be1",
+        "a76438fe726d3e62fbbfb6c323c91557594cbeb6edcd6f97445d685c781af961",
+        "383878b9f80654cf55be7bbeb1c428fcf5dd62914ff2b3a8ad31f60a3570aa6c",
+        "e1bff9ada8fd2781450cad4ccc1939ab92df183ab43362d80e62bf28eb1764f5"
+      ],
+      "heldout_action_rows": 0,
+      "heldout_frames": 0,
+      "pixels": 2138315,
+      "unique_windows": 1700811
+    },
+    "3074": {
+      "actions": 2225836,
+      "hashes": [
+        "2f85b3ea18493e830ff35d98c1309692b65af13cfb5bb50b4cd7157cb88afc5b",
+        "47eb4c1711283c61ee88514bfc468184ee14d398094170707315ad2ff919b66f",
+        "e11df1881aedc6225c348fcc1690c70e539d9483461f08ad0b721e2352dbbfe0",
+        "25cb45167d1df3d6b0a321b88802714e75e11650f69cbd45da5b4f7c248f598d",
+        "3fd1a23c542e65087f2bc58ff335068b548f37b549061a684811b01eca8f8118",
+        "67c908b5f2b902788d20d3a57eb1bc76d44d43e0e4681c9b21b96b9aabcc7cd8",
+        "f0159e102ffcbfa3d07433ae1215abcd82ea3afdc959e5e065ce2c93c8329b72",
+        "d662435ff3440bfc98cc8a0bfb28e824e26e4cac58929fc49f60fcaf9479737c",
+        "2e68d159037091f31e95da375afad76562d226c5e768e047ac4b495f060d431f",
+        "5651928a8f55b6284524bf1181069d2237db901399cbbdd249f47d287d44eb2c"
+      ],
+      "heldout_action_rows": 0,
+      "heldout_frames": 0,
+      "pixels": 2138315,
+      "unique_windows": 1700811
+    }
+  },
+  "removed_windows": 82738,
+  "scale": {
+    "action_count": 2229720,
+    "mean": [
+      -0.007843226194381714,
+      0.00682554766535759
+    ],
+    "std": [
+      0.20854552090168,
+      0.20669037103652954
+    ]
+  },
+  "steps": 13287,
+  "train_sha": "10374a9af22e6329ff9e8d296878404b2531dc9da297f932ed97690c64fc6811",
+  "training_episodes": 17885,
+  "training_windows": 1700811,
+  "updates": 132870
+}

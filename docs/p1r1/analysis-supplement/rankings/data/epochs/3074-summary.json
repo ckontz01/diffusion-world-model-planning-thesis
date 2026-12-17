@@ -1,0 +1,33 @@
+{
+  "device_bytes": 25425608704,
+  "epoch": 10,
+  "epochs": 10,
+  "exclusion_sha": "8fb1b9a72c81b0e6fab6f8b397cf3471f959626c390141088e5990c67918a425",
+  "final_sha": "ee65a6940b823cfe47e9e2ea1bda09ba47d8b9ded6dbf34fa0e8406eac7fb2dd",
+  "global_batch": 128,
+  "gpu": "NVIDIA RTX A5000",
+  "init": "a0a5aeedc4514e9587140644b8ca0d08b96e4eaa378567194d1d56d5c0b76bac",
+  "mode": "fit",
+  "peak_bytes": 3902796288,
+  "plan": "59c10c213cf6df8977f2a4d08d8d808108d909f781817b5e6510e53c06d44b0a",
+  "pytorch": "2.5.1+cu121",
+  "restart": "none",
+  "scale": {
+    "mean": [
+      -0.007843226194381714,
+      0.00682554766535759
+    ],
+    "std": [
+      0.20854552090168,
+      0.20669037103652954
+    ]
+  },
+  "seed": 3074,
+  "size": 4,
+  "split_seed": 3072,
+  "split_sha": "10374a9af22e6329ff9e8d296878404b2531dc9da297f932ed97690c64fc6811",
+  "steps_per_epoch": 13287,
+  "train_sha": "7a92abb35bba2b530b0727c84432ef38a64223bba429c29d771efb2d0901a530",
+  "updates": 132870,
+  "warmup": 1328
+}

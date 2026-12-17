@@ -1,0 +1,14 @@
+Post hoc. Existing standard CEM trials on the same 800 starts. DINO-WM minus Le-WM, in pp.
+Numbers of target block movements below 20 px on F and M16 [379 247]
+F <20                          -17.502 [-21.802, -13.280]
+F >=20                           3.009 [ -0.877,   6.853]
+F difference                    20.511 [ 14.767,  26.259]
+M16 <20                          4.858 [  0.272,   9.447]
+M16 >=20                        14.587 [ 11.172,  18.020]
+M16 difference                   9.729 [  4.013,  15.460]
+F per 20 px                      6.726 [  5.331,   8.131]
+M16 per 20 px                    3.591 [  2.263,   4.964]
+Paired difference per 20 px      5.126 [  3.802,   6.483]
+Descriptive pointwise 95% intervals. The threshold is for displacement, distinct from the joint hit rule.
+The paired slope regresses the within-start gap change on the within-start displacement change with an intercept.
+These are associations. The analysis does not control for rotation, pusher movement, contact geometry or representation quality.

@@ -1,0 +1,29 @@
+Reacher median distances, F, R24 and H4: [0.611 0.575 1.155]
+Reacher CEM and shared D300 totals (600 trials per cell): [[[461, 468, 426], [491, 486, 404]], [[495, 499, 469], [509, 510, 478]]]
+Reacher CEM, fewer hits on H4 than F, DINO-WM and Le-WM: [35, 87]
+Reacher | CEM gap on F, 95%: -5.00 [-9.67, -0.33]
+Reacher | CEM gap on H4, 95%: +3.67 [-1.83, 9.17]
+Reacher | CEM shift to R24, 95%: +2.00 [-4.33, 8.33]
+Reacher | CEM shift to H4, 95%: +8.67 [1.50, 15.83]
+Reacher | D300 shift to H4, 95%: +0.83 [-5.00, 6.67]
+Reacher | CEM minus D300, shift to H4, 95%: +7.83 [-1.33, 17.17]
+Cube totals through action 50, D300, D9k, D+CEM, CEM best: [[1200, 1200, 1200, 803], [544, 595, 624, 639]]
+Cube | D+CEM minus D9k, pushes through action 25, 95%: +8.50 [5.92, 11.17]
+Cube | D+CEM minus D9k, pushes through action 50, 95%: +2.42 [-0.25, 5.08]
+Cube | planned change, push minus demonstration, 95%: +2.42 [-0.25, 5.08]
+Cube | D+CEM minus CEM best, demonstrations, 95%: +33.08 [28.92, 37.25]
+Cube | D+CEM minus CEM best, pushes, 95%: -1.25 [-4.50, 1.92]
+Cube | change, push minus demonstration, 95%: -34.33 [-39.67, -29.08]
+StackT D300, D9k, D+CEM hits: [507, 570, 592]
+StackT | D+CEM minus D9k, 97.5%: +1.87 [-2.04, 5.78]
+StackT | D9k minus D300, 95%: +5.36 [2.81, 7.91]
+StackT | D+CEM minus D300, 95%: +7.23 [3.66, 10.80]
+Antigoal D300, D9k, D+CEM hits: [600, 611, 622]
+Antigoal | D+CEM minus D9k, 97.5%: +0.92 [-3.17, 5.00]
+Antigoal | D9k minus D300, 95%: +0.92 [-1.92, 3.75]
+Antigoal | D+CEM minus D300, 95%: +1.83 [-2.17, 5.92]
+One draw, pusht_F: 1095/1200 (91.3%)
+One draw, pusht_M16: 530/1200 (44.2%)
+One draw, reacher_U: 1153/1200 (96.1%)
+One draw, cube_Diagonal: 1187/1200 (98.9%)
+Cross-task checks passed.

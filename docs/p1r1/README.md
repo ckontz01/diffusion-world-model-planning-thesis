@@ -1,6 +1,10 @@
 # P1R1 studies (October–December 2026)
 
-The [analysis supplement](analysis-supplement/) includes per-start outcomes and offline checks. The [Le-WM PushT analysis](analysis-supplement/original/budget/), [DINO-WM PushT analysis](analysis-supplement/dino/) and [Le-WM Cube analysis](analysis-supplement/cube/) compare how planners spend 9,000 evaluations. See the [earlier controls](analysis-supplement/original/CONTROLS.md), [asset register](analysis-supplement/original/ASSETS.md) and [combined compute ledger](analysis-supplement/compute.csv).
+## How Goals and Planners Shape World Model Rankings
+
+Start with the [analysis supplement](analysis-supplement/README.md) or [download the standalone analysis](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.6.0-p1r1-20261217/world-model-rankings-v1.6.0.zip). The [study guide](analysis-supplement/rankings/README.md) separates the model and planner replication tests. Browse [the results](analysis-supplement/rankings/results/), [data dictionary](analysis-supplement/rankings/data/README.md), [compute ledger](analysis-supplement/rankings/compute/README.md) and [earlier controls](analysis-supplement/original/CONTROLS.md).
+
+## Earlier study protocols
 
 The core October studies and E6 retraining hypotheses followed dated, versioned protocols (E6 design and Amendments 1–3 committed Oct 25–31 at `798c1a6`, `ba9531e`, `aea43c0`, and `f592865`). The December 2026 matched-budget K=300, corrected/shifted PRISM, realized-terminal-latent replay, and common-action-bound experiments are follow-up studies for which prospective registration is not claimed. Reanalyses of existing records are identified as post-hoc. The code is in [`p1r1/`](../../p1r1/); large episode records and checkpoints stay on the cluster and the external backup.
 
