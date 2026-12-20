@@ -1,0 +1,105 @@
+{
+  "held3073": {
+    "condition_sha": "c3883fb585f4d97b628922a13a43441fe63e883808014d25312aca1793820659",
+    "fit": 3073,
+    "scale": {
+      "mean": [
+        -0.007843226194381714,
+        0.00682554766535759
+      ],
+      "std": [
+        0.20854552090168,
+        0.20669037103652954
+      ]
+    },
+    "score_sha": "158377711057d1694337d5b567ea249b5cd8f43d526bee84cb247d455c87838a"
+  },
+  "held3074": {
+    "condition_sha": "c3883fb585f4d97b628922a13a43441fe63e883808014d25312aca1793820659",
+    "fit": 3074,
+    "scale": {
+      "mean": [
+        -0.007843226194381714,
+        0.00682554766535759
+      ],
+      "std": [
+        0.20854552090168,
+        0.20669037103652954
+      ]
+    },
+    "score_sha": "ee65a6940b823cfe47e9e2ea1bda09ba47d8b9ded6dbf34fa0e8406eac7fb2dd"
+  },
+  "reacher": {
+    "causal_masks": 6,
+    "dino_bundle_sha256": "c9d0fc6c4b26aba0caa569c23673a7d85841a379da8d06d0e8cf30dfd3613842",
+    "dino_encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "grid": null,
+    "planner_action_mean": [
+      3.5727661713243504e-05,
+      -0.0005056222437278677
+    ],
+    "planner_action_scale": [
+      0.5774140806845414,
+      0.577182679325366
+    ],
+    "release_action_mean": [
+      3.5727661713243504e-05,
+      -0.0005056222437278677
+    ],
+    "release_action_std": [
+      0.5774140806845414,
+      0.577182679325366
+    ]
+  },
+  "reacher_proposers": {
+    "6101": "6cbf6f365fdc2c6f612415203eba749689de21211fdc3274cb795515c35bcf3c",
+    "6102": "f3bff0cca69d51e4f9bb19dce91659d74d38d6af7c4dd6dd93f079d8da14f3dd",
+    "6103": "91983713b67b397783d1328ede18a0a3c56631b072ca8081ce64f546118aaeda"
+  },
+  "upstream": {
+    "action_mean": [
+      -0.0087,
+      0.0068
+    ],
+    "action_std": [
+      0.2019,
+      0.2002
+    ],
+    "alpha": 1,
+    "encoder": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "epoch": 2,
+    "inference": "76d1b6855389bfa3994a66a74d53f7cf10d94300660d2adc823a72bcbd362962",
+    "planner_action_mean": [
+      -0.007812564379916172,
+      0.006860687229453032
+    ],
+    "planner_action_scale": [
+      0.20846744284501714,
+      0.20674862637362224
+    ],
+    "proprio_mean": [
+      236.6155,
+      264.5674,
+      -2.93032027,
+      2.54307914
+    ],
+    "proprio_std": [
+      101.1202,
+      87.0112,
+      74.84556075,
+      74.14009094
+    ],
+    "source": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5"
+  },
+  "upstream_release": {
+    "archive": "outputs.zip",
+    "bytes": 953204628,
+    "file": "67e17e214a42e7c96144a340",
+    "hashes": {
+      "md5": "5f21e8306df578d292f92d0028c4cc31",
+      "sha256": "425b0d8c2a4194d3ec996b553575f69409aa5714176b063d8401789db9179482"
+    },
+    "osf_project": "bmw48",
+    "published": "2025-03-24T15:45:37.482289"
+  }
+}

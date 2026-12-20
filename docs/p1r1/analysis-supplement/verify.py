@@ -36,7 +36,7 @@ def manifest():
         if checksum(p)!=digest:
             raise ValueError(f"Failed hash check for {name}")
         seen.add(name)
-    for folder in ("original","dino","cube","rankings"):
+    for folder in ("original","dino","cube","rankings","followup"):
         assert folder+"/verify.py" in seen and folder+"/SHA256SUMS.txt" in seen
     assert {"verify.py","table_rows.py","appendix_rows.py","ledger.py","compute.csv",
             "switch-rows.tex","paired.py","README.md","requirements.txt"} <= seen
@@ -187,12 +187,21 @@ def tables():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rankings-only", action="store_true",
-                        help="check the archive digests and run only the new comparisons and their supporting controls")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--rankings-only", action="store_true",
+                       help="verify the v1.6.0 comparisons and their supporting controls")
+    group.add_argument("--followup-only", action="store_true",
+                       help="verify the v1.7.0 comparisons, ablation and ledger")
     args = parser.parse_args()
     print(f"Python {sys.version.split()[0]}, NumPy {np.__version__}",flush=True)
     manifest()
-    print("Archive checksums match. Checking model and planner comparisons.",flush=True)
+    if not args.rankings_only:
+        print("Checking the two-task comparisons and terminal cost ablation.", flush=True)
+        subprocess.run([sys.executable, "-I", "-B", str(ROOT / "followup" / "verify.py")],
+                       cwd=ROOT / "followup", check=True)
+    if args.followup_only:
+        return
+    print("Checking comparisons through v1.6.0.", flush=True)
     subprocess.run([sys.executable,"-I","-B",str(ROOT/"rankings"/"verify.py")],
                    cwd=ROOT/"rankings",check=True)
     if args.rankings_only:
@@ -207,7 +216,7 @@ def main():
     main_text()
     tables()
     subprocess.run([sys.executable,"-I","-B",str(ROOT/"ledger.py")],cwd=ROOT,check=True)
-    print("For cumulative compute including the new studies, see rankings/compute/summary.csv.",flush=True)
+    print("Cumulative GPU-hours across all releases: 2,452.37. See rankings/compute/summary.csv and followup/compute.csv.",flush=True)
     print("All analysis, table and compute checks passed.",flush=True)
 
 

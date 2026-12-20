@@ -4,25 +4,28 @@
 
 ## How Goals and Planners Shape World Model Rankings
 
-[Download the analysis ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.6.0-p1r1-20261217/world-model-rankings-v1.6.0.zip) · [Browse the results](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings) · [Trial records](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings/data) · [Methods](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings/METHODS.md) · [GPU ledger](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings/compute)
+[Download the analysis ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.7.0-p1r1-20261220/world-model-rankings-v1.7.0.zip) · [Study guide](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.7.0-p1r1-20261220/docs/p1r1/analysis-supplement) · [Trial records](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.7.0-p1r1-20261220/docs/p1r1/analysis-supplement/followup/data) · [Paired estimates](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.7.0-p1r1-20261220/docs/p1r1/analysis-supplement/followup/estimates.csv) · [Earlier comparisons](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.7.0-p1r1-20261220/docs/p1r1/analysis-supplement/rankings)
 
-Which world model would you choose for PushT? With standard cross-entropy planning (CEM), Le-WM led on demonstration goals and DINO-WM led on controller goals. The ranking reversed on two disjoint cohorts of 400 starts. With the same learned proposer and the same 9,000-candidate budget, DINO-WM led on both goal sets on the second cohort.
+Which world model should a planner use when its goals change? On PushT and Reacher, the answer depends in part on how the planner searches. We compare three search procedures at 9,000 evaluations per decision, changing the goal at each of 400 paired starts per task.
 
-[![PushT success gaps for DINO-WM minus Le-WM. The goal shift was 17.50 and 19.08 points with CEM. On the second cohort it was 3.67 with continued sampling and 5.25 with refinement.](docs/p1r1/figures/pusht-rankings.svg)](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings/results/paired-comparisons.csv)
+The PushT result below uses the visual DINO-WM checkpoint of Oberweger et al. Under the cross-entropy method (CEM), Le-WM led on demonstrations and DINO-WM led on controller goals in two cohorts. With shared diffusion proposals, DINO-WM led on both goal sets in the second cohort.
 
-The [study guide](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement/rankings) separates this result from a second question. For Le-WM alone, the ranking of continued sampling and refinement also reversed on the original starts. That planner reversal did **not** replicate. The guide covers the third model, Reacher, Cube, StackT and Antigoal, along with checkpoint, exposure and replay checks.
+[![PushT model gaps for visual DINO-WM minus Le-WM. The goal shift was 17.50 and 19.08 points with CEM. On the second cohort it was 3.67 with continued sampling and 5.25 with refinement.](docs/p1r1/figures/pusht-rankings.svg)](https://github.com/ckontz01/diffusion-world-model-planning-thesis/blob/v1.7.0-p1r1-20261220/docs/p1r1/analysis-supplement/rankings/results/paired-comparisons.csv)
+
+With the [DINO-WM checkpoint released by Zhou et al.](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.7.0-p1r1-20261220/docs/p1r1/analysis-supplement/followup#pusht), CEM favored DINO-WM on both goal sets. Removing just the pusher term from the plan score restored the reversal. The model still received the pusher's position and velocity.
+
+On [Reacher](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.7.0-p1r1-20261220/docs/p1r1/analysis-supplement/followup#reacher), changing the planner altered the goal shift by about ten percentage points. The winner on held-torque goals remained uncertain. In a separate [Le-WM planner comparison](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.7.0-p1r1-20261220/docs/p1r1/analysis-supplement/rankings), continued sampling and refinement traded places on the first PushT cohort. That planner reversal did not replicate.
 
 ### Reproduce the results
 
-Extract the [standalone ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.6.0-p1r1-20261217/world-model-rankings-v1.6.0.zip). From the folder containing `verify.py`, use a fresh Python 3.10 environment. The first command checks the counts with the standard library. The next two install NumPy and run the complete offline analysis on a CPU.
+Extract the [standalone ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.7.0-p1r1-20261220/world-model-rankings-v1.7.0.zip). From the folder containing `verify.py`, use a fresh 64-bit Python 3.10 virtual environment and run the following commands.
 
 ```sh
-python rankings/overview.py
 python -m pip install -r requirements.txt
 python verify.py
 ```
 
-The [versioned supplement](https://github.com/ckontz01/diffusion-world-model-planning-thesis/tree/v1.6.0-p1r1-20261217/docs/p1r1/analysis-supplement) lives on the [v1.6.0-p1r1-20261217 release](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/tag/v1.6.0-p1r1-20261217). It includes the earlier analyses and 68,328 additional evaluation episodes. For a Git checkout, use that tag and run the commands from `docs/p1r1/analysis-supplement`. The package reproduces results from recorded trials. Model weights and source datasets remain with their providers.
+The [versioned analysis](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/tag/v1.7.0-p1r1-20261220) recomputes estimates, intervals, replay statistics and compute totals on a CPU from recorded trials. To use a Git checkout, select `v1.7.0-p1r1-20261220` and run the commands from `docs/p1r1/analysis-supplement`. Simulator runs and training require separate code, datasets and weights.
 
 ### Thesis code and earlier studies
 
