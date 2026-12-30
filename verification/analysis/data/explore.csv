@@ -1,0 +1,13 @@
+task,subset,left,right,difference_pp,exploratory_low95,exploratory_high95
+pusht,all,rdx,shuffled,0.66667,-0.94444,2.27778
+pusht,all,rdx,plain,3.66667,1.5,5.83333
+pusht,all,shuffled,plain,3.0,0.83333,5.16667
+cube,all,rdx,shuffled,0.0,-1.55556,1.55556
+cube,all,rdx,plain,13.22222,9.88889,16.66667
+cube,all,shuffled,plain,13.22222,10.0,16.66667
+cube,initially_unmet,rdx,shuffled,0.0,-2.76134,2.76134
+cube,initially_unmet,rdx,plain,23.4714,17.94872,29.19132
+cube,initially_unmet,shuffled,plain,23.4714,18.14596,28.99408
+equal_active_tasks,all,rdx,shuffled,0.33333,-0.77778,1.47222
+equal_active_tasks,all,rdx,plain,8.44444,6.47222,10.47222
+equal_active_tasks,all,shuffled,plain,8.11111,6.13889,10.11111

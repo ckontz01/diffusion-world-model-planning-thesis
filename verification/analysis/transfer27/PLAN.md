@@ -1,0 +1,19 @@
+# Frozen tests of verifier inputs on previously evaluated PushT windows
+
+Private protocol, 27 December 2026. Written after seeing the earlier action-input and factorial comparisons and historical AnyGoal baselines, before collecting these follow-ups. This is a within-task check of command access in a verifier for frozen Le-WM, not a study of world-model rankings or new untouched tasks.
+
+## Shared conditions
+
+Freeze the twelve four-input PushT fits from ivfit-9000894 (seeds 6101, 6102, 6103) and their unchanged scoring code. Pair CEM alone and four penalties, with and without explicit planned commands, crossed with presence of a noisy copy of the proposed change. All see the current state. Common weight 0.25, pooled three-level score, 300 proposals x 30 rounds, 30 elites, 5 blocks of 5 primitive commands, at most 2 decisions. Same solver, renderer, observation and success rule as ivtest-9000903. No hyperparameter search. Success within 50 commands following execution is primary. Command 25 is descriptive. Keep initially matched and flagged cases. Cluster by source episode, preserving all three fits and paired conditions. Verify raw input, image and opening population identities across arms. Require complete records. Requeue only for technical failures with unchanged assignments. Do not select by performance.
+
+## 1. Repeat the input comparison on the prior intervention sample
+
+Use exactly the 300 paired F and M16 cases indexed 20300 to 20599, out/axdata-9000032/push/goals.json SHA256 0cc457ce6cf81454b3ddff35571aab0f157c916e0230a0c8d01050703fd660d3, original cohort b random streams. Check a technical replay against archived plain search. Rerun all five conditions (9000 trials) to check agreement explicitly, including the nominally equivalent earlier action-free denoiser. Repeated baselines are not extra independent evidence. The primary contrast is success with commands minus success without them among networks with the noisy copy (d_act minus d_free) on M16. Compare descriptively with the earlier Matched minus Refit contrast on identical cases, and with the same four-way design on the other PushT cohort. Separately report the gain without a copy and the difference in gains.
+
+## 2. Transfer to external PushT goals
+
+Use one already assigned 24-command window per episode from Antigoal and StackT from the historical E10 manifests. Sort each by SHA256 of the UTF8 string p2-transfer27-v1|DATASET|ID where DATASET is Antigoal or StackT and ID the decimal episode ID, breaking ties by original evaluation index. Select the first 300 per dataset and use ranks 301-302 for technical pilots only. Assign sequential indices from 50000 and 51000 with cohorts ag27a and ag27s. Use the same frozen checkpoints and new paired plain CEM (9000 test trials). The primary contrast is the equal-dataset mean of d_act minus d_free by 50. Report separate contrasts over plain CEM for every condition and dataset, gains without the copy, the interaction and a sensitivity excluding any previously flagged replay windows. These benchmarks have been used in earlier work. Transfer refers to these interventions only.
+
+## Inference
+
+Two-sided 97.5% paired percentile intervals for each of the two primary contrasts, Bonferroni family 0.05. Other intervals descriptive 95%. Use 50000 PCG64 bootstrap draws with seed 20261227, resample whole starts in increasing index order independently within each dataset, preserve both paired goals for replay. Draw in order replay, Antigoal, StackT, earlier factorial sample. Report percentage points, conditioning on these fits. No equivalence tests or new causal claims about imitation. Present all outcomes regardless of sign. The main contribution remains the controlled test of verifier inputs and the distinction between absent and incorrect commands.

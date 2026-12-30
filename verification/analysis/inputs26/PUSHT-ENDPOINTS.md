@@ -1,0 +1,4 @@
+# Additional ID-only exclusion before generating PushT goals
+26 December 2026. A second metadata check on the provisional manifest with digest ad97495e3d71c4b04a3425fe45a392aef02e23c3062d21b6339abd52f4f2f7e1 showed that even after removing exact start repeats, eight proposed starts were earlier replay targets and some of the recorded goal frames were previous replay sources or targets. No additional PushT experiment was run on this manifest.
+
+We use the more conservative exclusion of both endpoints. After the exclusions in PUSHT-AMENDMENT.md, remove any parent if either the one hashed start or its recorded goal 24 commands later is any source or target frame of the historical P3 replay. Keep the same offset and order for every other parent, and take the first 300 remaining episodes. This rule uses only assignment metadata. It cannot remove historical parent-level exposure. The strict original zero, the change in criteria, and P3 exposure are to be reported.

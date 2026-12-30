@@ -1,0 +1,39 @@
+{
+  "arm_names": [
+    "randomized",
+    "d_act_zero",
+    "d_act_perm",
+    "d_act_randomized",
+    "d_act_s025",
+    "d_act_s1",
+    "d_act_s4",
+    "d_free_s025",
+    "d_free_s1",
+    "d_free_s4"
+  ],
+  "degenerate_calls": 0,
+  "degenerate_goal_calls": 0,
+  "eligible_sha256": "882df11daa6214faeddf5752d8cecab9c2203d939b77dc82f82bf2f62f74ad47",
+  "level_draws": 8,
+  "levels": [
+    0.25,
+    1.0,
+    4.0
+  ],
+  "logical": 9000,
+  "paired": 900,
+  "parents": 300,
+  "plan_sha256": "e4608e40ee0bcea097f9db9ca6f3ef2aa62e66096da6784606d79043c4a2ede2",
+  "reassigned_rounds": 82860,
+  "reference_results": "9000694",
+  "reference_sha256": "e9f3e7230483489522cf4a9ee97cb6222717c3de3d1a5464dbca2b0ffaf0c4c6",
+  "reference_test": "9000693",
+  "reference_verification_sha256": "341cbce8b55fdb868c400909e4859a3557112892f807e355c44339a4f2c39a3b",
+  "sha256": {
+    "jobs.csv": "b118d906dcb9caf8ce59fbb4d5b37f0611aae8f8c8dc61741e27c30a83a0ce93",
+    "opening.csv": "156cb51ddece36fc8f0d04312a434326723129df6af9fe6dd9a818bd05cc31bd",
+    "permuted_reference.csv": "a2c319ac9d16b98a32683f1e90e1c6cc5ecf05d9a5a6a00e9730f6791712607e",
+    "trials.csv": "9d3b5824cc1a0be3031c3731ec1a00325959b05939466a0ea695223b57ae1a12"
+  },
+  "trials": 9000
+}

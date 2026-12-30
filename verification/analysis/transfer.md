@@ -1,0 +1,11 @@
+# DINO-WM development and transfer addendum · 24 December 2026
+
+This extension tests whether verifier behavior transfers to one other frozen visual model on the paired PushT goals. No training or comparison uses the 50 evaluation starts for tuning. Use the first 50 ordered B starts, paired across F and M16, one seed block (6101). Reuse both start identifiers and common planner draws across the six arms. This small transfer study is exploratory and shares evaluation starts with the Le-WM study.
+
+## Checks before scoring
+
+Use the original E1 pixel-only checkpoint and its train-fitted 7×7 pooled projection into 192 dimensions for the verifier heads only. The DINO predictor and native terminal patch MSE remain in the full patch space. Verify original cache, episode and action pairing, train/validation separation and native cost parity on 12 fixed validation banks. Record differences in rankings, top-30 overlap and displacement for the compressed features. A change in projected goal ranking is not a switch to a compressed planner. Retain the native score. If projection destroys variation, array alignments do not agree, or the native model changes, stop and diagnose before consuming the evaluation set. No improvement over CEM or minimum success rate is required. With partial fidelity describe the result only as a compressed-head comparison.
+
+## Comparisons
+
+Use plain CEM, an RMS penalty on raw commands, ACID reconstruction, deterministic Forward, RTC and historical x0 residual denoising with action contrast. Refit learned heads only on DINO train features. Each active penalty uses 0.07 after round-wise spread normalization, fixed before closed-loop tuning results. This shared operating point differs from the method-specific Le-WM tuning exercise. It does not estimate the best achievable performance of each method. CEM uses 300 candidates, 30 rounds, 30 elites, 5 blocks of 5 primitive commands and 50 commands at most, with replanning at 25. Check all six arms on one exposed development start for both goals. Record initial satisfaction and success by 25 and 50. Report all paired success differences relative to plain CEM by goal and averaged across goals, with start-resampled descriptive intervals and all zero or negative estimates retained. No full-size Wall study is implicit here.

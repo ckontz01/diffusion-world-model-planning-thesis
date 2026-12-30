@@ -1,0 +1,1177 @@
+study,goal,horizon,kind,contrast,seed,denominator,numerator,estimate
+replay,F,25,rate,plain,6101,300,227,75.66666666666667
+replay,F,25,rate,plain,6102,300,217,72.33333333333333
+replay,F,25,rate,plain,6103,300,229,76.33333333333333
+replay,F,25,rate,p_free,6101,300,231,77.0
+replay,F,25,rate,p_free,6102,300,227,75.66666666666667
+replay,F,25,rate,p_free,6103,300,242,80.66666666666667
+replay,F,25,rate,p_act,6101,300,237,79.0
+replay,F,25,rate,p_act,6102,300,240,80.0
+replay,F,25,rate,p_act,6103,300,238,79.33333333333333
+replay,F,25,rate,d_free,6101,300,225,75.0
+replay,F,25,rate,d_free,6102,300,234,78.0
+replay,F,25,rate,d_free,6103,300,233,77.66666666666667
+replay,F,25,rate,d_act,6101,300,225,75.0
+replay,F,25,rate,d_act,6102,300,231,77.0
+replay,F,25,rate,d_act,6103,300,234,78.0
+replay,F,25,pair,p_free - plain,6101,300,4,1.3333333333333333
+replay,F,25,pair,p_free - plain,6102,300,10,3.3333333333333335
+replay,F,25,pair,p_free - plain,6103,300,13,4.333333333333333
+replay,F,25,pair,p_act - plain,6101,300,10,3.3333333333333335
+replay,F,25,pair,p_act - plain,6102,300,23,7.666666666666667
+replay,F,25,pair,p_act - plain,6103,300,9,3.0
+replay,F,25,pair,d_free - plain,6101,300,-2,-0.6666666666666666
+replay,F,25,pair,d_free - plain,6102,300,17,5.666666666666667
+replay,F,25,pair,d_free - plain,6103,300,4,1.3333333333333333
+replay,F,25,pair,d_act - plain,6101,300,-2,-0.6666666666666666
+replay,F,25,pair,d_act - plain,6102,300,14,4.666666666666667
+replay,F,25,pair,d_act - plain,6103,300,5,1.6666666666666667
+replay,F,25,pair,p_act - p_free,6101,300,6,2.0
+replay,F,25,pair,p_act - p_free,6102,300,13,4.333333333333333
+replay,F,25,pair,p_act - p_free,6103,300,-4,-1.3333333333333333
+replay,F,25,pair,d_act - d_free,6101,300,0,0.0
+replay,F,25,pair,d_act - d_free,6102,300,-3,-1.0
+replay,F,25,pair,d_act - d_free,6103,300,1,0.3333333333333333
+replay,F,25,pair,d_act - p_act,6101,300,-12,-4.0
+replay,F,25,pair,d_act - p_act,6102,300,-9,-3.0
+replay,F,25,pair,d_act - p_act,6103,300,-4,-1.3333333333333333
+replay,F,25,pair,d_free - p_free,6101,300,-6,-2.0
+replay,F,25,pair,d_free - p_free,6102,300,7,2.3333333333333335
+replay,F,25,pair,d_free - p_free,6103,300,-9,-3.0
+replay,F,25,interaction,command_by_copy,6101,300,6,2.0
+replay,F,25,interaction,command_by_copy,6102,300,16,5.333333333333333
+replay,F,25,interaction,command_by_copy,6103,300,-5,-1.6666666666666667
+replay,F,50,rate,plain,6101,300,260,86.66666666666667
+replay,F,50,rate,plain,6102,300,254,84.66666666666667
+replay,F,50,rate,plain,6103,300,263,87.66666666666667
+replay,F,50,rate,p_free,6101,300,272,90.66666666666667
+replay,F,50,rate,p_free,6102,300,266,88.66666666666667
+replay,F,50,rate,p_free,6103,300,274,91.33333333333333
+replay,F,50,rate,p_act,6101,300,272,90.66666666666667
+replay,F,50,rate,p_act,6102,300,276,92.0
+replay,F,50,rate,p_act,6103,300,272,90.66666666666667
+replay,F,50,rate,d_free,6101,300,270,90.0
+replay,F,50,rate,d_free,6102,300,271,90.33333333333333
+replay,F,50,rate,d_free,6103,300,270,90.0
+replay,F,50,rate,d_act,6101,300,270,90.0
+replay,F,50,rate,d_act,6102,300,269,89.66666666666667
+replay,F,50,rate,d_act,6103,300,267,89.0
+replay,F,50,pair,p_free - plain,6101,300,12,4.0
+replay,F,50,pair,p_free - plain,6102,300,12,4.0
+replay,F,50,pair,p_free - plain,6103,300,11,3.6666666666666665
+replay,F,50,pair,p_act - plain,6101,300,12,4.0
+replay,F,50,pair,p_act - plain,6102,300,22,7.333333333333333
+replay,F,50,pair,p_act - plain,6103,300,9,3.0
+replay,F,50,pair,d_free - plain,6101,300,10,3.3333333333333335
+replay,F,50,pair,d_free - plain,6102,300,17,5.666666666666667
+replay,F,50,pair,d_free - plain,6103,300,7,2.3333333333333335
+replay,F,50,pair,d_act - plain,6101,300,10,3.3333333333333335
+replay,F,50,pair,d_act - plain,6102,300,15,5.0
+replay,F,50,pair,d_act - plain,6103,300,4,1.3333333333333333
+replay,F,50,pair,p_act - p_free,6101,300,0,0.0
+replay,F,50,pair,p_act - p_free,6102,300,10,3.3333333333333335
+replay,F,50,pair,p_act - p_free,6103,300,-2,-0.6666666666666666
+replay,F,50,pair,d_act - d_free,6101,300,0,0.0
+replay,F,50,pair,d_act - d_free,6102,300,-2,-0.6666666666666666
+replay,F,50,pair,d_act - d_free,6103,300,-3,-1.0
+replay,F,50,pair,d_act - p_act,6101,300,-2,-0.6666666666666666
+replay,F,50,pair,d_act - p_act,6102,300,-7,-2.3333333333333335
+replay,F,50,pair,d_act - p_act,6103,300,-5,-1.6666666666666667
+replay,F,50,pair,d_free - p_free,6101,300,-2,-0.6666666666666666
+replay,F,50,pair,d_free - p_free,6102,300,5,1.6666666666666667
+replay,F,50,pair,d_free - p_free,6103,300,-4,-1.3333333333333333
+replay,F,50,interaction,command_by_copy,6101,300,0,0.0
+replay,F,50,interaction,command_by_copy,6102,300,12,4.0
+replay,F,50,interaction,command_by_copy,6103,300,1,0.3333333333333333
+replay,M16,25,rate,plain,6101,300,177,59.0
+replay,M16,25,rate,plain,6102,300,184,61.333333333333336
+replay,M16,25,rate,plain,6103,300,184,61.333333333333336
+replay,M16,25,rate,p_free,6101,300,153,51.0
+replay,M16,25,rate,p_free,6102,300,166,55.333333333333336
+replay,M16,25,rate,p_free,6103,300,161,53.666666666666664
+replay,M16,25,rate,p_act,6101,300,174,58.0
+replay,M16,25,rate,p_act,6102,300,176,58.666666666666664
+replay,M16,25,rate,p_act,6103,300,184,61.333333333333336
+replay,M16,25,rate,d_free,6101,300,167,55.666666666666664
+replay,M16,25,rate,d_free,6102,300,179,59.666666666666664
+replay,M16,25,rate,d_free,6103,300,175,58.333333333333336
+replay,M16,25,rate,d_act,6101,300,183,61.0
+replay,M16,25,rate,d_act,6102,300,180,60.0
+replay,M16,25,rate,d_act,6103,300,175,58.333333333333336
+replay,M16,25,pair,p_free - plain,6101,300,-24,-8.0
+replay,M16,25,pair,p_free - plain,6102,300,-18,-6.0
+replay,M16,25,pair,p_free - plain,6103,300,-23,-7.666666666666667
+replay,M16,25,pair,p_act - plain,6101,300,-3,-1.0
+replay,M16,25,pair,p_act - plain,6102,300,-8,-2.6666666666666665
+replay,M16,25,pair,p_act - plain,6103,300,0,0.0
+replay,M16,25,pair,d_free - plain,6101,300,-10,-3.3333333333333335
+replay,M16,25,pair,d_free - plain,6102,300,-5,-1.6666666666666667
+replay,M16,25,pair,d_free - plain,6103,300,-9,-3.0
+replay,M16,25,pair,d_act - plain,6101,300,6,2.0
+replay,M16,25,pair,d_act - plain,6102,300,-4,-1.3333333333333333
+replay,M16,25,pair,d_act - plain,6103,300,-9,-3.0
+replay,M16,25,pair,p_act - p_free,6101,300,21,7.0
+replay,M16,25,pair,p_act - p_free,6102,300,10,3.3333333333333335
+replay,M16,25,pair,p_act - p_free,6103,300,23,7.666666666666667
+replay,M16,25,pair,d_act - d_free,6101,300,16,5.333333333333333
+replay,M16,25,pair,d_act - d_free,6102,300,1,0.3333333333333333
+replay,M16,25,pair,d_act - d_free,6103,300,0,0.0
+replay,M16,25,pair,d_act - p_act,6101,300,9,3.0
+replay,M16,25,pair,d_act - p_act,6102,300,4,1.3333333333333333
+replay,M16,25,pair,d_act - p_act,6103,300,-9,-3.0
+replay,M16,25,pair,d_free - p_free,6101,300,14,4.666666666666667
+replay,M16,25,pair,d_free - p_free,6102,300,13,4.333333333333333
+replay,M16,25,pair,d_free - p_free,6103,300,14,4.666666666666667
+replay,M16,25,interaction,command_by_copy,6101,300,5,1.6666666666666667
+replay,M16,25,interaction,command_by_copy,6102,300,9,3.0
+replay,M16,25,interaction,command_by_copy,6103,300,23,7.666666666666667
+replay,M16,50,rate,plain,6101,300,231,77.0
+replay,M16,50,rate,plain,6102,300,233,77.66666666666667
+replay,M16,50,rate,plain,6103,300,230,76.66666666666667
+replay,M16,50,rate,p_free,6101,300,209,69.66666666666667
+replay,M16,50,rate,p_free,6102,300,216,72.0
+replay,M16,50,rate,p_free,6103,300,212,70.66666666666667
+replay,M16,50,rate,p_act,6101,300,228,76.0
+replay,M16,50,rate,p_act,6102,300,231,77.0
+replay,M16,50,rate,p_act,6103,300,234,78.0
+replay,M16,50,rate,d_free,6101,300,220,73.33333333333333
+replay,M16,50,rate,d_free,6102,300,231,77.0
+replay,M16,50,rate,d_free,6103,300,225,75.0
+replay,M16,50,rate,d_act,6101,300,234,78.0
+replay,M16,50,rate,d_act,6102,300,234,78.0
+replay,M16,50,rate,d_act,6103,300,238,79.33333333333333
+replay,M16,50,pair,p_free - plain,6101,300,-22,-7.333333333333333
+replay,M16,50,pair,p_free - plain,6102,300,-17,-5.666666666666667
+replay,M16,50,pair,p_free - plain,6103,300,-18,-6.0
+replay,M16,50,pair,p_act - plain,6101,300,-3,-1.0
+replay,M16,50,pair,p_act - plain,6102,300,-2,-0.6666666666666666
+replay,M16,50,pair,p_act - plain,6103,300,4,1.3333333333333333
+replay,M16,50,pair,d_free - plain,6101,300,-11,-3.6666666666666665
+replay,M16,50,pair,d_free - plain,6102,300,-2,-0.6666666666666666
+replay,M16,50,pair,d_free - plain,6103,300,-5,-1.6666666666666667
+replay,M16,50,pair,d_act - plain,6101,300,3,1.0
+replay,M16,50,pair,d_act - plain,6102,300,1,0.3333333333333333
+replay,M16,50,pair,d_act - plain,6103,300,8,2.6666666666666665
+replay,M16,50,pair,p_act - p_free,6101,300,19,6.333333333333333
+replay,M16,50,pair,p_act - p_free,6102,300,15,5.0
+replay,M16,50,pair,p_act - p_free,6103,300,22,7.333333333333333
+replay,M16,50,pair,d_act - d_free,6101,300,14,4.666666666666667
+replay,M16,50,pair,d_act - d_free,6102,300,3,1.0
+replay,M16,50,pair,d_act - d_free,6103,300,13,4.333333333333333
+replay,M16,50,pair,d_act - p_act,6101,300,6,2.0
+replay,M16,50,pair,d_act - p_act,6102,300,3,1.0
+replay,M16,50,pair,d_act - p_act,6103,300,4,1.3333333333333333
+replay,M16,50,pair,d_free - p_free,6101,300,11,3.6666666666666665
+replay,M16,50,pair,d_free - p_free,6102,300,15,5.0
+replay,M16,50,pair,d_free - p_free,6103,300,13,4.333333333333333
+replay,M16,50,interaction,command_by_copy,6101,300,5,1.6666666666666667
+replay,M16,50,interaction,command_by_copy,6102,300,12,4.0
+replay,M16,50,interaction,command_by_copy,6103,300,9,3.0
+replay,mean,25,rate,plain,6101,600,404,67.33333333333333
+replay,mean,25,rate,plain,6102,600,401,66.83333333333333
+replay,mean,25,rate,plain,6103,600,413,68.83333333333333
+replay,mean,25,rate,p_free,6101,600,384,64.0
+replay,mean,25,rate,p_free,6102,600,393,65.5
+replay,mean,25,rate,p_free,6103,600,403,67.16666666666667
+replay,mean,25,rate,p_act,6101,600,411,68.5
+replay,mean,25,rate,p_act,6102,600,416,69.33333333333333
+replay,mean,25,rate,p_act,6103,600,422,70.33333333333333
+replay,mean,25,rate,d_free,6101,600,392,65.33333333333333
+replay,mean,25,rate,d_free,6102,600,413,68.83333333333333
+replay,mean,25,rate,d_free,6103,600,408,68.0
+replay,mean,25,rate,d_act,6101,600,408,68.0
+replay,mean,25,rate,d_act,6102,600,411,68.5
+replay,mean,25,rate,d_act,6103,600,409,68.16666666666667
+replay,mean,25,pair,p_free - plain,6101,600,-20,-3.3333333333333335
+replay,mean,25,pair,p_free - plain,6102,600,-8,-1.3333333333333333
+replay,mean,25,pair,p_free - plain,6103,600,-10,-1.6666666666666667
+replay,mean,25,pair,p_act - plain,6101,600,7,1.1666666666666667
+replay,mean,25,pair,p_act - plain,6102,600,15,2.5
+replay,mean,25,pair,p_act - plain,6103,600,9,1.5
+replay,mean,25,pair,d_free - plain,6101,600,-12,-2.0
+replay,mean,25,pair,d_free - plain,6102,600,12,2.0
+replay,mean,25,pair,d_free - plain,6103,600,-5,-0.8333333333333334
+replay,mean,25,pair,d_act - plain,6101,600,4,0.6666666666666666
+replay,mean,25,pair,d_act - plain,6102,600,10,1.6666666666666667
+replay,mean,25,pair,d_act - plain,6103,600,-4,-0.6666666666666666
+replay,mean,25,pair,p_act - p_free,6101,600,27,4.5
+replay,mean,25,pair,p_act - p_free,6102,600,23,3.8333333333333335
+replay,mean,25,pair,p_act - p_free,6103,600,19,3.1666666666666665
+replay,mean,25,pair,d_act - d_free,6101,600,16,2.6666666666666665
+replay,mean,25,pair,d_act - d_free,6102,600,-2,-0.3333333333333333
+replay,mean,25,pair,d_act - d_free,6103,600,1,0.16666666666666666
+replay,mean,25,pair,d_act - p_act,6101,600,-3,-0.5
+replay,mean,25,pair,d_act - p_act,6102,600,-5,-0.8333333333333334
+replay,mean,25,pair,d_act - p_act,6103,600,-13,-2.1666666666666665
+replay,mean,25,pair,d_free - p_free,6101,600,8,1.3333333333333333
+replay,mean,25,pair,d_free - p_free,6102,600,20,3.3333333333333335
+replay,mean,25,pair,d_free - p_free,6103,600,5,0.8333333333333334
+replay,mean,25,interaction,command_by_copy,6101,600,11,1.8333333333333333
+replay,mean,25,interaction,command_by_copy,6102,600,25,4.166666666666667
+replay,mean,25,interaction,command_by_copy,6103,600,18,3.0
+replay,mean,50,rate,plain,6101,600,491,81.83333333333333
+replay,mean,50,rate,plain,6102,600,487,81.16666666666667
+replay,mean,50,rate,plain,6103,600,493,82.16666666666667
+replay,mean,50,rate,p_free,6101,600,481,80.16666666666667
+replay,mean,50,rate,p_free,6102,600,482,80.33333333333333
+replay,mean,50,rate,p_free,6103,600,486,81.0
+replay,mean,50,rate,p_act,6101,600,500,83.33333333333333
+replay,mean,50,rate,p_act,6102,600,507,84.5
+replay,mean,50,rate,p_act,6103,600,506,84.33333333333333
+replay,mean,50,rate,d_free,6101,600,490,81.66666666666667
+replay,mean,50,rate,d_free,6102,600,502,83.66666666666667
+replay,mean,50,rate,d_free,6103,600,495,82.5
+replay,mean,50,rate,d_act,6101,600,504,84.0
+replay,mean,50,rate,d_act,6102,600,503,83.83333333333333
+replay,mean,50,rate,d_act,6103,600,505,84.16666666666667
+replay,mean,50,pair,p_free - plain,6101,600,-10,-1.6666666666666667
+replay,mean,50,pair,p_free - plain,6102,600,-5,-0.8333333333333334
+replay,mean,50,pair,p_free - plain,6103,600,-7,-1.1666666666666667
+replay,mean,50,pair,p_act - plain,6101,600,9,1.5
+replay,mean,50,pair,p_act - plain,6102,600,20,3.3333333333333335
+replay,mean,50,pair,p_act - plain,6103,600,13,2.1666666666666665
+replay,mean,50,pair,d_free - plain,6101,600,-1,-0.16666666666666666
+replay,mean,50,pair,d_free - plain,6102,600,15,2.5
+replay,mean,50,pair,d_free - plain,6103,600,2,0.3333333333333333
+replay,mean,50,pair,d_act - plain,6101,600,13,2.1666666666666665
+replay,mean,50,pair,d_act - plain,6102,600,16,2.6666666666666665
+replay,mean,50,pair,d_act - plain,6103,600,12,2.0
+replay,mean,50,pair,p_act - p_free,6101,600,19,3.1666666666666665
+replay,mean,50,pair,p_act - p_free,6102,600,25,4.166666666666667
+replay,mean,50,pair,p_act - p_free,6103,600,20,3.3333333333333335
+replay,mean,50,pair,d_act - d_free,6101,600,14,2.3333333333333335
+replay,mean,50,pair,d_act - d_free,6102,600,1,0.16666666666666666
+replay,mean,50,pair,d_act - d_free,6103,600,10,1.6666666666666667
+replay,mean,50,pair,d_act - p_act,6101,600,4,0.6666666666666666
+replay,mean,50,pair,d_act - p_act,6102,600,-4,-0.6666666666666666
+replay,mean,50,pair,d_act - p_act,6103,600,-1,-0.16666666666666666
+replay,mean,50,pair,d_free - p_free,6101,600,9,1.5
+replay,mean,50,pair,d_free - p_free,6102,600,20,3.3333333333333335
+replay,mean,50,pair,d_free - p_free,6103,600,9,1.5
+replay,mean,50,interaction,command_by_copy,6101,600,5,0.8333333333333334
+replay,mean,50,interaction,command_by_copy,6102,600,24,4.0
+replay,mean,50,interaction,command_by_copy,6103,600,10,1.6666666666666667
+replay,F - M16,25,rate,plain,6101,300,50,16.666666666666668
+replay,F - M16,25,rate,plain,6102,300,33,11.0
+replay,F - M16,25,rate,plain,6103,300,45,15.0
+replay,F - M16,25,rate,p_free,6101,300,78,26.0
+replay,F - M16,25,rate,p_free,6102,300,61,20.333333333333332
+replay,F - M16,25,rate,p_free,6103,300,81,27.0
+replay,F - M16,25,rate,p_act,6101,300,63,21.0
+replay,F - M16,25,rate,p_act,6102,300,64,21.333333333333332
+replay,F - M16,25,rate,p_act,6103,300,54,18.0
+replay,F - M16,25,rate,d_free,6101,300,58,19.333333333333332
+replay,F - M16,25,rate,d_free,6102,300,55,18.333333333333332
+replay,F - M16,25,rate,d_free,6103,300,58,19.333333333333332
+replay,F - M16,25,rate,d_act,6101,300,42,14.0
+replay,F - M16,25,rate,d_act,6102,300,51,17.0
+replay,F - M16,25,rate,d_act,6103,300,59,19.666666666666668
+replay,F - M16,25,pair,p_free - plain,6101,300,28,9.333333333333334
+replay,F - M16,25,pair,p_free - plain,6102,300,28,9.333333333333334
+replay,F - M16,25,pair,p_free - plain,6103,300,36,12.0
+replay,F - M16,25,pair,p_act - plain,6101,300,13,4.333333333333333
+replay,F - M16,25,pair,p_act - plain,6102,300,31,10.333333333333334
+replay,F - M16,25,pair,p_act - plain,6103,300,9,3.0
+replay,F - M16,25,pair,d_free - plain,6101,300,8,2.6666666666666665
+replay,F - M16,25,pair,d_free - plain,6102,300,22,7.333333333333333
+replay,F - M16,25,pair,d_free - plain,6103,300,13,4.333333333333333
+replay,F - M16,25,pair,d_act - plain,6101,300,-8,-2.6666666666666665
+replay,F - M16,25,pair,d_act - plain,6102,300,18,6.0
+replay,F - M16,25,pair,d_act - plain,6103,300,14,4.666666666666667
+replay,F - M16,25,pair,p_act - p_free,6101,300,-15,-5.0
+replay,F - M16,25,pair,p_act - p_free,6102,300,3,1.0
+replay,F - M16,25,pair,p_act - p_free,6103,300,-27,-9.0
+replay,F - M16,25,pair,d_act - d_free,6101,300,-16,-5.333333333333333
+replay,F - M16,25,pair,d_act - d_free,6102,300,-4,-1.3333333333333333
+replay,F - M16,25,pair,d_act - d_free,6103,300,1,0.3333333333333333
+replay,F - M16,25,pair,d_act - p_act,6101,300,-21,-7.0
+replay,F - M16,25,pair,d_act - p_act,6102,300,-13,-4.333333333333333
+replay,F - M16,25,pair,d_act - p_act,6103,300,5,1.6666666666666667
+replay,F - M16,25,pair,d_free - p_free,6101,300,-20,-6.666666666666667
+replay,F - M16,25,pair,d_free - p_free,6102,300,-6,-2.0
+replay,F - M16,25,pair,d_free - p_free,6103,300,-23,-7.666666666666667
+replay,F - M16,25,interaction,command_by_copy,6101,300,1,0.3333333333333333
+replay,F - M16,25,interaction,command_by_copy,6102,300,7,2.3333333333333335
+replay,F - M16,25,interaction,command_by_copy,6103,300,-28,-9.333333333333334
+replay,F - M16,50,rate,plain,6101,300,29,9.666666666666666
+replay,F - M16,50,rate,plain,6102,300,21,7.0
+replay,F - M16,50,rate,plain,6103,300,33,11.0
+replay,F - M16,50,rate,p_free,6101,300,63,21.0
+replay,F - M16,50,rate,p_free,6102,300,50,16.666666666666668
+replay,F - M16,50,rate,p_free,6103,300,62,20.666666666666668
+replay,F - M16,50,rate,p_act,6101,300,44,14.666666666666666
+replay,F - M16,50,rate,p_act,6102,300,45,15.0
+replay,F - M16,50,rate,p_act,6103,300,38,12.666666666666666
+replay,F - M16,50,rate,d_free,6101,300,50,16.666666666666668
+replay,F - M16,50,rate,d_free,6102,300,40,13.333333333333334
+replay,F - M16,50,rate,d_free,6103,300,45,15.0
+replay,F - M16,50,rate,d_act,6101,300,36,12.0
+replay,F - M16,50,rate,d_act,6102,300,35,11.666666666666666
+replay,F - M16,50,rate,d_act,6103,300,29,9.666666666666666
+replay,F - M16,50,pair,p_free - plain,6101,300,34,11.333333333333334
+replay,F - M16,50,pair,p_free - plain,6102,300,29,9.666666666666666
+replay,F - M16,50,pair,p_free - plain,6103,300,29,9.666666666666666
+replay,F - M16,50,pair,p_act - plain,6101,300,15,5.0
+replay,F - M16,50,pair,p_act - plain,6102,300,24,8.0
+replay,F - M16,50,pair,p_act - plain,6103,300,5,1.6666666666666667
+replay,F - M16,50,pair,d_free - plain,6101,300,21,7.0
+replay,F - M16,50,pair,d_free - plain,6102,300,19,6.333333333333333
+replay,F - M16,50,pair,d_free - plain,6103,300,12,4.0
+replay,F - M16,50,pair,d_act - plain,6101,300,7,2.3333333333333335
+replay,F - M16,50,pair,d_act - plain,6102,300,14,4.666666666666667
+replay,F - M16,50,pair,d_act - plain,6103,300,-4,-1.3333333333333333
+replay,F - M16,50,pair,p_act - p_free,6101,300,-19,-6.333333333333333
+replay,F - M16,50,pair,p_act - p_free,6102,300,-5,-1.6666666666666667
+replay,F - M16,50,pair,p_act - p_free,6103,300,-24,-8.0
+replay,F - M16,50,pair,d_act - d_free,6101,300,-14,-4.666666666666667
+replay,F - M16,50,pair,d_act - d_free,6102,300,-5,-1.6666666666666667
+replay,F - M16,50,pair,d_act - d_free,6103,300,-16,-5.333333333333333
+replay,F - M16,50,pair,d_act - p_act,6101,300,-8,-2.6666666666666665
+replay,F - M16,50,pair,d_act - p_act,6102,300,-10,-3.3333333333333335
+replay,F - M16,50,pair,d_act - p_act,6103,300,-9,-3.0
+replay,F - M16,50,pair,d_free - p_free,6101,300,-13,-4.333333333333333
+replay,F - M16,50,pair,d_free - p_free,6102,300,-10,-3.3333333333333335
+replay,F - M16,50,pair,d_free - p_free,6103,300,-17,-5.666666666666667
+replay,F - M16,50,interaction,command_by_copy,6101,300,-5,-1.6666666666666667
+replay,F - M16,50,interaction,command_by_copy,6102,300,0,0.0
+replay,F - M16,50,interaction,command_by_copy,6103,300,-8,-2.6666666666666665
+anygoal,Antigoal,25,rate,plain,6101,300,104,34.666666666666664
+anygoal,Antigoal,25,rate,plain,6102,300,98,32.666666666666664
+anygoal,Antigoal,25,rate,plain,6103,300,115,38.333333333333336
+anygoal,Antigoal,25,rate,p_free,6101,300,81,27.0
+anygoal,Antigoal,25,rate,p_free,6102,300,83,27.666666666666668
+anygoal,Antigoal,25,rate,p_free,6103,300,84,28.0
+anygoal,Antigoal,25,rate,p_act,6101,300,109,36.333333333333336
+anygoal,Antigoal,25,rate,p_act,6102,300,100,33.333333333333336
+anygoal,Antigoal,25,rate,p_act,6103,300,113,37.666666666666664
+anygoal,Antigoal,25,rate,d_free,6101,300,88,29.333333333333332
+anygoal,Antigoal,25,rate,d_free,6102,300,95,31.666666666666668
+anygoal,Antigoal,25,rate,d_free,6103,300,88,29.333333333333332
+anygoal,Antigoal,25,rate,d_act,6101,300,106,35.333333333333336
+anygoal,Antigoal,25,rate,d_act,6102,300,119,39.666666666666664
+anygoal,Antigoal,25,rate,d_act,6103,300,113,37.666666666666664
+anygoal,Antigoal,25,pair,p_free - plain,6101,300,-23,-7.666666666666667
+anygoal,Antigoal,25,pair,p_free - plain,6102,300,-15,-5.0
+anygoal,Antigoal,25,pair,p_free - plain,6103,300,-31,-10.333333333333334
+anygoal,Antigoal,25,pair,p_act - plain,6101,300,5,1.6666666666666667
+anygoal,Antigoal,25,pair,p_act - plain,6102,300,2,0.6666666666666666
+anygoal,Antigoal,25,pair,p_act - plain,6103,300,-2,-0.6666666666666666
+anygoal,Antigoal,25,pair,d_free - plain,6101,300,-16,-5.333333333333333
+anygoal,Antigoal,25,pair,d_free - plain,6102,300,-3,-1.0
+anygoal,Antigoal,25,pair,d_free - plain,6103,300,-27,-9.0
+anygoal,Antigoal,25,pair,d_act - plain,6101,300,2,0.6666666666666666
+anygoal,Antigoal,25,pair,d_act - plain,6102,300,21,7.0
+anygoal,Antigoal,25,pair,d_act - plain,6103,300,-2,-0.6666666666666666
+anygoal,Antigoal,25,pair,p_act - p_free,6101,300,28,9.333333333333334
+anygoal,Antigoal,25,pair,p_act - p_free,6102,300,17,5.666666666666667
+anygoal,Antigoal,25,pair,p_act - p_free,6103,300,29,9.666666666666666
+anygoal,Antigoal,25,pair,d_act - d_free,6101,300,18,6.0
+anygoal,Antigoal,25,pair,d_act - d_free,6102,300,24,8.0
+anygoal,Antigoal,25,pair,d_act - d_free,6103,300,25,8.333333333333334
+anygoal,Antigoal,25,pair,d_act - p_act,6101,300,-3,-1.0
+anygoal,Antigoal,25,pair,d_act - p_act,6102,300,19,6.333333333333333
+anygoal,Antigoal,25,pair,d_act - p_act,6103,300,0,0.0
+anygoal,Antigoal,25,pair,d_free - p_free,6101,300,7,2.3333333333333335
+anygoal,Antigoal,25,pair,d_free - p_free,6102,300,12,4.0
+anygoal,Antigoal,25,pair,d_free - p_free,6103,300,4,1.3333333333333333
+anygoal,Antigoal,25,interaction,command_by_copy,6101,300,10,3.3333333333333335
+anygoal,Antigoal,25,interaction,command_by_copy,6102,300,-7,-2.3333333333333335
+anygoal,Antigoal,25,interaction,command_by_copy,6103,300,4,1.3333333333333333
+anygoal,Antigoal,50,rate,plain,6101,300,166,55.333333333333336
+anygoal,Antigoal,50,rate,plain,6102,300,160,53.333333333333336
+anygoal,Antigoal,50,rate,plain,6103,300,162,54.0
+anygoal,Antigoal,50,rate,p_free,6101,300,142,47.333333333333336
+anygoal,Antigoal,50,rate,p_free,6102,300,127,42.333333333333336
+anygoal,Antigoal,50,rate,p_free,6103,300,140,46.666666666666664
+anygoal,Antigoal,50,rate,p_act,6101,300,178,59.333333333333336
+anygoal,Antigoal,50,rate,p_act,6102,300,159,53.0
+anygoal,Antigoal,50,rate,p_act,6103,300,173,57.666666666666664
+anygoal,Antigoal,50,rate,d_free,6101,300,145,48.333333333333336
+anygoal,Antigoal,50,rate,d_free,6102,300,150,50.0
+anygoal,Antigoal,50,rate,d_free,6103,300,132,44.0
+anygoal,Antigoal,50,rate,d_act,6101,300,166,55.333333333333336
+anygoal,Antigoal,50,rate,d_act,6102,300,172,57.333333333333336
+anygoal,Antigoal,50,rate,d_act,6103,300,164,54.666666666666664
+anygoal,Antigoal,50,pair,p_free - plain,6101,300,-24,-8.0
+anygoal,Antigoal,50,pair,p_free - plain,6102,300,-33,-11.0
+anygoal,Antigoal,50,pair,p_free - plain,6103,300,-22,-7.333333333333333
+anygoal,Antigoal,50,pair,p_act - plain,6101,300,12,4.0
+anygoal,Antigoal,50,pair,p_act - plain,6102,300,-1,-0.3333333333333333
+anygoal,Antigoal,50,pair,p_act - plain,6103,300,11,3.6666666666666665
+anygoal,Antigoal,50,pair,d_free - plain,6101,300,-21,-7.0
+anygoal,Antigoal,50,pair,d_free - plain,6102,300,-10,-3.3333333333333335
+anygoal,Antigoal,50,pair,d_free - plain,6103,300,-30,-10.0
+anygoal,Antigoal,50,pair,d_act - plain,6101,300,0,0.0
+anygoal,Antigoal,50,pair,d_act - plain,6102,300,12,4.0
+anygoal,Antigoal,50,pair,d_act - plain,6103,300,2,0.6666666666666666
+anygoal,Antigoal,50,pair,p_act - p_free,6101,300,36,12.0
+anygoal,Antigoal,50,pair,p_act - p_free,6102,300,32,10.666666666666666
+anygoal,Antigoal,50,pair,p_act - p_free,6103,300,33,11.0
+anygoal,Antigoal,50,pair,d_act - d_free,6101,300,21,7.0
+anygoal,Antigoal,50,pair,d_act - d_free,6102,300,22,7.333333333333333
+anygoal,Antigoal,50,pair,d_act - d_free,6103,300,32,10.666666666666666
+anygoal,Antigoal,50,pair,d_act - p_act,6101,300,-12,-4.0
+anygoal,Antigoal,50,pair,d_act - p_act,6102,300,13,4.333333333333333
+anygoal,Antigoal,50,pair,d_act - p_act,6103,300,-9,-3.0
+anygoal,Antigoal,50,pair,d_free - p_free,6101,300,3,1.0
+anygoal,Antigoal,50,pair,d_free - p_free,6102,300,23,7.666666666666667
+anygoal,Antigoal,50,pair,d_free - p_free,6103,300,-8,-2.6666666666666665
+anygoal,Antigoal,50,interaction,command_by_copy,6101,300,15,5.0
+anygoal,Antigoal,50,interaction,command_by_copy,6102,300,10,3.3333333333333335
+anygoal,Antigoal,50,interaction,command_by_copy,6103,300,1,0.3333333333333333
+anygoal,StackT,25,rate,plain,6101,300,78,26.0
+anygoal,StackT,25,rate,plain,6102,300,72,24.0
+anygoal,StackT,25,rate,plain,6103,300,81,27.0
+anygoal,StackT,25,rate,p_free,6101,300,58,19.333333333333332
+anygoal,StackT,25,rate,p_free,6102,300,61,20.333333333333332
+anygoal,StackT,25,rate,p_free,6103,300,57,19.0
+anygoal,StackT,25,rate,p_act,6101,300,56,18.666666666666668
+anygoal,StackT,25,rate,p_act,6102,300,66,22.0
+anygoal,StackT,25,rate,p_act,6103,300,69,23.0
+anygoal,StackT,25,rate,d_free,6101,300,63,21.0
+anygoal,StackT,25,rate,d_free,6102,300,56,18.666666666666668
+anygoal,StackT,25,rate,d_free,6103,300,65,21.666666666666668
+anygoal,StackT,25,rate,d_act,6101,300,61,20.333333333333332
+anygoal,StackT,25,rate,d_act,6102,300,64,21.333333333333332
+anygoal,StackT,25,rate,d_act,6103,300,70,23.333333333333332
+anygoal,StackT,25,pair,p_free - plain,6101,300,-20,-6.666666666666667
+anygoal,StackT,25,pair,p_free - plain,6102,300,-11,-3.6666666666666665
+anygoal,StackT,25,pair,p_free - plain,6103,300,-24,-8.0
+anygoal,StackT,25,pair,p_act - plain,6101,300,-22,-7.333333333333333
+anygoal,StackT,25,pair,p_act - plain,6102,300,-6,-2.0
+anygoal,StackT,25,pair,p_act - plain,6103,300,-12,-4.0
+anygoal,StackT,25,pair,d_free - plain,6101,300,-15,-5.0
+anygoal,StackT,25,pair,d_free - plain,6102,300,-16,-5.333333333333333
+anygoal,StackT,25,pair,d_free - plain,6103,300,-16,-5.333333333333333
+anygoal,StackT,25,pair,d_act - plain,6101,300,-17,-5.666666666666667
+anygoal,StackT,25,pair,d_act - plain,6102,300,-8,-2.6666666666666665
+anygoal,StackT,25,pair,d_act - plain,6103,300,-11,-3.6666666666666665
+anygoal,StackT,25,pair,p_act - p_free,6101,300,-2,-0.6666666666666666
+anygoal,StackT,25,pair,p_act - p_free,6102,300,5,1.6666666666666667
+anygoal,StackT,25,pair,p_act - p_free,6103,300,12,4.0
+anygoal,StackT,25,pair,d_act - d_free,6101,300,-2,-0.6666666666666666
+anygoal,StackT,25,pair,d_act - d_free,6102,300,8,2.6666666666666665
+anygoal,StackT,25,pair,d_act - d_free,6103,300,5,1.6666666666666667
+anygoal,StackT,25,pair,d_act - p_act,6101,300,5,1.6666666666666667
+anygoal,StackT,25,pair,d_act - p_act,6102,300,-2,-0.6666666666666666
+anygoal,StackT,25,pair,d_act - p_act,6103,300,1,0.3333333333333333
+anygoal,StackT,25,pair,d_free - p_free,6101,300,5,1.6666666666666667
+anygoal,StackT,25,pair,d_free - p_free,6102,300,-5,-1.6666666666666667
+anygoal,StackT,25,pair,d_free - p_free,6103,300,8,2.6666666666666665
+anygoal,StackT,25,interaction,command_by_copy,6101,300,0,0.0
+anygoal,StackT,25,interaction,command_by_copy,6102,300,-3,-1.0
+anygoal,StackT,25,interaction,command_by_copy,6103,300,7,2.3333333333333335
+anygoal,StackT,50,rate,plain,6101,300,148,49.333333333333336
+anygoal,StackT,50,rate,plain,6102,300,142,47.333333333333336
+anygoal,StackT,50,rate,plain,6103,300,154,51.333333333333336
+anygoal,StackT,50,rate,p_free,6101,300,122,40.666666666666664
+anygoal,StackT,50,rate,p_free,6102,300,125,41.666666666666664
+anygoal,StackT,50,rate,p_free,6103,300,118,39.333333333333336
+anygoal,StackT,50,rate,p_act,6101,300,130,43.333333333333336
+anygoal,StackT,50,rate,p_act,6102,300,129,43.0
+anygoal,StackT,50,rate,p_act,6103,300,142,47.333333333333336
+anygoal,StackT,50,rate,d_free,6101,300,138,46.0
+anygoal,StackT,50,rate,d_free,6102,300,126,42.0
+anygoal,StackT,50,rate,d_free,6103,300,134,44.666666666666664
+anygoal,StackT,50,rate,d_act,6101,300,134,44.666666666666664
+anygoal,StackT,50,rate,d_act,6102,300,138,46.0
+anygoal,StackT,50,rate,d_act,6103,300,140,46.666666666666664
+anygoal,StackT,50,pair,p_free - plain,6101,300,-26,-8.666666666666666
+anygoal,StackT,50,pair,p_free - plain,6102,300,-17,-5.666666666666667
+anygoal,StackT,50,pair,p_free - plain,6103,300,-36,-12.0
+anygoal,StackT,50,pair,p_act - plain,6101,300,-18,-6.0
+anygoal,StackT,50,pair,p_act - plain,6102,300,-13,-4.333333333333333
+anygoal,StackT,50,pair,p_act - plain,6103,300,-12,-4.0
+anygoal,StackT,50,pair,d_free - plain,6101,300,-10,-3.3333333333333335
+anygoal,StackT,50,pair,d_free - plain,6102,300,-16,-5.333333333333333
+anygoal,StackT,50,pair,d_free - plain,6103,300,-20,-6.666666666666667
+anygoal,StackT,50,pair,d_act - plain,6101,300,-14,-4.666666666666667
+anygoal,StackT,50,pair,d_act - plain,6102,300,-4,-1.3333333333333333
+anygoal,StackT,50,pair,d_act - plain,6103,300,-14,-4.666666666666667
+anygoal,StackT,50,pair,p_act - p_free,6101,300,8,2.6666666666666665
+anygoal,StackT,50,pair,p_act - p_free,6102,300,4,1.3333333333333333
+anygoal,StackT,50,pair,p_act - p_free,6103,300,24,8.0
+anygoal,StackT,50,pair,d_act - d_free,6101,300,-4,-1.3333333333333333
+anygoal,StackT,50,pair,d_act - d_free,6102,300,12,4.0
+anygoal,StackT,50,pair,d_act - d_free,6103,300,6,2.0
+anygoal,StackT,50,pair,d_act - p_act,6101,300,4,1.3333333333333333
+anygoal,StackT,50,pair,d_act - p_act,6102,300,9,3.0
+anygoal,StackT,50,pair,d_act - p_act,6103,300,-2,-0.6666666666666666
+anygoal,StackT,50,pair,d_free - p_free,6101,300,16,5.333333333333333
+anygoal,StackT,50,pair,d_free - p_free,6102,300,1,0.3333333333333333
+anygoal,StackT,50,pair,d_free - p_free,6103,300,16,5.333333333333333
+anygoal,StackT,50,interaction,command_by_copy,6101,300,12,4.0
+anygoal,StackT,50,interaction,command_by_copy,6102,300,-8,-2.6666666666666665
+anygoal,StackT,50,interaction,command_by_copy,6103,300,18,6.0
+anygoal,mean,25,rate,plain,6101,600,182,30.333333333333332
+anygoal,mean,25,rate,plain,6102,600,170,28.333333333333332
+anygoal,mean,25,rate,plain,6103,600,196,32.666666666666664
+anygoal,mean,25,rate,p_free,6101,600,139,23.166666666666668
+anygoal,mean,25,rate,p_free,6102,600,144,24.0
+anygoal,mean,25,rate,p_free,6103,600,141,23.5
+anygoal,mean,25,rate,p_act,6101,600,165,27.5
+anygoal,mean,25,rate,p_act,6102,600,166,27.666666666666668
+anygoal,mean,25,rate,p_act,6103,600,182,30.333333333333332
+anygoal,mean,25,rate,d_free,6101,600,151,25.166666666666668
+anygoal,mean,25,rate,d_free,6102,600,151,25.166666666666668
+anygoal,mean,25,rate,d_free,6103,600,153,25.5
+anygoal,mean,25,rate,d_act,6101,600,167,27.833333333333332
+anygoal,mean,25,rate,d_act,6102,600,183,30.5
+anygoal,mean,25,rate,d_act,6103,600,183,30.5
+anygoal,mean,25,pair,p_free - plain,6101,600,-43,-7.166666666666667
+anygoal,mean,25,pair,p_free - plain,6102,600,-26,-4.333333333333333
+anygoal,mean,25,pair,p_free - plain,6103,600,-55,-9.166666666666666
+anygoal,mean,25,pair,p_act - plain,6101,600,-17,-2.8333333333333335
+anygoal,mean,25,pair,p_act - plain,6102,600,-4,-0.6666666666666666
+anygoal,mean,25,pair,p_act - plain,6103,600,-14,-2.3333333333333335
+anygoal,mean,25,pair,d_free - plain,6101,600,-31,-5.166666666666667
+anygoal,mean,25,pair,d_free - plain,6102,600,-19,-3.1666666666666665
+anygoal,mean,25,pair,d_free - plain,6103,600,-43,-7.166666666666667
+anygoal,mean,25,pair,d_act - plain,6101,600,-15,-2.5
+anygoal,mean,25,pair,d_act - plain,6102,600,13,2.1666666666666665
+anygoal,mean,25,pair,d_act - plain,6103,600,-13,-2.1666666666666665
+anygoal,mean,25,pair,p_act - p_free,6101,600,26,4.333333333333333
+anygoal,mean,25,pair,p_act - p_free,6102,600,22,3.6666666666666665
+anygoal,mean,25,pair,p_act - p_free,6103,600,41,6.833333333333333
+anygoal,mean,25,pair,d_act - d_free,6101,600,16,2.6666666666666665
+anygoal,mean,25,pair,d_act - d_free,6102,600,32,5.333333333333333
+anygoal,mean,25,pair,d_act - d_free,6103,600,30,5.0
+anygoal,mean,25,pair,d_act - p_act,6101,600,2,0.3333333333333333
+anygoal,mean,25,pair,d_act - p_act,6102,600,17,2.8333333333333335
+anygoal,mean,25,pair,d_act - p_act,6103,600,1,0.16666666666666666
+anygoal,mean,25,pair,d_free - p_free,6101,600,12,2.0
+anygoal,mean,25,pair,d_free - p_free,6102,600,7,1.1666666666666667
+anygoal,mean,25,pair,d_free - p_free,6103,600,12,2.0
+anygoal,mean,25,interaction,command_by_copy,6101,600,10,1.6666666666666667
+anygoal,mean,25,interaction,command_by_copy,6102,600,-10,-1.6666666666666667
+anygoal,mean,25,interaction,command_by_copy,6103,600,11,1.8333333333333333
+anygoal,mean,50,rate,plain,6101,600,314,52.333333333333336
+anygoal,mean,50,rate,plain,6102,600,302,50.333333333333336
+anygoal,mean,50,rate,plain,6103,600,316,52.666666666666664
+anygoal,mean,50,rate,p_free,6101,600,264,44.0
+anygoal,mean,50,rate,p_free,6102,600,252,42.0
+anygoal,mean,50,rate,p_free,6103,600,258,43.0
+anygoal,mean,50,rate,p_act,6101,600,308,51.333333333333336
+anygoal,mean,50,rate,p_act,6102,600,288,48.0
+anygoal,mean,50,rate,p_act,6103,600,315,52.5
+anygoal,mean,50,rate,d_free,6101,600,283,47.166666666666664
+anygoal,mean,50,rate,d_free,6102,600,276,46.0
+anygoal,mean,50,rate,d_free,6103,600,266,44.333333333333336
+anygoal,mean,50,rate,d_act,6101,600,300,50.0
+anygoal,mean,50,rate,d_act,6102,600,310,51.666666666666664
+anygoal,mean,50,rate,d_act,6103,600,304,50.666666666666664
+anygoal,mean,50,pair,p_free - plain,6101,600,-50,-8.333333333333334
+anygoal,mean,50,pair,p_free - plain,6102,600,-50,-8.333333333333334
+anygoal,mean,50,pair,p_free - plain,6103,600,-58,-9.666666666666666
+anygoal,mean,50,pair,p_act - plain,6101,600,-6,-1.0
+anygoal,mean,50,pair,p_act - plain,6102,600,-14,-2.3333333333333335
+anygoal,mean,50,pair,p_act - plain,6103,600,-1,-0.16666666666666666
+anygoal,mean,50,pair,d_free - plain,6101,600,-31,-5.166666666666667
+anygoal,mean,50,pair,d_free - plain,6102,600,-26,-4.333333333333333
+anygoal,mean,50,pair,d_free - plain,6103,600,-50,-8.333333333333334
+anygoal,mean,50,pair,d_act - plain,6101,600,-14,-2.3333333333333335
+anygoal,mean,50,pair,d_act - plain,6102,600,8,1.3333333333333333
+anygoal,mean,50,pair,d_act - plain,6103,600,-12,-2.0
+anygoal,mean,50,pair,p_act - p_free,6101,600,44,7.333333333333333
+anygoal,mean,50,pair,p_act - p_free,6102,600,36,6.0
+anygoal,mean,50,pair,p_act - p_free,6103,600,57,9.5
+anygoal,mean,50,pair,d_act - d_free,6101,600,17,2.8333333333333335
+anygoal,mean,50,pair,d_act - d_free,6102,600,34,5.666666666666667
+anygoal,mean,50,pair,d_act - d_free,6103,600,38,6.333333333333333
+anygoal,mean,50,pair,d_act - p_act,6101,600,-8,-1.3333333333333333
+anygoal,mean,50,pair,d_act - p_act,6102,600,22,3.6666666666666665
+anygoal,mean,50,pair,d_act - p_act,6103,600,-11,-1.8333333333333333
+anygoal,mean,50,pair,d_free - p_free,6101,600,19,3.1666666666666665
+anygoal,mean,50,pair,d_free - p_free,6102,600,24,4.0
+anygoal,mean,50,pair,d_free - p_free,6103,600,8,1.3333333333333333
+anygoal,mean,50,interaction,command_by_copy,6101,600,27,4.5
+anygoal,mean,50,interaction,command_by_copy,6102,600,2,0.3333333333333333
+anygoal,mean,50,interaction,command_by_copy,6103,600,19,3.1666666666666665
+anygoal,Antigoal - StackT,25,rate,plain,6101,300,26,8.666666666666666
+anygoal,Antigoal - StackT,25,rate,plain,6102,300,26,8.666666666666666
+anygoal,Antigoal - StackT,25,rate,plain,6103,300,34,11.333333333333334
+anygoal,Antigoal - StackT,25,rate,p_free,6101,300,23,7.666666666666667
+anygoal,Antigoal - StackT,25,rate,p_free,6102,300,22,7.333333333333333
+anygoal,Antigoal - StackT,25,rate,p_free,6103,300,27,9.0
+anygoal,Antigoal - StackT,25,rate,p_act,6101,300,53,17.666666666666668
+anygoal,Antigoal - StackT,25,rate,p_act,6102,300,34,11.333333333333334
+anygoal,Antigoal - StackT,25,rate,p_act,6103,300,44,14.666666666666666
+anygoal,Antigoal - StackT,25,rate,d_free,6101,300,25,8.333333333333334
+anygoal,Antigoal - StackT,25,rate,d_free,6102,300,39,13.0
+anygoal,Antigoal - StackT,25,rate,d_free,6103,300,23,7.666666666666667
+anygoal,Antigoal - StackT,25,rate,d_act,6101,300,45,15.0
+anygoal,Antigoal - StackT,25,rate,d_act,6102,300,55,18.333333333333332
+anygoal,Antigoal - StackT,25,rate,d_act,6103,300,43,14.333333333333334
+anygoal,Antigoal - StackT,25,pair,p_free - plain,6101,300,-3,-1.0
+anygoal,Antigoal - StackT,25,pair,p_free - plain,6102,300,-4,-1.3333333333333333
+anygoal,Antigoal - StackT,25,pair,p_free - plain,6103,300,-7,-2.3333333333333335
+anygoal,Antigoal - StackT,25,pair,p_act - plain,6101,300,27,9.0
+anygoal,Antigoal - StackT,25,pair,p_act - plain,6102,300,8,2.6666666666666665
+anygoal,Antigoal - StackT,25,pair,p_act - plain,6103,300,10,3.3333333333333335
+anygoal,Antigoal - StackT,25,pair,d_free - plain,6101,300,-1,-0.3333333333333333
+anygoal,Antigoal - StackT,25,pair,d_free - plain,6102,300,13,4.333333333333333
+anygoal,Antigoal - StackT,25,pair,d_free - plain,6103,300,-11,-3.6666666666666665
+anygoal,Antigoal - StackT,25,pair,d_act - plain,6101,300,19,6.333333333333333
+anygoal,Antigoal - StackT,25,pair,d_act - plain,6102,300,29,9.666666666666666
+anygoal,Antigoal - StackT,25,pair,d_act - plain,6103,300,9,3.0
+anygoal,Antigoal - StackT,25,pair,p_act - p_free,6101,300,30,10.0
+anygoal,Antigoal - StackT,25,pair,p_act - p_free,6102,300,12,4.0
+anygoal,Antigoal - StackT,25,pair,p_act - p_free,6103,300,17,5.666666666666667
+anygoal,Antigoal - StackT,25,pair,d_act - d_free,6101,300,20,6.666666666666667
+anygoal,Antigoal - StackT,25,pair,d_act - d_free,6102,300,16,5.333333333333333
+anygoal,Antigoal - StackT,25,pair,d_act - d_free,6103,300,20,6.666666666666667
+anygoal,Antigoal - StackT,25,pair,d_act - p_act,6101,300,-8,-2.6666666666666665
+anygoal,Antigoal - StackT,25,pair,d_act - p_act,6102,300,21,7.0
+anygoal,Antigoal - StackT,25,pair,d_act - p_act,6103,300,-1,-0.3333333333333333
+anygoal,Antigoal - StackT,25,pair,d_free - p_free,6101,300,2,0.6666666666666666
+anygoal,Antigoal - StackT,25,pair,d_free - p_free,6102,300,17,5.666666666666667
+anygoal,Antigoal - StackT,25,pair,d_free - p_free,6103,300,-4,-1.3333333333333333
+anygoal,Antigoal - StackT,25,interaction,command_by_copy,6101,300,10,3.3333333333333335
+anygoal,Antigoal - StackT,25,interaction,command_by_copy,6102,300,-4,-1.3333333333333333
+anygoal,Antigoal - StackT,25,interaction,command_by_copy,6103,300,-3,-1.0
+anygoal,Antigoal - StackT,50,rate,plain,6101,300,18,6.0
+anygoal,Antigoal - StackT,50,rate,plain,6102,300,18,6.0
+anygoal,Antigoal - StackT,50,rate,plain,6103,300,8,2.6666666666666665
+anygoal,Antigoal - StackT,50,rate,p_free,6101,300,20,6.666666666666667
+anygoal,Antigoal - StackT,50,rate,p_free,6102,300,2,0.6666666666666666
+anygoal,Antigoal - StackT,50,rate,p_free,6103,300,22,7.333333333333333
+anygoal,Antigoal - StackT,50,rate,p_act,6101,300,48,16.0
+anygoal,Antigoal - StackT,50,rate,p_act,6102,300,30,10.0
+anygoal,Antigoal - StackT,50,rate,p_act,6103,300,31,10.333333333333334
+anygoal,Antigoal - StackT,50,rate,d_free,6101,300,7,2.3333333333333335
+anygoal,Antigoal - StackT,50,rate,d_free,6102,300,24,8.0
+anygoal,Antigoal - StackT,50,rate,d_free,6103,300,-2,-0.6666666666666666
+anygoal,Antigoal - StackT,50,rate,d_act,6101,300,32,10.666666666666666
+anygoal,Antigoal - StackT,50,rate,d_act,6102,300,34,11.333333333333334
+anygoal,Antigoal - StackT,50,rate,d_act,6103,300,24,8.0
+anygoal,Antigoal - StackT,50,pair,p_free - plain,6101,300,2,0.6666666666666666
+anygoal,Antigoal - StackT,50,pair,p_free - plain,6102,300,-16,-5.333333333333333
+anygoal,Antigoal - StackT,50,pair,p_free - plain,6103,300,14,4.666666666666667
+anygoal,Antigoal - StackT,50,pair,p_act - plain,6101,300,30,10.0
+anygoal,Antigoal - StackT,50,pair,p_act - plain,6102,300,12,4.0
+anygoal,Antigoal - StackT,50,pair,p_act - plain,6103,300,23,7.666666666666667
+anygoal,Antigoal - StackT,50,pair,d_free - plain,6101,300,-11,-3.6666666666666665
+anygoal,Antigoal - StackT,50,pair,d_free - plain,6102,300,6,2.0
+anygoal,Antigoal - StackT,50,pair,d_free - plain,6103,300,-10,-3.3333333333333335
+anygoal,Antigoal - StackT,50,pair,d_act - plain,6101,300,14,4.666666666666667
+anygoal,Antigoal - StackT,50,pair,d_act - plain,6102,300,16,5.333333333333333
+anygoal,Antigoal - StackT,50,pair,d_act - plain,6103,300,16,5.333333333333333
+anygoal,Antigoal - StackT,50,pair,p_act - p_free,6101,300,28,9.333333333333334
+anygoal,Antigoal - StackT,50,pair,p_act - p_free,6102,300,28,9.333333333333334
+anygoal,Antigoal - StackT,50,pair,p_act - p_free,6103,300,9,3.0
+anygoal,Antigoal - StackT,50,pair,d_act - d_free,6101,300,25,8.333333333333334
+anygoal,Antigoal - StackT,50,pair,d_act - d_free,6102,300,10,3.3333333333333335
+anygoal,Antigoal - StackT,50,pair,d_act - d_free,6103,300,26,8.666666666666666
+anygoal,Antigoal - StackT,50,pair,d_act - p_act,6101,300,-16,-5.333333333333333
+anygoal,Antigoal - StackT,50,pair,d_act - p_act,6102,300,4,1.3333333333333333
+anygoal,Antigoal - StackT,50,pair,d_act - p_act,6103,300,-7,-2.3333333333333335
+anygoal,Antigoal - StackT,50,pair,d_free - p_free,6101,300,-13,-4.333333333333333
+anygoal,Antigoal - StackT,50,pair,d_free - p_free,6102,300,22,7.333333333333333
+anygoal,Antigoal - StackT,50,pair,d_free - p_free,6103,300,-24,-8.0
+anygoal,Antigoal - StackT,50,interaction,command_by_copy,6101,300,3,1.0
+anygoal,Antigoal - StackT,50,interaction,command_by_copy,6102,300,18,6.0
+anygoal,Antigoal - StackT,50,interaction,command_by_copy,6103,300,-17,-5.666666666666667
+p3,F,25,rate,plain,6101,300,215,71.66666666666667
+p3,F,25,rate,plain,6102,300,207,69.0
+p3,F,25,rate,plain,6103,300,211,70.33333333333333
+p3,F,25,rate,p_free,6101,300,222,74.0
+p3,F,25,rate,p_free,6102,300,218,72.66666666666667
+p3,F,25,rate,p_free,6103,300,226,75.33333333333333
+p3,F,25,rate,p_act,6101,300,227,75.66666666666667
+p3,F,25,rate,p_act,6102,300,222,74.0
+p3,F,25,rate,p_act,6103,300,223,74.33333333333333
+p3,F,25,rate,d_free,6101,300,229,76.33333333333333
+p3,F,25,rate,d_free,6102,300,227,75.66666666666667
+p3,F,25,rate,d_free,6103,300,229,76.33333333333333
+p3,F,25,rate,d_act,6101,300,223,74.33333333333333
+p3,F,25,rate,d_act,6102,300,225,75.0
+p3,F,25,rate,d_act,6103,300,222,74.0
+p3,F,25,pair,p_free - plain,6101,300,7,2.3333333333333335
+p3,F,25,pair,p_free - plain,6102,300,11,3.6666666666666665
+p3,F,25,pair,p_free - plain,6103,300,15,5.0
+p3,F,25,pair,p_act - plain,6101,300,12,4.0
+p3,F,25,pair,p_act - plain,6102,300,15,5.0
+p3,F,25,pair,p_act - plain,6103,300,12,4.0
+p3,F,25,pair,d_free - plain,6101,300,14,4.666666666666667
+p3,F,25,pair,d_free - plain,6102,300,20,6.666666666666667
+p3,F,25,pair,d_free - plain,6103,300,18,6.0
+p3,F,25,pair,d_act - plain,6101,300,8,2.6666666666666665
+p3,F,25,pair,d_act - plain,6102,300,18,6.0
+p3,F,25,pair,d_act - plain,6103,300,11,3.6666666666666665
+p3,F,25,pair,p_act - p_free,6101,300,5,1.6666666666666667
+p3,F,25,pair,p_act - p_free,6102,300,4,1.3333333333333333
+p3,F,25,pair,p_act - p_free,6103,300,-3,-1.0
+p3,F,25,pair,d_act - d_free,6101,300,-6,-2.0
+p3,F,25,pair,d_act - d_free,6102,300,-2,-0.6666666666666666
+p3,F,25,pair,d_act - d_free,6103,300,-7,-2.3333333333333335
+p3,F,25,pair,d_act - p_act,6101,300,-4,-1.3333333333333333
+p3,F,25,pair,d_act - p_act,6102,300,3,1.0
+p3,F,25,pair,d_act - p_act,6103,300,-1,-0.3333333333333333
+p3,F,25,pair,d_free - p_free,6101,300,7,2.3333333333333335
+p3,F,25,pair,d_free - p_free,6102,300,9,3.0
+p3,F,25,pair,d_free - p_free,6103,300,3,1.0
+p3,F,25,interaction,command_by_copy,6101,300,11,3.6666666666666665
+p3,F,25,interaction,command_by_copy,6102,300,6,2.0
+p3,F,25,interaction,command_by_copy,6103,300,4,1.3333333333333333
+p3,F,50,rate,plain,6101,300,259,86.33333333333333
+p3,F,50,rate,plain,6102,300,254,84.66666666666667
+p3,F,50,rate,plain,6103,300,260,86.66666666666667
+p3,F,50,rate,p_free,6101,300,274,91.33333333333333
+p3,F,50,rate,p_free,6102,300,270,90.0
+p3,F,50,rate,p_free,6103,300,271,90.33333333333333
+p3,F,50,rate,p_act,6101,300,273,91.0
+p3,F,50,rate,p_act,6102,300,273,91.0
+p3,F,50,rate,p_act,6103,300,273,91.0
+p3,F,50,rate,d_free,6101,300,275,91.66666666666667
+p3,F,50,rate,d_free,6102,300,271,90.33333333333333
+p3,F,50,rate,d_free,6103,300,275,91.66666666666667
+p3,F,50,rate,d_act,6101,300,265,88.33333333333333
+p3,F,50,rate,d_act,6102,300,273,91.0
+p3,F,50,rate,d_act,6103,300,276,92.0
+p3,F,50,pair,p_free - plain,6101,300,15,5.0
+p3,F,50,pair,p_free - plain,6102,300,16,5.333333333333333
+p3,F,50,pair,p_free - plain,6103,300,11,3.6666666666666665
+p3,F,50,pair,p_act - plain,6101,300,14,4.666666666666667
+p3,F,50,pair,p_act - plain,6102,300,19,6.333333333333333
+p3,F,50,pair,p_act - plain,6103,300,13,4.333333333333333
+p3,F,50,pair,d_free - plain,6101,300,16,5.333333333333333
+p3,F,50,pair,d_free - plain,6102,300,17,5.666666666666667
+p3,F,50,pair,d_free - plain,6103,300,15,5.0
+p3,F,50,pair,d_act - plain,6101,300,6,2.0
+p3,F,50,pair,d_act - plain,6102,300,19,6.333333333333333
+p3,F,50,pair,d_act - plain,6103,300,16,5.333333333333333
+p3,F,50,pair,p_act - p_free,6101,300,-1,-0.3333333333333333
+p3,F,50,pair,p_act - p_free,6102,300,3,1.0
+p3,F,50,pair,p_act - p_free,6103,300,2,0.6666666666666666
+p3,F,50,pair,d_act - d_free,6101,300,-10,-3.3333333333333335
+p3,F,50,pair,d_act - d_free,6102,300,2,0.6666666666666666
+p3,F,50,pair,d_act - d_free,6103,300,1,0.3333333333333333
+p3,F,50,pair,d_act - p_act,6101,300,-8,-2.6666666666666665
+p3,F,50,pair,d_act - p_act,6102,300,0,0.0
+p3,F,50,pair,d_act - p_act,6103,300,3,1.0
+p3,F,50,pair,d_free - p_free,6101,300,1,0.3333333333333333
+p3,F,50,pair,d_free - p_free,6102,300,1,0.3333333333333333
+p3,F,50,pair,d_free - p_free,6103,300,4,1.3333333333333333
+p3,F,50,interaction,command_by_copy,6101,300,9,3.0
+p3,F,50,interaction,command_by_copy,6102,300,1,0.3333333333333333
+p3,F,50,interaction,command_by_copy,6103,300,1,0.3333333333333333
+p3,M16,25,rate,plain,6101,300,175,58.333333333333336
+p3,M16,25,rate,plain,6102,300,173,57.666666666666664
+p3,M16,25,rate,plain,6103,300,172,57.333333333333336
+p3,M16,25,rate,p_free,6101,300,143,47.666666666666664
+p3,M16,25,rate,p_free,6102,300,142,47.333333333333336
+p3,M16,25,rate,p_free,6103,300,149,49.666666666666664
+p3,M16,25,rate,p_act,6101,300,173,57.666666666666664
+p3,M16,25,rate,p_act,6102,300,183,61.0
+p3,M16,25,rate,p_act,6103,300,173,57.666666666666664
+p3,M16,25,rate,d_free,6101,300,167,55.666666666666664
+p3,M16,25,rate,d_free,6102,300,170,56.666666666666664
+p3,M16,25,rate,d_free,6103,300,162,54.0
+p3,M16,25,rate,d_act,6101,300,182,60.666666666666664
+p3,M16,25,rate,d_act,6102,300,172,57.333333333333336
+p3,M16,25,rate,d_act,6103,300,179,59.666666666666664
+p3,M16,25,pair,p_free - plain,6101,300,-32,-10.666666666666666
+p3,M16,25,pair,p_free - plain,6102,300,-31,-10.333333333333334
+p3,M16,25,pair,p_free - plain,6103,300,-23,-7.666666666666667
+p3,M16,25,pair,p_act - plain,6101,300,-2,-0.6666666666666666
+p3,M16,25,pair,p_act - plain,6102,300,10,3.3333333333333335
+p3,M16,25,pair,p_act - plain,6103,300,1,0.3333333333333333
+p3,M16,25,pair,d_free - plain,6101,300,-8,-2.6666666666666665
+p3,M16,25,pair,d_free - plain,6102,300,-3,-1.0
+p3,M16,25,pair,d_free - plain,6103,300,-10,-3.3333333333333335
+p3,M16,25,pair,d_act - plain,6101,300,7,2.3333333333333335
+p3,M16,25,pair,d_act - plain,6102,300,-1,-0.3333333333333333
+p3,M16,25,pair,d_act - plain,6103,300,7,2.3333333333333335
+p3,M16,25,pair,p_act - p_free,6101,300,30,10.0
+p3,M16,25,pair,p_act - p_free,6102,300,41,13.666666666666666
+p3,M16,25,pair,p_act - p_free,6103,300,24,8.0
+p3,M16,25,pair,d_act - d_free,6101,300,15,5.0
+p3,M16,25,pair,d_act - d_free,6102,300,2,0.6666666666666666
+p3,M16,25,pair,d_act - d_free,6103,300,17,5.666666666666667
+p3,M16,25,pair,d_act - p_act,6101,300,9,3.0
+p3,M16,25,pair,d_act - p_act,6102,300,-11,-3.6666666666666665
+p3,M16,25,pair,d_act - p_act,6103,300,6,2.0
+p3,M16,25,pair,d_free - p_free,6101,300,24,8.0
+p3,M16,25,pair,d_free - p_free,6102,300,28,9.333333333333334
+p3,M16,25,pair,d_free - p_free,6103,300,13,4.333333333333333
+p3,M16,25,interaction,command_by_copy,6101,300,15,5.0
+p3,M16,25,interaction,command_by_copy,6102,300,39,13.0
+p3,M16,25,interaction,command_by_copy,6103,300,7,2.3333333333333335
+p3,M16,50,rate,plain,6101,300,234,78.0
+p3,M16,50,rate,plain,6102,300,222,74.0
+p3,M16,50,rate,plain,6103,300,222,74.0
+p3,M16,50,rate,p_free,6101,300,210,70.0
+p3,M16,50,rate,p_free,6102,300,201,67.0
+p3,M16,50,rate,p_free,6103,300,209,69.66666666666667
+p3,M16,50,rate,p_act,6101,300,238,79.33333333333333
+p3,M16,50,rate,p_act,6102,300,242,80.66666666666667
+p3,M16,50,rate,p_act,6103,300,231,77.0
+p3,M16,50,rate,d_free,6101,300,214,71.33333333333333
+p3,M16,50,rate,d_free,6102,300,213,71.0
+p3,M16,50,rate,d_free,6103,300,220,73.33333333333333
+p3,M16,50,rate,d_act,6101,300,241,80.33333333333333
+p3,M16,50,rate,d_act,6102,300,237,79.0
+p3,M16,50,rate,d_act,6103,300,242,80.66666666666667
+p3,M16,50,pair,p_free - plain,6101,300,-24,-8.0
+p3,M16,50,pair,p_free - plain,6102,300,-21,-7.0
+p3,M16,50,pair,p_free - plain,6103,300,-13,-4.333333333333333
+p3,M16,50,pair,p_act - plain,6101,300,4,1.3333333333333333
+p3,M16,50,pair,p_act - plain,6102,300,20,6.666666666666667
+p3,M16,50,pair,p_act - plain,6103,300,9,3.0
+p3,M16,50,pair,d_free - plain,6101,300,-20,-6.666666666666667
+p3,M16,50,pair,d_free - plain,6102,300,-9,-3.0
+p3,M16,50,pair,d_free - plain,6103,300,-2,-0.6666666666666666
+p3,M16,50,pair,d_act - plain,6101,300,7,2.3333333333333335
+p3,M16,50,pair,d_act - plain,6102,300,15,5.0
+p3,M16,50,pair,d_act - plain,6103,300,20,6.666666666666667
+p3,M16,50,pair,p_act - p_free,6101,300,28,9.333333333333334
+p3,M16,50,pair,p_act - p_free,6102,300,41,13.666666666666666
+p3,M16,50,pair,p_act - p_free,6103,300,22,7.333333333333333
+p3,M16,50,pair,d_act - d_free,6101,300,27,9.0
+p3,M16,50,pair,d_act - d_free,6102,300,24,8.0
+p3,M16,50,pair,d_act - d_free,6103,300,22,7.333333333333333
+p3,M16,50,pair,d_act - p_act,6101,300,3,1.0
+p3,M16,50,pair,d_act - p_act,6102,300,-5,-1.6666666666666667
+p3,M16,50,pair,d_act - p_act,6103,300,11,3.6666666666666665
+p3,M16,50,pair,d_free - p_free,6101,300,4,1.3333333333333333
+p3,M16,50,pair,d_free - p_free,6102,300,12,4.0
+p3,M16,50,pair,d_free - p_free,6103,300,11,3.6666666666666665
+p3,M16,50,interaction,command_by_copy,6101,300,1,0.3333333333333333
+p3,M16,50,interaction,command_by_copy,6102,300,17,5.666666666666667
+p3,M16,50,interaction,command_by_copy,6103,300,0,0.0
+p3,mean,25,rate,plain,6101,600,390,65.0
+p3,mean,25,rate,plain,6102,600,380,63.333333333333336
+p3,mean,25,rate,plain,6103,600,383,63.833333333333336
+p3,mean,25,rate,p_free,6101,600,365,60.833333333333336
+p3,mean,25,rate,p_free,6102,600,360,60.0
+p3,mean,25,rate,p_free,6103,600,375,62.5
+p3,mean,25,rate,p_act,6101,600,400,66.66666666666667
+p3,mean,25,rate,p_act,6102,600,405,67.5
+p3,mean,25,rate,p_act,6103,600,396,66.0
+p3,mean,25,rate,d_free,6101,600,396,66.0
+p3,mean,25,rate,d_free,6102,600,397,66.16666666666667
+p3,mean,25,rate,d_free,6103,600,391,65.16666666666667
+p3,mean,25,rate,d_act,6101,600,405,67.5
+p3,mean,25,rate,d_act,6102,600,397,66.16666666666667
+p3,mean,25,rate,d_act,6103,600,401,66.83333333333333
+p3,mean,25,pair,p_free - plain,6101,600,-25,-4.166666666666667
+p3,mean,25,pair,p_free - plain,6102,600,-20,-3.3333333333333335
+p3,mean,25,pair,p_free - plain,6103,600,-8,-1.3333333333333333
+p3,mean,25,pair,p_act - plain,6101,600,10,1.6666666666666667
+p3,mean,25,pair,p_act - plain,6102,600,25,4.166666666666667
+p3,mean,25,pair,p_act - plain,6103,600,13,2.1666666666666665
+p3,mean,25,pair,d_free - plain,6101,600,6,1.0
+p3,mean,25,pair,d_free - plain,6102,600,17,2.8333333333333335
+p3,mean,25,pair,d_free - plain,6103,600,8,1.3333333333333333
+p3,mean,25,pair,d_act - plain,6101,600,15,2.5
+p3,mean,25,pair,d_act - plain,6102,600,17,2.8333333333333335
+p3,mean,25,pair,d_act - plain,6103,600,18,3.0
+p3,mean,25,pair,p_act - p_free,6101,600,35,5.833333333333333
+p3,mean,25,pair,p_act - p_free,6102,600,45,7.5
+p3,mean,25,pair,p_act - p_free,6103,600,21,3.5
+p3,mean,25,pair,d_act - d_free,6101,600,9,1.5
+p3,mean,25,pair,d_act - d_free,6102,600,0,0.0
+p3,mean,25,pair,d_act - d_free,6103,600,10,1.6666666666666667
+p3,mean,25,pair,d_act - p_act,6101,600,5,0.8333333333333334
+p3,mean,25,pair,d_act - p_act,6102,600,-8,-1.3333333333333333
+p3,mean,25,pair,d_act - p_act,6103,600,5,0.8333333333333334
+p3,mean,25,pair,d_free - p_free,6101,600,31,5.166666666666667
+p3,mean,25,pair,d_free - p_free,6102,600,37,6.166666666666667
+p3,mean,25,pair,d_free - p_free,6103,600,16,2.6666666666666665
+p3,mean,25,interaction,command_by_copy,6101,600,26,4.333333333333333
+p3,mean,25,interaction,command_by_copy,6102,600,45,7.5
+p3,mean,25,interaction,command_by_copy,6103,600,11,1.8333333333333333
+p3,mean,50,rate,plain,6101,600,493,82.16666666666667
+p3,mean,50,rate,plain,6102,600,476,79.33333333333333
+p3,mean,50,rate,plain,6103,600,482,80.33333333333333
+p3,mean,50,rate,p_free,6101,600,484,80.66666666666667
+p3,mean,50,rate,p_free,6102,600,471,78.5
+p3,mean,50,rate,p_free,6103,600,480,80.0
+p3,mean,50,rate,p_act,6101,600,511,85.16666666666667
+p3,mean,50,rate,p_act,6102,600,515,85.83333333333333
+p3,mean,50,rate,p_act,6103,600,504,84.0
+p3,mean,50,rate,d_free,6101,600,489,81.5
+p3,mean,50,rate,d_free,6102,600,484,80.66666666666667
+p3,mean,50,rate,d_free,6103,600,495,82.5
+p3,mean,50,rate,d_act,6101,600,506,84.33333333333333
+p3,mean,50,rate,d_act,6102,600,510,85.0
+p3,mean,50,rate,d_act,6103,600,518,86.33333333333333
+p3,mean,50,pair,p_free - plain,6101,600,-9,-1.5
+p3,mean,50,pair,p_free - plain,6102,600,-5,-0.8333333333333334
+p3,mean,50,pair,p_free - plain,6103,600,-2,-0.3333333333333333
+p3,mean,50,pair,p_act - plain,6101,600,18,3.0
+p3,mean,50,pair,p_act - plain,6102,600,39,6.5
+p3,mean,50,pair,p_act - plain,6103,600,22,3.6666666666666665
+p3,mean,50,pair,d_free - plain,6101,600,-4,-0.6666666666666666
+p3,mean,50,pair,d_free - plain,6102,600,8,1.3333333333333333
+p3,mean,50,pair,d_free - plain,6103,600,13,2.1666666666666665
+p3,mean,50,pair,d_act - plain,6101,600,13,2.1666666666666665
+p3,mean,50,pair,d_act - plain,6102,600,34,5.666666666666667
+p3,mean,50,pair,d_act - plain,6103,600,36,6.0
+p3,mean,50,pair,p_act - p_free,6101,600,27,4.5
+p3,mean,50,pair,p_act - p_free,6102,600,44,7.333333333333333
+p3,mean,50,pair,p_act - p_free,6103,600,24,4.0
+p3,mean,50,pair,d_act - d_free,6101,600,17,2.8333333333333335
+p3,mean,50,pair,d_act - d_free,6102,600,26,4.333333333333333
+p3,mean,50,pair,d_act - d_free,6103,600,23,3.8333333333333335
+p3,mean,50,pair,d_act - p_act,6101,600,-5,-0.8333333333333334
+p3,mean,50,pair,d_act - p_act,6102,600,-5,-0.8333333333333334
+p3,mean,50,pair,d_act - p_act,6103,600,14,2.3333333333333335
+p3,mean,50,pair,d_free - p_free,6101,600,5,0.8333333333333334
+p3,mean,50,pair,d_free - p_free,6102,600,13,2.1666666666666665
+p3,mean,50,pair,d_free - p_free,6103,600,15,2.5
+p3,mean,50,interaction,command_by_copy,6101,600,10,1.6666666666666667
+p3,mean,50,interaction,command_by_copy,6102,600,18,3.0
+p3,mean,50,interaction,command_by_copy,6103,600,1,0.16666666666666666
+p3,F - M16,25,rate,plain,6101,300,40,13.333333333333334
+p3,F - M16,25,rate,plain,6102,300,34,11.333333333333334
+p3,F - M16,25,rate,plain,6103,300,39,13.0
+p3,F - M16,25,rate,p_free,6101,300,79,26.333333333333332
+p3,F - M16,25,rate,p_free,6102,300,76,25.333333333333332
+p3,F - M16,25,rate,p_free,6103,300,77,25.666666666666668
+p3,F - M16,25,rate,p_act,6101,300,54,18.0
+p3,F - M16,25,rate,p_act,6102,300,39,13.0
+p3,F - M16,25,rate,p_act,6103,300,50,16.666666666666668
+p3,F - M16,25,rate,d_free,6101,300,62,20.666666666666668
+p3,F - M16,25,rate,d_free,6102,300,57,19.0
+p3,F - M16,25,rate,d_free,6103,300,67,22.333333333333332
+p3,F - M16,25,rate,d_act,6101,300,41,13.666666666666666
+p3,F - M16,25,rate,d_act,6102,300,53,17.666666666666668
+p3,F - M16,25,rate,d_act,6103,300,43,14.333333333333334
+p3,F - M16,25,pair,p_free - plain,6101,300,39,13.0
+p3,F - M16,25,pair,p_free - plain,6102,300,42,14.0
+p3,F - M16,25,pair,p_free - plain,6103,300,38,12.666666666666666
+p3,F - M16,25,pair,p_act - plain,6101,300,14,4.666666666666667
+p3,F - M16,25,pair,p_act - plain,6102,300,5,1.6666666666666667
+p3,F - M16,25,pair,p_act - plain,6103,300,11,3.6666666666666665
+p3,F - M16,25,pair,d_free - plain,6101,300,22,7.333333333333333
+p3,F - M16,25,pair,d_free - plain,6102,300,23,7.666666666666667
+p3,F - M16,25,pair,d_free - plain,6103,300,28,9.333333333333334
+p3,F - M16,25,pair,d_act - plain,6101,300,1,0.3333333333333333
+p3,F - M16,25,pair,d_act - plain,6102,300,19,6.333333333333333
+p3,F - M16,25,pair,d_act - plain,6103,300,4,1.3333333333333333
+p3,F - M16,25,pair,p_act - p_free,6101,300,-25,-8.333333333333334
+p3,F - M16,25,pair,p_act - p_free,6102,300,-37,-12.333333333333334
+p3,F - M16,25,pair,p_act - p_free,6103,300,-27,-9.0
+p3,F - M16,25,pair,d_act - d_free,6101,300,-21,-7.0
+p3,F - M16,25,pair,d_act - d_free,6102,300,-4,-1.3333333333333333
+p3,F - M16,25,pair,d_act - d_free,6103,300,-24,-8.0
+p3,F - M16,25,pair,d_act - p_act,6101,300,-13,-4.333333333333333
+p3,F - M16,25,pair,d_act - p_act,6102,300,14,4.666666666666667
+p3,F - M16,25,pair,d_act - p_act,6103,300,-7,-2.3333333333333335
+p3,F - M16,25,pair,d_free - p_free,6101,300,-17,-5.666666666666667
+p3,F - M16,25,pair,d_free - p_free,6102,300,-19,-6.333333333333333
+p3,F - M16,25,pair,d_free - p_free,6103,300,-10,-3.3333333333333335
+p3,F - M16,25,interaction,command_by_copy,6101,300,-4,-1.3333333333333333
+p3,F - M16,25,interaction,command_by_copy,6102,300,-33,-11.0
+p3,F - M16,25,interaction,command_by_copy,6103,300,-3,-1.0
+p3,F - M16,50,rate,plain,6101,300,25,8.333333333333334
+p3,F - M16,50,rate,plain,6102,300,32,10.666666666666666
+p3,F - M16,50,rate,plain,6103,300,38,12.666666666666666
+p3,F - M16,50,rate,p_free,6101,300,64,21.333333333333332
+p3,F - M16,50,rate,p_free,6102,300,69,23.0
+p3,F - M16,50,rate,p_free,6103,300,62,20.666666666666668
+p3,F - M16,50,rate,p_act,6101,300,35,11.666666666666666
+p3,F - M16,50,rate,p_act,6102,300,31,10.333333333333334
+p3,F - M16,50,rate,p_act,6103,300,42,14.0
+p3,F - M16,50,rate,d_free,6101,300,61,20.333333333333332
+p3,F - M16,50,rate,d_free,6102,300,58,19.333333333333332
+p3,F - M16,50,rate,d_free,6103,300,55,18.333333333333332
+p3,F - M16,50,rate,d_act,6101,300,24,8.0
+p3,F - M16,50,rate,d_act,6102,300,36,12.0
+p3,F - M16,50,rate,d_act,6103,300,34,11.333333333333334
+p3,F - M16,50,pair,p_free - plain,6101,300,39,13.0
+p3,F - M16,50,pair,p_free - plain,6102,300,37,12.333333333333334
+p3,F - M16,50,pair,p_free - plain,6103,300,24,8.0
+p3,F - M16,50,pair,p_act - plain,6101,300,10,3.3333333333333335
+p3,F - M16,50,pair,p_act - plain,6102,300,-1,-0.3333333333333333
+p3,F - M16,50,pair,p_act - plain,6103,300,4,1.3333333333333333
+p3,F - M16,50,pair,d_free - plain,6101,300,36,12.0
+p3,F - M16,50,pair,d_free - plain,6102,300,26,8.666666666666666
+p3,F - M16,50,pair,d_free - plain,6103,300,17,5.666666666666667
+p3,F - M16,50,pair,d_act - plain,6101,300,-1,-0.3333333333333333
+p3,F - M16,50,pair,d_act - plain,6102,300,4,1.3333333333333333
+p3,F - M16,50,pair,d_act - plain,6103,300,-4,-1.3333333333333333
+p3,F - M16,50,pair,p_act - p_free,6101,300,-29,-9.666666666666666
+p3,F - M16,50,pair,p_act - p_free,6102,300,-38,-12.666666666666666
+p3,F - M16,50,pair,p_act - p_free,6103,300,-20,-6.666666666666667
+p3,F - M16,50,pair,d_act - d_free,6101,300,-37,-12.333333333333334
+p3,F - M16,50,pair,d_act - d_free,6102,300,-22,-7.333333333333333
+p3,F - M16,50,pair,d_act - d_free,6103,300,-21,-7.0
+p3,F - M16,50,pair,d_act - p_act,6101,300,-11,-3.6666666666666665
+p3,F - M16,50,pair,d_act - p_act,6102,300,5,1.6666666666666667
+p3,F - M16,50,pair,d_act - p_act,6103,300,-8,-2.6666666666666665
+p3,F - M16,50,pair,d_free - p_free,6101,300,-3,-1.0
+p3,F - M16,50,pair,d_free - p_free,6102,300,-11,-3.6666666666666665
+p3,F - M16,50,pair,d_free - p_free,6103,300,-7,-2.3333333333333335
+p3,F - M16,50,interaction,command_by_copy,6101,300,8,2.6666666666666665
+p3,F - M16,50,interaction,command_by_copy,6102,300,-16,-5.333333333333333
+p3,F - M16,50,interaction,command_by_copy,6103,300,1,0.3333333333333333
+replay - p3,F,25,rate,plain,6101,300,12,4.0
+replay - p3,F,25,rate,plain,6102,300,10,3.3333333333333335
+replay - p3,F,25,rate,plain,6103,300,18,6.0
+replay - p3,F,25,rate,p_free,6101,300,9,3.0
+replay - p3,F,25,rate,p_free,6102,300,9,3.0
+replay - p3,F,25,rate,p_free,6103,300,16,5.333333333333333
+replay - p3,F,25,rate,p_act,6101,300,10,3.3333333333333335
+replay - p3,F,25,rate,p_act,6102,300,18,6.0
+replay - p3,F,25,rate,p_act,6103,300,15,5.0
+replay - p3,F,25,rate,d_free,6101,300,-4,-1.3333333333333333
+replay - p3,F,25,rate,d_free,6102,300,7,2.3333333333333335
+replay - p3,F,25,rate,d_free,6103,300,4,1.3333333333333333
+replay - p3,F,25,rate,d_act,6101,300,2,0.6666666666666666
+replay - p3,F,25,rate,d_act,6102,300,6,2.0
+replay - p3,F,25,rate,d_act,6103,300,12,4.0
+replay - p3,F,25,pair,p_free - plain,6101,300,-3,-1.0
+replay - p3,F,25,pair,p_free - plain,6102,300,-1,-0.3333333333333333
+replay - p3,F,25,pair,p_free - plain,6103,300,-2,-0.6666666666666666
+replay - p3,F,25,pair,p_act - plain,6101,300,-2,-0.6666666666666666
+replay - p3,F,25,pair,p_act - plain,6102,300,8,2.6666666666666665
+replay - p3,F,25,pair,p_act - plain,6103,300,-3,-1.0
+replay - p3,F,25,pair,d_free - plain,6101,300,-16,-5.333333333333333
+replay - p3,F,25,pair,d_free - plain,6102,300,-3,-1.0
+replay - p3,F,25,pair,d_free - plain,6103,300,-14,-4.666666666666667
+replay - p3,F,25,pair,d_act - plain,6101,300,-10,-3.3333333333333335
+replay - p3,F,25,pair,d_act - plain,6102,300,-4,-1.3333333333333333
+replay - p3,F,25,pair,d_act - plain,6103,300,-6,-2.0
+replay - p3,F,25,pair,p_act - p_free,6101,300,1,0.3333333333333333
+replay - p3,F,25,pair,p_act - p_free,6102,300,9,3.0
+replay - p3,F,25,pair,p_act - p_free,6103,300,-1,-0.3333333333333333
+replay - p3,F,25,pair,d_act - d_free,6101,300,6,2.0
+replay - p3,F,25,pair,d_act - d_free,6102,300,-1,-0.3333333333333333
+replay - p3,F,25,pair,d_act - d_free,6103,300,8,2.6666666666666665
+replay - p3,F,25,pair,d_act - p_act,6101,300,-8,-2.6666666666666665
+replay - p3,F,25,pair,d_act - p_act,6102,300,-12,-4.0
+replay - p3,F,25,pair,d_act - p_act,6103,300,-3,-1.0
+replay - p3,F,25,pair,d_free - p_free,6101,300,-13,-4.333333333333333
+replay - p3,F,25,pair,d_free - p_free,6102,300,-2,-0.6666666666666666
+replay - p3,F,25,pair,d_free - p_free,6103,300,-12,-4.0
+replay - p3,F,25,interaction,command_by_copy,6101,300,-5,-1.6666666666666667
+replay - p3,F,25,interaction,command_by_copy,6102,300,10,3.3333333333333335
+replay - p3,F,25,interaction,command_by_copy,6103,300,-9,-3.0
+replay - p3,F,50,rate,plain,6101,300,1,0.3333333333333333
+replay - p3,F,50,rate,plain,6102,300,0,0.0
+replay - p3,F,50,rate,plain,6103,300,3,1.0
+replay - p3,F,50,rate,p_free,6101,300,-2,-0.6666666666666666
+replay - p3,F,50,rate,p_free,6102,300,-4,-1.3333333333333333
+replay - p3,F,50,rate,p_free,6103,300,3,1.0
+replay - p3,F,50,rate,p_act,6101,300,-1,-0.3333333333333333
+replay - p3,F,50,rate,p_act,6102,300,3,1.0
+replay - p3,F,50,rate,p_act,6103,300,-1,-0.3333333333333333
+replay - p3,F,50,rate,d_free,6101,300,-5,-1.6666666666666667
+replay - p3,F,50,rate,d_free,6102,300,0,0.0
+replay - p3,F,50,rate,d_free,6103,300,-5,-1.6666666666666667
+replay - p3,F,50,rate,d_act,6101,300,5,1.6666666666666667
+replay - p3,F,50,rate,d_act,6102,300,-4,-1.3333333333333333
+replay - p3,F,50,rate,d_act,6103,300,-9,-3.0
+replay - p3,F,50,pair,p_free - plain,6101,300,-3,-1.0
+replay - p3,F,50,pair,p_free - plain,6102,300,-4,-1.3333333333333333
+replay - p3,F,50,pair,p_free - plain,6103,300,0,0.0
+replay - p3,F,50,pair,p_act - plain,6101,300,-2,-0.6666666666666666
+replay - p3,F,50,pair,p_act - plain,6102,300,3,1.0
+replay - p3,F,50,pair,p_act - plain,6103,300,-4,-1.3333333333333333
+replay - p3,F,50,pair,d_free - plain,6101,300,-6,-2.0
+replay - p3,F,50,pair,d_free - plain,6102,300,0,0.0
+replay - p3,F,50,pair,d_free - plain,6103,300,-8,-2.6666666666666665
+replay - p3,F,50,pair,d_act - plain,6101,300,4,1.3333333333333333
+replay - p3,F,50,pair,d_act - plain,6102,300,-4,-1.3333333333333333
+replay - p3,F,50,pair,d_act - plain,6103,300,-12,-4.0
+replay - p3,F,50,pair,p_act - p_free,6101,300,1,0.3333333333333333
+replay - p3,F,50,pair,p_act - p_free,6102,300,7,2.3333333333333335
+replay - p3,F,50,pair,p_act - p_free,6103,300,-4,-1.3333333333333333
+replay - p3,F,50,pair,d_act - d_free,6101,300,10,3.3333333333333335
+replay - p3,F,50,pair,d_act - d_free,6102,300,-4,-1.3333333333333333
+replay - p3,F,50,pair,d_act - d_free,6103,300,-4,-1.3333333333333333
+replay - p3,F,50,pair,d_act - p_act,6101,300,6,2.0
+replay - p3,F,50,pair,d_act - p_act,6102,300,-7,-2.3333333333333335
+replay - p3,F,50,pair,d_act - p_act,6103,300,-8,-2.6666666666666665
+replay - p3,F,50,pair,d_free - p_free,6101,300,-3,-1.0
+replay - p3,F,50,pair,d_free - p_free,6102,300,4,1.3333333333333333
+replay - p3,F,50,pair,d_free - p_free,6103,300,-8,-2.6666666666666665
+replay - p3,F,50,interaction,command_by_copy,6101,300,-9,-3.0
+replay - p3,F,50,interaction,command_by_copy,6102,300,11,3.6666666666666665
+replay - p3,F,50,interaction,command_by_copy,6103,300,0,0.0
+replay - p3,M16,25,rate,plain,6101,300,2,0.6666666666666666
+replay - p3,M16,25,rate,plain,6102,300,11,3.6666666666666665
+replay - p3,M16,25,rate,plain,6103,300,12,4.0
+replay - p3,M16,25,rate,p_free,6101,300,10,3.3333333333333335
+replay - p3,M16,25,rate,p_free,6102,300,24,8.0
+replay - p3,M16,25,rate,p_free,6103,300,12,4.0
+replay - p3,M16,25,rate,p_act,6101,300,1,0.3333333333333333
+replay - p3,M16,25,rate,p_act,6102,300,-7,-2.3333333333333335
+replay - p3,M16,25,rate,p_act,6103,300,11,3.6666666666666665
+replay - p3,M16,25,rate,d_free,6101,300,0,0.0
+replay - p3,M16,25,rate,d_free,6102,300,9,3.0
+replay - p3,M16,25,rate,d_free,6103,300,13,4.333333333333333
+replay - p3,M16,25,rate,d_act,6101,300,1,0.3333333333333333
+replay - p3,M16,25,rate,d_act,6102,300,8,2.6666666666666665
+replay - p3,M16,25,rate,d_act,6103,300,-4,-1.3333333333333333
+replay - p3,M16,25,pair,p_free - plain,6101,300,8,2.6666666666666665
+replay - p3,M16,25,pair,p_free - plain,6102,300,13,4.333333333333333
+replay - p3,M16,25,pair,p_free - plain,6103,300,0,0.0
+replay - p3,M16,25,pair,p_act - plain,6101,300,-1,-0.3333333333333333
+replay - p3,M16,25,pair,p_act - plain,6102,300,-18,-6.0
+replay - p3,M16,25,pair,p_act - plain,6103,300,-1,-0.3333333333333333
+replay - p3,M16,25,pair,d_free - plain,6101,300,-2,-0.6666666666666666
+replay - p3,M16,25,pair,d_free - plain,6102,300,-2,-0.6666666666666666
+replay - p3,M16,25,pair,d_free - plain,6103,300,1,0.3333333333333333
+replay - p3,M16,25,pair,d_act - plain,6101,300,-1,-0.3333333333333333
+replay - p3,M16,25,pair,d_act - plain,6102,300,-3,-1.0
+replay - p3,M16,25,pair,d_act - plain,6103,300,-16,-5.333333333333333
+replay - p3,M16,25,pair,p_act - p_free,6101,300,-9,-3.0
+replay - p3,M16,25,pair,p_act - p_free,6102,300,-31,-10.333333333333334
+replay - p3,M16,25,pair,p_act - p_free,6103,300,-1,-0.3333333333333333
+replay - p3,M16,25,pair,d_act - d_free,6101,300,1,0.3333333333333333
+replay - p3,M16,25,pair,d_act - d_free,6102,300,-1,-0.3333333333333333
+replay - p3,M16,25,pair,d_act - d_free,6103,300,-17,-5.666666666666667
+replay - p3,M16,25,pair,d_act - p_act,6101,300,0,0.0
+replay - p3,M16,25,pair,d_act - p_act,6102,300,15,5.0
+replay - p3,M16,25,pair,d_act - p_act,6103,300,-15,-5.0
+replay - p3,M16,25,pair,d_free - p_free,6101,300,-10,-3.3333333333333335
+replay - p3,M16,25,pair,d_free - p_free,6102,300,-15,-5.0
+replay - p3,M16,25,pair,d_free - p_free,6103,300,1,0.3333333333333333
+replay - p3,M16,25,interaction,command_by_copy,6101,300,-10,-3.3333333333333335
+replay - p3,M16,25,interaction,command_by_copy,6102,300,-30,-10.0
+replay - p3,M16,25,interaction,command_by_copy,6103,300,16,5.333333333333333
+replay - p3,M16,50,rate,plain,6101,300,-3,-1.0
+replay - p3,M16,50,rate,plain,6102,300,11,3.6666666666666665
+replay - p3,M16,50,rate,plain,6103,300,8,2.6666666666666665
+replay - p3,M16,50,rate,p_free,6101,300,-1,-0.3333333333333333
+replay - p3,M16,50,rate,p_free,6102,300,15,5.0
+replay - p3,M16,50,rate,p_free,6103,300,3,1.0
+replay - p3,M16,50,rate,p_act,6101,300,-10,-3.3333333333333335
+replay - p3,M16,50,rate,p_act,6102,300,-11,-3.6666666666666665
+replay - p3,M16,50,rate,p_act,6103,300,3,1.0
+replay - p3,M16,50,rate,d_free,6101,300,6,2.0
+replay - p3,M16,50,rate,d_free,6102,300,18,6.0
+replay - p3,M16,50,rate,d_free,6103,300,5,1.6666666666666667
+replay - p3,M16,50,rate,d_act,6101,300,-7,-2.3333333333333335
+replay - p3,M16,50,rate,d_act,6102,300,-3,-1.0
+replay - p3,M16,50,rate,d_act,6103,300,-4,-1.3333333333333333
+replay - p3,M16,50,pair,p_free - plain,6101,300,2,0.6666666666666666
+replay - p3,M16,50,pair,p_free - plain,6102,300,4,1.3333333333333333
+replay - p3,M16,50,pair,p_free - plain,6103,300,-5,-1.6666666666666667
+replay - p3,M16,50,pair,p_act - plain,6101,300,-7,-2.3333333333333335
+replay - p3,M16,50,pair,p_act - plain,6102,300,-22,-7.333333333333333
+replay - p3,M16,50,pair,p_act - plain,6103,300,-5,-1.6666666666666667
+replay - p3,M16,50,pair,d_free - plain,6101,300,9,3.0
+replay - p3,M16,50,pair,d_free - plain,6102,300,7,2.3333333333333335
+replay - p3,M16,50,pair,d_free - plain,6103,300,-3,-1.0
+replay - p3,M16,50,pair,d_act - plain,6101,300,-4,-1.3333333333333333
+replay - p3,M16,50,pair,d_act - plain,6102,300,-14,-4.666666666666667
+replay - p3,M16,50,pair,d_act - plain,6103,300,-12,-4.0
+replay - p3,M16,50,pair,p_act - p_free,6101,300,-9,-3.0
+replay - p3,M16,50,pair,p_act - p_free,6102,300,-26,-8.666666666666666
+replay - p3,M16,50,pair,p_act - p_free,6103,300,0,0.0
+replay - p3,M16,50,pair,d_act - d_free,6101,300,-13,-4.333333333333333
+replay - p3,M16,50,pair,d_act - d_free,6102,300,-21,-7.0
+replay - p3,M16,50,pair,d_act - d_free,6103,300,-9,-3.0
+replay - p3,M16,50,pair,d_act - p_act,6101,300,3,1.0
+replay - p3,M16,50,pair,d_act - p_act,6102,300,8,2.6666666666666665
+replay - p3,M16,50,pair,d_act - p_act,6103,300,-7,-2.3333333333333335
+replay - p3,M16,50,pair,d_free - p_free,6101,300,7,2.3333333333333335
+replay - p3,M16,50,pair,d_free - p_free,6102,300,3,1.0
+replay - p3,M16,50,pair,d_free - p_free,6103,300,2,0.6666666666666666
+replay - p3,M16,50,interaction,command_by_copy,6101,300,4,1.3333333333333333
+replay - p3,M16,50,interaction,command_by_copy,6102,300,-5,-1.6666666666666667
+replay - p3,M16,50,interaction,command_by_copy,6103,300,9,3.0

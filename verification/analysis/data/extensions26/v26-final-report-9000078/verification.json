@@ -1,0 +1,467 @@
+{
+  "bootstrap": {
+    "descriptive_quantiles": [
+      0.025,
+      0.975
+    ],
+    "draws": 50000,
+    "familywise_alpha": 0.05,
+    "interpolation": "linear",
+    "method": "Bonferroni percentile",
+    "order": "ascending manifest index",
+    "paired_seeds": [
+      6101,
+      6102,
+      6103
+    ],
+    "primary_quantiles": [
+      0.008333333333333333,
+      0.9916666666666667
+    ],
+    "reset_rng_per_scope": true,
+    "rng": "PCG64",
+    "seed": 20261226,
+    "unit": "parent start within subset"
+  },
+  "episodes": 2580,
+  "files": {
+    "jobs.csv": "9693ac669342295a6f2069b1d1653bf160ef882ca8d3fdf89ee7cd56ba640ca0",
+    "paired.csv": "947f028211c010b7f14c87f68640e850386053db7b64df842fe09f1be3b2e3f3",
+    "primary.csv": "0abbc70ed997a86b756dab8947a5c37d66f9269c38e5cda7fe494c6ba1a5fa62",
+    "rates.csv": "9eb0273c0b0ee956a372bb1a5129aa8e5bdc00f27b9ec822553f8da67252a542",
+    "seeds.csv": "2f2937927d8ac42e4460ccd94a012b5daa0abef24618772c315f2e7fb4ea4821",
+    "trials.csv": "8bd1ed6da1a89489a7daabbb08cb9939bf9d2291bbe13e21bebf54a23a4917ba"
+  },
+  "largest_abs_error": 0.0,
+  "manifest_sha256": "0ccbf01f32bd8fe09274a180734806c405b04ad95f95df87f3a442ddeb6d65ef",
+  "matched_units": 516,
+  "model_inputs": {
+    "code": {
+      "__init__.py": "c2debe0c334d5860658abbc8a6061883b8d5aa467989590464e93df734c5b952",
+      "acid_alt_d2_models.py": "67635ebb05505210bca3e712e73e95c8f8e81c0ea873260f238cf8218e04b15c",
+      "control.py": "caeb539898eda2da44b91220709080964c24c9704e3780208050e76324e38767",
+      "dino.py": "15a6b8dcac1a688743718bbec3ebd611d194be0fe456a471efd96ebf7c5922c6",
+      "evaluate.py": "314dd728e5a49468feea9aecc6fda30c44899ef87f7b9c1bd0785e6c2c59cce8",
+      "pilot.py": "934fe146fa6bf7c64dc0e985fb6dbbf62b239c28378f735c727f79cc873ee8d1",
+      "protocol.py": "4c622524ee10c84c3b9e23d74d5fe0fa013881e9705c3b81c1abfa373c256b27",
+      "run.py": "d023ab412feae928d2d4e96d3a6398fc9b38bbf86b2e9ab6d7545d29de380b35",
+      "runtime.py": "5cf0d48449cf0a7e7a65cb02d126f1ba2eb7a76f9b0a7143b64023bd6e813f9f",
+      "verification.py": "553181c514c4c06d0ea4502e4e4fafa260c1d9d90208ecc6bedf34a094fcd281"
+    },
+    "dino": {
+      "causal_masks": 6,
+      "dino_bundle_sha256": "14489cfdf4132a126fd1cb3cac39370a1fb2141503cd3e41aeb3c2dead271dd0",
+      "dino_encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "grid": 7,
+      "latent_cache_sha256": "0dc905e0226b7b647e6539d1010a367b49832735adbea3c0e423eea0e39767f9",
+      "planner_action_mean": [
+        -0.007812564379916172,
+        0.006860687229453032
+      ],
+      "planner_action_scale": [
+        0.20846744284501714,
+        0.20674862637362224
+      ],
+      "release_action_mean": [
+        -0.007812564379916172,
+        0.006860687229453032
+      ],
+      "release_action_std": [
+        0.20846744284501714,
+        0.20674862637362224
+      ]
+    },
+    "free/6101": {
+      "checkpoint_sha256": "72e1ca02caedb340683a9440969e51ff12d2bd755f8d76c15533785eed2dbd87",
+      "condition": "free",
+      "path": "research_assets/verifier-20261224/out/dinofit-9000044/free/6101",
+      "seed": 6101,
+      "smoke": false,
+      "source": "free",
+      "standardization": {
+        "actual_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "actual_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "exact_legacy_float32_refit_match": {
+          "mean": false,
+          "scale": false
+        },
+        "exact_source_dtype_match": {
+          "mean": true,
+          "scale": true
+        },
+        "expected_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "expected_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "float32_rounding_envelope": 4.76837158203125e-07,
+        "maximum_absolute_difference": {
+          "mean": 0.0,
+          "scale": 0.0
+        },
+        "mode": "exact_source_dtype",
+        "source_action_dtype": "float32",
+        "source_rows": 2336736,
+        "status": "pass",
+        "usable_rows": 2336736
+      },
+      "step": 100000,
+      "steps": 100000,
+      "summary_sha256": "541c60ecf0f5034fe54b5fd7867b86f3c09e5afbfb6fbdbe0682c7b6f75e4f08",
+      "transition_h5_sha256": "747c49fa8e24260a57b711350ffd51470deebf45eb36762dc05ab76a2f1b9afc"
+    },
+    "free/6102": {
+      "checkpoint_sha256": "e743289f2ac9c7eb9a3023ec7728aeba39c35246f6e933a81e17e2a08ac35f69",
+      "condition": "free",
+      "path": "research_assets/verifier-20261224/out/dinofit-9000044/free/6102",
+      "seed": 6102,
+      "smoke": false,
+      "source": "free",
+      "standardization": {
+        "actual_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "actual_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "exact_legacy_float32_refit_match": {
+          "mean": false,
+          "scale": false
+        },
+        "exact_source_dtype_match": {
+          "mean": true,
+          "scale": true
+        },
+        "expected_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "expected_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "float32_rounding_envelope": 4.76837158203125e-07,
+        "maximum_absolute_difference": {
+          "mean": 0.0,
+          "scale": 0.0
+        },
+        "mode": "exact_source_dtype",
+        "source_action_dtype": "float32",
+        "source_rows": 2336736,
+        "status": "pass",
+        "usable_rows": 2336736
+      },
+      "step": 100000,
+      "steps": 100000,
+      "summary_sha256": "d4b5443e7c0f66f765b7c460ced3dda50a0fa6e1dfd1c1eee5423d872f937596",
+      "transition_h5_sha256": "747c49fa8e24260a57b711350ffd51470deebf45eb36762dc05ab76a2f1b9afc"
+    },
+    "free/6103": {
+      "checkpoint_sha256": "b4ff71533fe9aa2f79dba32a4ac37a8085b7f749e777001452eaeaec32423e50",
+      "condition": "free",
+      "path": "research_assets/verifier-20261224/out/dinofit-9000044/free/6103",
+      "seed": 6103,
+      "smoke": false,
+      "source": "free",
+      "standardization": {
+        "actual_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "actual_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "exact_legacy_float32_refit_match": {
+          "mean": false,
+          "scale": false
+        },
+        "exact_source_dtype_match": {
+          "mean": true,
+          "scale": true
+        },
+        "expected_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "expected_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "float32_rounding_envelope": 4.76837158203125e-07,
+        "maximum_absolute_difference": {
+          "mean": 0.0,
+          "scale": 0.0
+        },
+        "mode": "exact_source_dtype",
+        "source_action_dtype": "float32",
+        "source_rows": 2336736,
+        "status": "pass",
+        "usable_rows": 2336736
+      },
+      "step": 100000,
+      "steps": 100000,
+      "summary_sha256": "e969ea5af6d8c4d499cd4828e1233d07eec8112bf525628b3272b7d06205e9e9",
+      "transition_h5_sha256": "747c49fa8e24260a57b711350ffd51470deebf45eb36762dc05ab76a2f1b9afc"
+    },
+    "native_action_scaler": {
+      "dtype": "float32",
+      "mean": [
+        -0.007812564379916172,
+        0.006860687229453032
+      ],
+      "rows": 2336736,
+      "scale": [
+        0.20846744284501714,
+        0.20674862637362224
+      ]
+    },
+    "rdx/6101": {
+      "checkpoint_sha256": "9a4bb27922cf34e957fbcc47b62cf314ca84843d1689eab8f66adc34ffee9fd4",
+      "condition": "true",
+      "path": "research_assets/verifier-20261224/out/dinofit-9000044/rdx/6101",
+      "seed": 6101,
+      "smoke": false,
+      "source": "rdx",
+      "standardization": {
+        "actual_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "actual_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "exact_legacy_float32_refit_match": {
+          "mean": false,
+          "scale": false
+        },
+        "exact_source_dtype_match": {
+          "mean": true,
+          "scale": true
+        },
+        "expected_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "expected_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "float32_rounding_envelope": 4.76837158203125e-07,
+        "maximum_absolute_difference": {
+          "mean": 0.0,
+          "scale": 0.0
+        },
+        "mode": "exact_source_dtype",
+        "source_action_dtype": "float32",
+        "source_rows": 2336736,
+        "status": "pass",
+        "usable_rows": 2336736
+      },
+      "step": 100000,
+      "steps": 100000,
+      "summary_sha256": "5f8d8f2d1615976727e06e6c27ddab1a05d87ab4219f031c732be87e709e6c2d",
+      "transition_h5_sha256": "747c49fa8e24260a57b711350ffd51470deebf45eb36762dc05ab76a2f1b9afc"
+    },
+    "rdx/6102": {
+      "checkpoint_sha256": "5debec930ac4bbb78915998513f829c56fd8e9dfe533afe417f7e41fe88e3dbc",
+      "condition": "true",
+      "path": "research_assets/verifier-20261224/out/dinofit-9000044/rdx/6102",
+      "seed": 6102,
+      "smoke": false,
+      "source": "rdx",
+      "standardization": {
+        "actual_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "actual_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "exact_legacy_float32_refit_match": {
+          "mean": false,
+          "scale": false
+        },
+        "exact_source_dtype_match": {
+          "mean": true,
+          "scale": true
+        },
+        "expected_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "expected_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "float32_rounding_envelope": 4.76837158203125e-07,
+        "maximum_absolute_difference": {
+          "mean": 0.0,
+          "scale": 0.0
+        },
+        "mode": "exact_source_dtype",
+        "source_action_dtype": "float32",
+        "source_rows": 2336736,
+        "status": "pass",
+        "usable_rows": 2336736
+      },
+      "step": 100000,
+      "steps": 100000,
+      "summary_sha256": "6b2086495d1bfa986889cfc8dd9c283781dc3599afcfc29b06c799585dc3a6d8",
+      "transition_h5_sha256": "747c49fa8e24260a57b711350ffd51470deebf45eb36762dc05ab76a2f1b9afc"
+    },
+    "rdx/6103": {
+      "checkpoint_sha256": "108c33f9984e3f9195a7ce816391258f39f36f17a2788e1cd69745057b0039da",
+      "condition": "true",
+      "path": "research_assets/verifier-20261224/out/dinofit-9000044/rdx/6103",
+      "seed": 6103,
+      "smoke": false,
+      "source": "rdx",
+      "standardization": {
+        "actual_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "actual_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "exact_legacy_float32_refit_match": {
+          "mean": false,
+          "scale": false
+        },
+        "exact_source_dtype_match": {
+          "mean": true,
+          "scale": true
+        },
+        "expected_mean": [
+          -0.007812564379916172,
+          0.006860687229453032
+        ],
+        "expected_scale": [
+          0.20846744284501714,
+          0.20674862637362224
+        ],
+        "float32_rounding_envelope": 4.76837158203125e-07,
+        "maximum_absolute_difference": {
+          "mean": 0.0,
+          "scale": 0.0
+        },
+        "mode": "exact_source_dtype",
+        "source_action_dtype": "float32",
+        "source_rows": 2336736,
+        "status": "pass",
+        "usable_rows": 2336736
+      },
+      "step": 100000,
+      "steps": 100000,
+      "summary_sha256": "a94bd7ab846e18a7242dcd5ed0a3d8d3edc263c9d8cdbc245ceb360d4f89e263",
+      "transition_h5_sha256": "747c49fa8e24260a57b711350ffd51470deebf45eb36762dc05ab76a2f1b9afc"
+    },
+    "stable_worldmodel": "0.0.6",
+    "torch": "2.5.1+cu121"
+  },
+  "notes": [
+    "Primary contrasts use all 86 parents at 50 commands and equal weights for both goals and all three seed blocks.",
+    "Paired-goal subsets require both goals to have the indicated initial status. Single-goal subsets use that goal alone.",
+    "Only primary.csv gives adjusted intervals. Ties and discordances include all goal and seed repetitions.",
+    "Intervals are omitted for fewer than two parents. An interval spanning zero does not establish equivalence."
+  ],
+  "numpy_version": "2.2.6",
+  "phase": "final",
+  "primary": [
+    {
+      "arm_trials": 516,
+      "difference_pp": 0.1937984496124031,
+      "excludes_zero": false,
+      "goal": "paired_goals",
+      "goal_pairs": 172,
+      "group": "dino_new",
+      "horizon": 50,
+      "interval_pct": 98.33333333333333,
+      "lhs": "rdx",
+      "lower_pp": -1.744186046511628,
+      "parents": 86,
+      "rhs": "masked",
+      "subset": "all",
+      "t0_hits": 0,
+      "task": "pusht",
+      "upper_pp": 2.131782945736434
+    },
+    {
+      "arm_trials": 516,
+      "difference_pp": 0.5813953488372093,
+      "excludes_zero": false,
+      "goal": "paired_goals",
+      "goal_pairs": 172,
+      "group": "dino_new",
+      "horizon": 50,
+      "interval_pct": 98.33333333333333,
+      "lhs": "rdx",
+      "lower_pp": -0.9689922480620154,
+      "parents": 86,
+      "rhs": "permuted",
+      "subset": "all",
+      "t0_hits": 0,
+      "task": "pusht",
+      "upper_pp": 2.131782945736434
+    },
+    {
+      "arm_trials": 516,
+      "difference_pp": 0.7751937984496124,
+      "excludes_zero": false,
+      "goal": "paired_goals",
+      "goal_pairs": 172,
+      "group": "dino_new",
+      "horizon": 50,
+      "interval_pct": 98.33333333333333,
+      "lhs": "rdx",
+      "lower_pp": -0.9689922480620154,
+      "parents": 86,
+      "rhs": "free",
+      "subset": "all",
+      "t0_hits": 0,
+      "task": "pusht",
+      "upper_pp": 2.7131782945736433
+    }
+  ],
+  "script_sha256": "4bafbe25680321514cea5a264fcab7645f5e01e036a9860dc3bbe0aed09b704e",
+  "seeds": [
+    6101,
+    6102,
+    6103
+  ],
+  "slots": 540,
+  "starts": 86,
+  "status": "ok",
+  "total_job_seconds": 377092.12982837344,
+  "totals": {
+    "audit_candidates": 984900,
+    "audit_seconds": 11810.335967262465,
+    "decisions": 3283,
+    "goal_degenerate": 0,
+    "parity_exact": 3283,
+    "planning_candidates": 29547000,
+    "verifier_degenerate": 0
+  },
+  "weights": {
+    "free": 0.07,
+    "masked": 0.07,
+    "permuted": 0.07,
+    "plain": 0.0,
+    "rdx": 0.07
+  }
+}

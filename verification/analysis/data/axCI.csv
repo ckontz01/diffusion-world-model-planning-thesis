@@ -1,0 +1,4 @@
+group,task,goal,subset,parents,goal_pairs,arm_trials,t0_hits,horizon,lhs,rhs,difference_pp,lower_pp,upper_pp,interval_pct,excludes_zero
+push_new,pusht,paired_goals,all,300,600,1800,1,50,rdx,masked,1.5,-0.5555555555555556,3.5555555555555554,98.33333333333333,False
+push_new,pusht,paired_goals,all,300,600,1800,1,50,rdx,permuted,4.0,1.4444444444444444,6.611111111111111,98.33333333333333,True
+push_new,pusht,paired_goals,all,300,600,1800,1,50,rdx,free,1.1111111111111112,-0.9444444444444444,3.2222222222222223,98.33333333333333,False

@@ -1,0 +1,97 @@
+{
+  "trials_sha256": "e9f3e7230483489522cf4a9ee97cb6222717c3de3d1a5464dbca2b0ffaf0c4c6",
+  "script_sha256": "e3190d264e08e18c9f56f985c82633ba80a9e24c6d89e98b93a547c97083e25c",
+  "plan_sha256": "3fc9fa16309e13056becc9dd3ec2c49c43db208f4ca7045815bac8c0dc7cdb4f",
+  "eligible_sha256": "882df11daa6214faeddf5752d8cecab9c2203d939b77dc82f82bf2f62f74ad47",
+  "tiers_sha256": "611276f24dec1dec5bd78309c35a73d96b5ee1cc69e6f0e5f11a0389c1232f70",
+  "numpy_version": "2.2.6",
+  "pandas_version": "3.0.5",
+  "parents": 300,
+  "parents_by_tier": {
+    "P2": 250,
+    "P3": 50
+  },
+  "logical_trials": 11700,
+  "seeds": [
+    6101,
+    6102,
+    6103
+  ],
+  "weights": {
+    "plain": 0.0,
+    "rdx": 0.25,
+    "masked": 0.25,
+    "permuted": 0.25,
+    "free": 0.25,
+    "d_act": 0.25,
+    "d_free": 0.25,
+    "p_act": 0.25,
+    "p_free": 0.25,
+    "d_act_opt": 0.1,
+    "d_free_opt": 0.25,
+    "p_act_opt": 0.25,
+    "p_free_opt": 0.1
+  },
+  "verified_tuned_reuse": {
+    "d_free_opt": "d_free",
+    "p_act_opt": "p_act"
+  },
+  "bootstrap": {
+    "repetitions": 50000,
+    "bit_generator": "PCG64",
+    "seed": 20261226,
+    "unit": "parent",
+    "parent_order": "ascending index",
+    "quantiles": "linear",
+    "replication_alpha": 0.016666666666666666
+  },
+  "interaction": "(p_act - p_free) - (d_act - d_free)",
+  "primary": {
+    "tier": "all",
+    "seed": "all",
+    "horizon": 50,
+    "parents": 300,
+    "trials": 900,
+    "setting": "fixed",
+    "difference_pp": 27.0,
+    "lower95_pp": 22.444444444444443,
+    "upper95_pp": 31.77777777777778,
+    "decision": "greater_for_state_only"
+  },
+  "equivalence": {
+    "tier": "all",
+    "seed": "all",
+    "horizon": 50,
+    "parents": 300,
+    "trials": 900,
+    "lhs": "d_act",
+    "rhs": "d_free",
+    "lhs_weight": 0.25,
+    "rhs_weight": 0.25,
+    "lhs_only": 32,
+    "rhs_only": 28,
+    "both": 686,
+    "neither": 154,
+    "difference_pp": 0.4444444444444444,
+    "lower95_pp": -1.3333333333333333,
+    "upper95_pp": 2.2222222222222223,
+    "lower90_pp": -1.0,
+    "upper90_pp": 1.8888888888888888,
+    "margin_pp": 3.0,
+    "decision": "within_margin"
+  },
+  "weight_sensitivity": {
+    "tier": "all",
+    "seed": "all",
+    "horizon": 50,
+    "parents": 300,
+    "trials": 900,
+    "setting": "development",
+    "difference_pp": 30.22222222222222,
+    "lower95_pp": 24.77777777777778,
+    "upper95_pp": 35.888888888888886
+  },
+  "descriptive_tuned_direction": "greater_for_state_only",
+  "tuned_direction_changed": false,
+  "scope": "All decisions are conditional on fitted networks. One-parent intervals are blank. Complete within-parent grids and reuse checked. Entire missing parents require --eligible. Upstream checks cover opening pools, rendering, reset distances and development selection."
+}

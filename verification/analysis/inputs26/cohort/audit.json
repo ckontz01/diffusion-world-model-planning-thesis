@@ -1,0 +1,131 @@
+{
+  "additional_endpoint_exclusions": [
+    18143,
+    15328,
+    9331,
+    7311,
+    10514,
+    9285,
+    18168,
+    4341,
+    10706,
+    8501,
+    416,
+    18326,
+    18090,
+    873,
+    16649,
+    7706,
+    7225,
+    15536,
+    16914,
+    8769,
+    526,
+    10527,
+    2587,
+    10097,
+    4308,
+    7892,
+    14924,
+    13810,
+    13453,
+    5838,
+    9261,
+    4047,
+    12845,
+    17159,
+    11596,
+    8506,
+    17023,
+    5807,
+    11845,
+    6463,
+    18527,
+    6366,
+    7580,
+    5464,
+    15013,
+    8663
+  ],
+  "available": 838,
+  "exact_source_repeats": [
+    11138,
+    11891,
+    4593,
+    8081,
+    9370,
+    3126,
+    10684,
+    6238,
+    14226,
+    1479,
+    15368,
+    8699
+  ],
+  "exclusions": [
+    [
+      "Historical D2, D3 and D4",
+      850,
+      960
+    ],
+    [
+      "Earlier hierarchical searches",
+      12,
+      948
+    ],
+    [
+      "Controller calibration",
+      14,
+      934
+    ],
+    [
+      "Other recorded assignments",
+      0,
+      934
+    ],
+    [
+      "SAGE local ID precaution",
+      25,
+      909
+    ],
+    [
+      "AnyGoal local ID precaution",
+      13,
+      896
+    ],
+    [
+      "Fixed offset previously a replay start",
+      12,
+      884
+    ],
+    [
+      "Either endpoint in the earlier replay",
+      46,
+      838
+    ]
+  ],
+  "goals": [
+    "F",
+    "M16"
+  ],
+  "initial_manifest_sha256": "ad97495e3d71c4b04a3425fe45a392aef02e23c3062d21b6339abd52f4f2f7e1",
+  "initial_p3": 1810,
+  "initial_parents_with_endpoint_overlap": 16,
+  "manifest_sha256": "c665919583fe1fab514334735de72ad35429dccf9ae9ba430dcab892e69d8dbf",
+  "previous_offline_replay_ids": 1810,
+  "prior_overlap_counts": {
+    "goal_source": 5,
+    "goal_target": 4,
+    "start_source": 0,
+    "start_target": 8
+  },
+  "prior_replay_candidate_rows": 3072,
+  "selected": 300,
+  "selected_goals_seen_as_sources": 0,
+  "selected_goals_seen_as_targets": 0,
+  "selected_parents_in_prior_offline_replay": 300,
+  "selected_parents_in_prior_roles": 0,
+  "selected_source_repeats": 0,
+  "selected_sources_seen_as_targets": 0,
+  "strict_eligible": 0
+}

@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "fraction": 0.9711933333333334,
+      "n": 100000,
+      "seed": 6101,
+      "summary_sha256": "5f8d8f2d1615976727e06e6c27ddab1a05d87ab4219f031c732be87e709e6c2d",
+      "wins": [
+        96183,
+        97766,
+        97409
+      ]
+    },
+    {
+      "fraction": 0.9702966666666667,
+      "n": 100000,
+      "seed": 6102,
+      "summary_sha256": "6b2086495d1bfa986889cfc8dd9c283781dc3599afcfc29b06c799585dc3a6d8",
+      "wins": [
+        95869,
+        97778,
+        97442
+      ]
+    },
+    {
+      "fraction": 0.9702966666666667,
+      "n": 100000,
+      "seed": 6103,
+      "summary_sha256": "a94bd7ab846e18a7242dcd5ed0a3d8d3edc263c9d8cdbc245ceb360d4f89e263",
+      "wins": [
+        95892,
+        97755,
+        97442
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "changed": 419,
+      "decision": 1,
+      "displaced": 779,
+      "n": 516,
+      "step": 1
+    },
+    {
+      "changed": 462,
+      "decision": 1,
+      "displaced": 1091,
+      "n": 516,
+      "step": 10
+    },
+    {
+      "changed": 496,
+      "decision": 1,
+      "displaced": 1403,
+      "n": 516,
+      "step": 20
+    },
+    {
+      "changed": 508,
+      "decision": 1,
+      "displaced": 1824,
+      "n": 516,
+      "step": 30
+    },
+    {
+      "changed": 128,
+      "decision": 2,
+      "displaced": 329,
+      "n": 138,
+      "step": 1
+    },
+    {
+      "changed": 127,
+      "decision": 2,
+      "displaced": 389,
+      "n": 138,
+      "step": 10
+    },
+    {
+      "changed": 138,
+      "decision": 2,
+      "displaced": 490,
+      "n": 138,
+      "step": 20
+    },
+    {
+      "changed": 133,
+      "decision": 2,
+      "displaced": 517,
+      "n": 138,
+      "step": 30
+    }
+  ]
+}

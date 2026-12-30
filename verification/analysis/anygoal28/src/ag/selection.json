@@ -1,0 +1,74 @@
+{
+  "files": {
+    "Antigoal-pilot.tsv": {
+      "first": 50300,
+      "last": 50301,
+      "replay_flagged": [],
+      "rows": 2,
+      "sha256": "ea28bb63ca2fa51a0adb7d8fe92ff493956594eb30deceeba134dc86a5191b83"
+    },
+    "Antigoal.tsv": {
+      "first": 50000,
+      "last": 50299,
+      "replay_flagged": [],
+      "rows": 300,
+      "sha256": "a47b2bc7a820c9129c0b4276812a92d9d28837c1a14ae308a8a10dcaeafcd2d6"
+    },
+    "StackT-pilot.tsv": {
+      "first": 51300,
+      "last": 51301,
+      "replay_flagged": [],
+      "rows": 2,
+      "sha256": "6bf225388966dd113f9dfcb7db322e087391337e1afbac32de0d615d01aa27b4"
+    },
+    "StackT.tsv": {
+      "first": 51000,
+      "last": 51299,
+      "replay_flagged": [
+        {
+          "index": 51099,
+          "original_index": 217
+        },
+        {
+          "index": 51179,
+          "original_index": 122
+        },
+        {
+          "index": 51235,
+          "original_index": 168
+        }
+      ],
+      "rows": 300,
+      "sha256": "bb1781ea5052cbc7d5f73b1c29f7bdd727d2119999b213862f934213f30e484b"
+    }
+  },
+  "ranking": "sha256 of UTF-8 salt|goal|episode_id, then original index",
+  "salt": "p2-transfer27-v1",
+  "selection": "first 300 test, next 2 pilot per benchmark",
+  "sources": {
+    "Antigoal": {
+      "base": 50000,
+      "code": "agag",
+      "count": 400,
+      "filename": "pusht_antigoal_test.h5",
+      "flags": [],
+      "h5": "c589e6a536af3c7e85e580d383e96f89a99b0f81756fb37368b4953ba438aec0",
+      "manifest": "9d6dcfa9ccbf5aa8245f3912c6f554d1f5c0f6ec68c781e56b956504b7d3c284",
+      "stream": "ag27a"
+    },
+    "StackT": {
+      "base": 51000,
+      "code": "agst",
+      "count": 392,
+      "filename": "stackt_test.h5",
+      "flags": [
+        122,
+        168,
+        217
+      ],
+      "h5": "9aa71b759b866cf88f8829f50f559e4f17da67327434b3401ddfea8ee08e625f",
+      "manifest": "a14dd808b3fef2f97f70ad0a409df49f4d6ddc481111e6d160f78a233e434536",
+      "stream": "ag27s"
+    }
+  }
+}

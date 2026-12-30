@@ -1,0 +1,35 @@
+{
+  "trials_sha256": "f2865073979d847860313ead034d0cc7fa22e115c936185e706d29ebc759ab7a",
+  "weights": {
+    "cube": {
+      "acid": 0.5,
+      "dtv": 0.1,
+      "forward": 0.1,
+      "plain": 0.0,
+      "raw": 0.25,
+      "rdx": 0.25,
+      "rtc": 0.25,
+      "shuffled": 0.25
+    },
+    "pusht": {
+      "acid": 0.0,
+      "dtv": 0.04,
+      "forward": 0.25,
+      "plain": 0.0,
+      "raw": 0.0,
+      "rdx": 0.25,
+      "rtc": 0.07,
+      "shuffled": 0.25
+    },
+    "reacher": {
+      "acid": 0.04,
+      "dtv": 0.0,
+      "forward": 0.0,
+      "plain": 0.0,
+      "raw": 0.25,
+      "rdx": 0.0,
+      "rtc": 0.0,
+      "shuffled": 0.0
+    }
+  }
+}

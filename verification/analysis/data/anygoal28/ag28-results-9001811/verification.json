@@ -1,0 +1,28 @@
+{
+  "degenerate_calls": 0,
+  "manifest_sha256": {
+    "Antigoal": "a47b2bc7a820c9129c0b4276812a92d9d28837c1a14ae308a8a10dcaeafcd2d6",
+    "StackT": "bb1781ea5052cbc7d5f73b1c29f7bdd727d2119999b213862f934213f30e484b"
+  },
+  "models": {
+    "d_act_6101": "de2586fe5e1d546f6250201566c14ed4f032073af24f825850a9dcfd3bc2c2fa",
+    "d_act_6102": "01151e91840f6a90d14c33ed184000be686de0dac9c8b08abe1b955b147d0c68",
+    "d_act_6103": "dd38ec0246aa670e3d1039ac2b1413771a9aa283e9b84a4794f3bbbf8e71b341",
+    "d_free_6101": "62648fe8318ece73cc867cbb687fd48984242e8f430977d135ece1ca825625b5",
+    "d_free_6102": "fd2ba48e7492ef2a3b948a6a734d042c1b783f7aa4867e54f4bcf5c93d26fc9a",
+    "d_free_6103": "3fef4d5479aadb1295fa3bf2df278e906d09307510f7dbc6ee8cf791d0b4a5c7",
+    "world_model": "c3883fb585f4d97b628922a13a43441fe63e883808014d25312aca1793820659"
+  },
+  "paired": 1800,
+  "parents": 600,
+  "plan_sha256": "cd18d2fcc9ff067daa89832ee3aa91cca0172e09c2bc6d96bf350cc71e66c156",
+  "sha256": {
+    "Antigoal.tsv": "a47b2bc7a820c9129c0b4276812a92d9d28837c1a14ae308a8a10dcaeafcd2d6",
+    "StackT.tsv": "bb1781ea5052cbc7d5f73b1c29f7bdd727d2119999b213862f934213f30e484b",
+    "jobs.csv": "966e3dd7f173e69e61b07a6506aac42c58b0c86656c4a1d1d99641b8fdab755d",
+    "trials.csv": "3a1724294b79330bd568e9259a4cffd5eb672b8173017f92f09dc4b948a9267d",
+    "validation.json": "5b6649283384e8aa8ea2c93a3803de2297e209962f777c254541b35ca65908e8"
+  },
+  "shared_starts": 1800,
+  "trials": 3600
+}

@@ -1,0 +1,33 @@
+{
+  "analysis": "2fb5718bf089944620ed65d46c82b4a42fd2fc8255ee96694441208cb80c414d",
+  "bootstrap_seed": 20261227,
+  "draws": 50000,
+  "fits": [
+    6101,
+    6102,
+    6103
+  ],
+  "generator": "PCG64",
+  "inputs_sha256": {
+    "anygoal": "39442e6dc991fbfac4bbbd9554231c8efb5b72b2309bc3643e8c56f5d2e28096",
+    "p3": "4b35ff739fc692a55df28a224dd7cf8a373e1a7d5f133fc2b45476e4532562cb",
+    "replay": "352be13cbcb85ee4b8b39e10d1536dcc925d714b46c1101736a0baff858704ac"
+  },
+  "numpy": "1.26.4",
+  "other_CI_percent": 95,
+  "percentile_method": "linear",
+  "primary_CI_percent": 97.5,
+  "sha256": {
+    "estimates.csv": "f02cd3c63dd1fbd8b7d90892afa565cf51971910e62707032c905491aa726b0e",
+    "primary.csv": "cda9dab563b73fcf1b99e5eebc7529da35d75733c147ac284db69e7eaa158b8d",
+    "seeds.csv": "f421552aec3bc59b1e167ca89d4a38f79805765cca790a39ef2f17c279a975e6"
+  },
+  "starts_per_stratum": 300,
+  "strata": [
+    "replay paired F/M16",
+    "Antigoal",
+    "StackT",
+    "p3 paired F/M16"
+  ],
+  "unit": "parent episode"
+}

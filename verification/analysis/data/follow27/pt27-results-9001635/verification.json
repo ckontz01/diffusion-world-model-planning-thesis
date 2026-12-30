@@ -1,0 +1,48 @@
+{
+  "counts": {
+    "d_act": {
+      "F": 814,
+      "M16": 720
+    },
+    "d_free": {
+      "F": 815,
+      "M16": 673
+    },
+    "p_act": {
+      "F": 808,
+      "M16": 701
+    },
+    "p_free": {
+      "F": 773,
+      "M16": 678
+    },
+    "plain": {
+      "F": 773,
+      "M16": 678
+    }
+  },
+  "locked": "9001633",
+  "manifest_sha256": "595814ddb18b018f351212ab07898b9247227fc064e6fc44293f00b1842b5d40",
+  "new_evaluation_trials": 3600,
+  "new_grid_trials": 3200,
+  "paired": 1800,
+  "parents": 300,
+  "reference_sha256": "84f616c392ec4298836d5ddbcdc217f2ec7318033cd40f91116514aa8d769100",
+  "reused_evaluation_rows": 5400,
+  "rows": 9000,
+  "sha256": {
+    "choice.json": "13ed3465a18f826c1e94d5ed2d41f25df3c43881a98c0ed3d60c4a293636dc66",
+    "dev.csv": "b8ee75983b968453304dc40d2e3da899767c85015adf783a54272b3b8a389499",
+    "grid-jobs.csv": "2802bb0ef3db9cb451f9c7756509c24bb135d3578ef8c3f307538cf6ba0aba10",
+    "jobs.csv": "741c4535788b9ab40b7001188c36651fa0a383da7a879688004450bda16fa456",
+    "trials.csv": "8002824eb1e797e3c467b365f24583010286a250a5f1ff8eceaf0afe2c9d9470"
+  },
+  "shared_development_plain": 100,
+  "test": "9001634",
+  "weights": {
+    "d_act": 0.25,
+    "d_free": 0.1,
+    "p_act": 0.1,
+    "p_free": 0.0
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "input_sha256": {
+    "ROLE-RECONCILIATION.json": "62b06d8c3c5850904c49f3c774d462220ae5f06601b5d58f384636951523f578",
+    "COHORT.json": "27bf5ff45108242dfffb90c35ea083bb3bfe2f7a55542303c517dffbf96380b1",
+    "metadata/manifests/partitions/cube-v1/episodes-seed-20260728.tsv": "2bb7dbe8faedcf58dc00669def093efeb9b70198fe8602a9f650b09c5adfcf8d",
+    "metadata/manifests/acid-alternative-v1/cube/c1-locked-confirmation.tsv": "e0a130728c43e8076dd642fb953c8abed67a84d4715b9499985deabe64a421e5",
+    "metadata/manifests/acid-alternative-v1/cube/d1-fresh-development.tsv": "9e5c3d336c44226dbd293c2f2c77427ef86941202d15874d509e884691cffcf4",
+    "metadata/manifests/acid-alternative-v1/cube/i1-confirmation-identification-episodes.tsv": "40b101ef7490de5bee46a018b73651600f967fbf3fcf7e1e661ba8c93c2ef1db",
+    "metadata/manifests/acid-alternative-v1/cube/r0-official-seed42.tsv": "7a72a2a3e1ea89b5ec8bb0a39807673621c2ae92e0c581b34276e0bc11f9279e",
+    "metadata/manifests/acid-alternative-v3-d2/cube/job-9000021/d2-fresh.tsv": "bd131f4fc43e69311cf9722dfd678abb7cf888fe067ddf00f7310ff866eb7388",
+    "metadata/manifests/gdp-cem-e11-d3/cube/job-9000022/d3-untouched.tsv": "641e55b7d4eba078c33923c9a5413673cfb38b827d295996ef7d09e425558b8c",
+    "metadata/manifests/gdp-cem-e13-d4/cube/job-9000023/d4-untouched.tsv": "979cfd73fec0ce04ae1ab3b472f4f644796289bb3374b70f90b30f0b49c85cc6",
+    "additional/metadata/experiments/gdp-cem-e14/development-run-20260823-99f92cbe/p2-manifests/33ae351f/cube/queries.tsv": "936acc3998a4adaa2e6661111802f093e030e2cd3619059b4dc0b71a76fcaf35",
+    "additional/metadata/experiments/gdp-cem-e18/development-run-20260827-182ed1e7/p2-manifests/cube/queries.tsv": "e5af2ac0acec6ebbcad26bc35c2723ff3c4bc09694f435f65aaac43cacedaf93",
+    "manifests/p1r1-dev/cube/p2-dev.tsv": "53d66bcce518a02cca2805d298691141e478e8089bd959c9e79588341b37c5b2",
+    "manifests/p1r1-p4/cube/p4-fresh.tsv": "26a7576a8394463d91a7613a4aae3544e1dcdfdb0101b1a6a48d0e8b784b217f",
+    "verifier-20261224/out/inputs-9000024/cube-confirm.tsv": "6f027a639df17e626c324019d3bf20950dad428594848fc68baf45b757dc2648",
+    "sage_combined": "f389290b2bff93a216f61cd163c8c8a7b727c9fd0db8a2fac648c117c35b861c"
+  },
+  "exclusions": [
+    {
+      "role": "metadata/manifests/acid-alternative-v1/cube/c1-locked-confirmation.tsv",
+      "assigned": 50,
+      "P2_removed": 0,
+      "P2_left": 1004,
+      "P3_removed": 0,
+      "P3_left": 950
+    },
+    {
+      "role": "metadata/manifests/acid-alternative-v1/cube/d1-fresh-development.tsv",
+      "assigned": 24,
+      "P2_removed": 24,
+      "P2_left": 980,
+      "P3_removed": 0,
+      "P3_left": 950
+    },
+    {
+      "role": "metadata/manifests/acid-alternative-v1/cube/i1-confirmation-identification-episodes.tsv",
+      "assigned": 200,
+      "P2_removed": 0,
+      "P2_left": 980,
+      "P3_removed": 0,
+      "P3_left": 950
+    },
+    {
+      "role": "metadata/manifests/acid-alternative-v1/cube/r0-official-seed42.tsv",
+      "assigned": 50,
+      "P2_removed": 4,
+      "P2_left": 976,
+      "P3_removed": 11,
+      "P3_left": 939
+    },
+    {
+      "role": "metadata/manifests/acid-alternative-v3-d2/cube/job-9000021/d2-fresh.tsv",
+      "assigned": 50,
+      "P2_removed": 0,
+      "P2_left": 976,
+      "P3_removed": 50,
+      "P3_left": 889
+    },
+    {
+      "role": "metadata/manifests/gdp-cem-e11-d3/cube/job-9000022/d3-untouched.tsv",
+      "assigned": 400,
+      "P2_removed": 0,
+      "P2_left": 976,
+      "P3_removed": 400,
+      "P3_left": 489
+    },
+    {
+      "role": "metadata/manifests/gdp-cem-e13-d4/cube/job-9000023/d4-untouched.tsv",
+      "assigned": 400,
+      "P2_removed": 0,
+      "P2_left": 976,
+      "P3_removed": 400,
+      "P3_left": 89
+    },
+    {
+      "role": "additional/metadata/experiments/gdp-cem-e14/development-run-20260823-99f92cbe/p2-manifests/33ae351f/cube/queries.tsv",
+      "assigned": 20,
+      "P2_removed": 20,
+      "P2_left": 956,
+      "P3_removed": 0,
+      "P3_left": 89
+    },
+    {
+      "role": "additional/metadata/experiments/gdp-cem-e18/development-run-20260827-182ed1e7/p2-manifests/cube/queries.tsv",
+      "assigned": 11,
+      "P2_removed": 9,
+      "P2_left": 947,
+      "P3_removed": 0,
+      "P3_left": 89
+    },
+    {
+      "role": "dtv_eff1",
+      "assigned": 320,
+      "P2_removed": 320,
+      "P2_left": 627,
+      "P3_removed": 0,
+      "P3_left": 89
+    },
+    {
+      "role": "dev",
+      "assigned": 100,
+      "P2_removed": 60,
+      "P2_left": 567,
+      "P3_removed": 0,
+      "P3_left": 89
+    },
+    {
+      "role": "p4",
+      "assigned": 400,
+      "P2_removed": 0,
+      "P2_left": 567,
+      "P3_removed": 0,
+      "P3_left": 89
+    },
+    {
+      "role": "cube_controller_calibration",
+      "assigned": 200,
+      "P2_removed": 10,
+      "P2_left": 557,
+      "P3_removed": 0,
+      "P3_left": 89
+    },
+    {
+      "role": "verifier_p4",
+      "assigned": 331,
+      "P2_removed": 0,
+      "P2_left": 557,
+      "P3_removed": 0,
+      "P3_left": 89
+    },
+    {
+      "role": "hierarchical_d75",
+      "assigned": 12,
+      "P2_removed": 0,
+      "P2_left": 557,
+      "P3_removed": 0,
+      "P3_left": 89
+    },
+    {
+      "role": "sage_e19",
+      "assigned": 162,
+      "P2_removed": 6,
+      "P2_left": 551,
+      "P3_removed": 0,
+      "P3_left": 89
+    }
+  ],
+  "capacity": {
+    "P2": 551,
+    "P3": 89
+  },
+  "n": 640,
+  "cube_confirm_sha256": "eb3e92960e8c8ba0cbfa49749c5a6af32fc084f48963853e0af8d4c615ed07bb",
+  "tiers_sha256": "611276f24dec1dec5bd78309c35a73d96b5ee1cc69e6f0e5f11a0389c1232f70",
+  "run_mode": "Prometheus with HDF5 length and offset checks",
+  "read_outcomes": false,
+  "read_state": false,
+  "filter_at_reset": false
+}

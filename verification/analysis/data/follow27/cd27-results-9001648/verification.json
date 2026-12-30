@@ -1,0 +1,46 @@
+{
+  "degenerate_calls": 0,
+  "evaluation": "9001631",
+  "frames": "9001630",
+  "models_and_code": {
+    "code_acid_alt_d2_models.py": "67635ebb05505210bca3e712e73e95c8f8e81c0ea873260f238cf8218e04b15c",
+    "code_build.py": "f849a05dfa54af58a5d88221ac8f24a0c9eeeab7944d749f1cdc1cd61f36bcff",
+    "code_control.py": "af7f228db251d9bd7d2d78439cd088637f21cc5164db48e69df8dd1ca930e663",
+    "code_run.py": "8c3535b4628a5bae03da75f60f3f63259730dbb55fb49de9a919b5070c1b6be9",
+    "code_runtime.py": "5cf0d48449cf0a7e7a65cb02d126f1ba2eb7a76f9b0a7143b64023bd6e813f9f",
+    "code_verification.py": "679c7b1c36655838df577a34b7b4ce4cb055586330a2889e4961fd6f6eef30e7",
+    "d_act_6101": "1eb2b5ae34551106ac97a61de604d1412e63685f22b3ab016835ffad99acb0f0",
+    "d_act_6102": "3608eafa4eb48c554baa78c7020ab3530b73f893e3a550ac594c94192580dd30",
+    "d_act_6103": "284036525a8400f48560c8c90f46b807ba97f7be418f972cfc382df3d3a991ed",
+    "d_free_6101": "27b6dc8c56345678556a7627517f8c7aa1c6030b1f2bf7847df4e3a084bda9ea",
+    "d_free_6102": "48569260c02224280a8fb95196d6c11d57d7babdb459c64b884063eea3a7edc8",
+    "d_free_6103": "82b531dc505799c1ecaca973c7f0f8577d488881b7dc08ceeb157bc31b27228f",
+    "p_act_6101": "7a91efd12acbe9681baef87ba08e22134e9b73194da19db5cb310644bfe30ef7",
+    "p_act_6102": "3046be6156793a4ee9ddf2e9dfa7a5cc4178e6f082b54ad4845d976dd91e7bfb",
+    "p_act_6103": "8b699f6e68d0f4a172ccc0d769ba699d6ac32f6c7b400d46bffdf9cba731470f",
+    "p_free_6101": "7dbc335293612831ab9a3d42d5db9ba605f966158f7a9e7a8ff2826f2a06a383",
+    "p_free_6102": "86eb2b57f62f5bea96afc26201bad717fda50bee845fceb2139a61bf58ae920c",
+    "p_free_6103": "281de8dd8b8d5c0dd3e9deaf309b0fc8705a7dae780ee966bd0a72145c3063ce",
+    "world_model": "5175b8d7a99b3c19aeee08027c666fb0562e316f14c36e74ac3a52ecce531e07"
+  },
+  "n_jobs": 75,
+  "n_pairs": 693,
+  "n_starts": 231,
+  "n_trials": 3465,
+  "plan_sha256": "2a7e21deb36d8d55600ff8a4829ba955826645ddb89ec00634e699f7c9b46f07",
+  "replacement_slots": {},
+  "replay_flags": [
+    344,
+    375
+  ],
+  "sha256": {
+    "PLAN.md": "2a7e21deb36d8d55600ff8a4829ba955826645ddb89ec00634e699f7c9b46f07",
+    "agcd.tsv": "9652acc6fd9a8f8f9aced97d286534f0fd91feb7c9c4c6a7b32502dcd15a60a8",
+    "agcd_eligibility.tsv": "d5104a4ecb0001700097c5b2d886d3acf1366235802f5d040325a57bbf9f6550",
+    "analysis.json": "5dadb71abb62e452fab77c196b61b3ad6661ce84a4d72fe76f95ddd41919b8c6",
+    "factor.tsv": "dfee5754ab3fd8ded139ba17b66e2e566f49544e68f98029bb904bd97e6a8bf6",
+    "jobs.csv": "c116e4b9138445ad1aede355a6e79c830b0bc03febd9f75ebd14c5379430170e",
+    "pilot.tsv": "bfbffc8db2a7e61695cabe42da6178f516adce7b165d8aca846e976dc1af89d8",
+    "trials.csv": "d2d48c1d71282bf4d68d06d8b4302aa19adaa38ba0b69789de7e340a4e81dc2b"
+  }
+}

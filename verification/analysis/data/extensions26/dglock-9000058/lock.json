@@ -1,0 +1,35 @@
+{
+  "development_job": "9000046",
+  "files": {
+    "trials.csv": "cfb0116f7ec0a0f15aa2d8bf730c7317aa7a19e272e883202dbe46a4e3262931",
+    "tuning.csv": "2d67816a84555d05daa9b00d8f3e797bbc589b7dc066fb2d48464b7895919f6d",
+    "verification.json": "cc8fd7746243da2990338b078c1c4854f9c8720ee8b98b6750f795a2dcbcb68e"
+  },
+  "grid": [
+    0.0,
+    0.005,
+    0.04,
+    0.07,
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "post_hoc": true,
+  "reuse": null,
+  "rule": "most hits at 50 commands then smallest weight",
+  "runner": {
+    "PLAN.md": "ef96cdf6f861ab2ca74d874e70c688d4b92f2b6b51f668a43ca0cdf269a86245",
+    "a2/train_residual_diffusion_pilot_20260816.py": "871ebc12c4af778031155f78b060e017c7060775d3f2e32bb49dc986925a52ad",
+    "direct/train.py": "2e33aa3c2194e6cb051fcff6a87044ca3e258fc7e694561f53d53b4aad898c2f",
+    "planner/control.py": "6a99c497037486acbc79039dcd8996f32273ab7c39f0ba04cce6205862bae966",
+    "planner/run.py": "a021018d377ebb8afbdb75bc0d7aa312daf8c19f3eece0ad922e89d5775fcb98",
+    "planner/verification.py": "ac9c823146b2a639605a50e7268eb62cde0aa6d0c4faac1dd8b4b98b736da22a",
+    "protocol.py": "66447272fe8e37e9943e12fb59c68d0c752697022729184b64efa510faed4afa",
+    "run.sh": "c2a3fe593894f786721e70af498e2de5e093bbff3cd053096aa2a0342cc518e0"
+  },
+  "seed": 6101,
+  "state": "locked",
+  "weight": 0.07
+}

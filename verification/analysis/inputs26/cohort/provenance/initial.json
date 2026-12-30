@@ -1,0 +1,70 @@
+{
+  "available": 884,
+  "exact_source_repeats": [
+    11138,
+    11891,
+    4593,
+    8081,
+    9370,
+    3126,
+    10684,
+    6238,
+    14226,
+    1479,
+    15368,
+    8699
+  ],
+  "exclusions": [
+    [
+      "Historical D2, D3 and D4",
+      850,
+      960
+    ],
+    [
+      "Earlier hierarchical searches",
+      12,
+      948
+    ],
+    [
+      "Controller calibration",
+      14,
+      934
+    ],
+    [
+      "Other recorded assignments",
+      0,
+      934
+    ],
+    [
+      "SAGE local ID precaution",
+      25,
+      909
+    ],
+    [
+      "AnyGoal local ID precaution",
+      13,
+      896
+    ],
+    [
+      "Fixed offset previously a replay start",
+      12,
+      884
+    ]
+  ],
+  "goals": [
+    "F",
+    "M16"
+  ],
+  "initial_p3": 1810,
+  "manifest_sha256": "ad97495e3d71c4b04a3425fe45a392aef02e23c3062d21b6339abd52f4f2f7e1",
+  "previous_offline_replay_ids": 1810,
+  "prior_replay_candidate_rows": 3072,
+  "selected": 300,
+  "selected_goals_seen_as_sources": 5,
+  "selected_goals_seen_as_targets": 4,
+  "selected_parents_in_prior_offline_replay": 300,
+  "selected_parents_in_prior_roles": 0,
+  "selected_source_repeats": 0,
+  "selected_sources_seen_as_targets": 8,
+  "strict_eligible": 0
+}

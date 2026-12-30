@@ -1,0 +1,33 @@
+{
+  "degenerate_calls": 0,
+  "manifest_sha256": "595814ddb18b018f351212ab07898b9247227fc064e6fc44293f00b1842b5d40",
+  "models": {
+    "d_act_6101": "de2586fe5e1d546f6250201566c14ed4f032073af24f825850a9dcfd3bc2c2fa",
+    "d_act_6102": "01151e91840f6a90d14c33ed184000be686de0dac9c8b08abe1b955b147d0c68",
+    "d_act_6103": "dd38ec0246aa670e3d1039ac2b1413771a9aa283e9b84a4794f3bbbf8e71b341",
+    "d_free_6101": "62648fe8318ece73cc867cbb687fd48984242e8f430977d135ece1ca825625b5",
+    "d_free_6102": "fd2ba48e7492ef2a3b948a6a734d042c1b783f7aa4867e54f4bcf5c93d26fc9a",
+    "d_free_6103": "3fef4d5479aadb1295fa3bf2df278e906d09307510f7dbc6ee8cf791d0b4a5c7",
+    "p_act_6101": "76187b8c123ece22f763b8e2f91b33c490f8bfb14b779930590d9afa5700ba72",
+    "p_act_6102": "23739f8b0bbe827437dc3564a52e906d0f74a78ebadccb3be46eae3fe14478aa",
+    "p_act_6103": "33bf644a7c2b98ef4ad7ce0a10a0f828a3be3ec41217d0ea29ecbc2faa3acc4c",
+    "p_free_6101": "26f661caa0a4ce5a9bcf826273edbaaeb378559b4b2c97ff98ee638b25e8c19e",
+    "p_free_6102": "1a63f6e0e80d8a65c5561fc1373f2c7ef447094ec1339fc44bcec4b42c0aedbb",
+    "p_free_6103": "cee7819140b7056230816d0d4d1ce303b9d96e1b97c5adae25097b8af923454c",
+    "world_model": "c3883fb585f4d97b628922a13a43441fe63e883808014d25312aca1793820659"
+  },
+  "paired": 1800,
+  "parents": 300,
+  "plan_sha256": "e4608e40ee0bcea097f9db9ca6f3ef2aa62e66096da6784606d79043c4a2ede2",
+  "sha256": {
+    "checks.json": "a920003d0cc121c2ea8e140a7c0a7b7faec51640417a75d695dd0f3361865bc2",
+    "goals.json": "595814ddb18b018f351212ab07898b9247227fc064e6fc44293f00b1842b5d40",
+    "jobs.csv": "f9c01fc5b8c88601e31c06e1a1f7ce36afe11f3ba431c011f8d1e1fadd048195",
+    "push.tsv": "c665919583fe1fab514334735de72ad35429dccf9ae9ba430dcab892e69d8dbf",
+    "screening.json": "93fe3b42da3f5e51a8e3b103de6cfb19c01ef4bcf39546fc14f6edccbfbe9fee",
+    "trials.csv": "4b35ff739fc692a55df28a224dd7cf8a373e1a7d5f133fc2b45476e4532562cb",
+    "validation.json": "16e966b852c4a19551a72dd94065fc175a129b6b2e1e2cbcb6ea59087a326efd"
+  },
+  "shared_starts": 900,
+  "trials": 9000
+}

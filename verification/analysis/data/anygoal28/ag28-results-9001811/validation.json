@@ -1,0 +1,512 @@
+{
+  "d_act_6101": {
+    "base_trainer_sha256": "871ebc12c4af778031155f78b060e017c7060775d3f2e32bb49dc986925a52ad",
+    "batch_size": 512,
+    "checkpoint": "final.pt",
+    "checkpoint_sha256": "de2586fe5e1d546f6250201566c14ed4f032073af24f825850a9dcfd3bc2c2fa",
+    "condition": "d_act",
+    "device": "cuda",
+    "digests": {
+      "latent_h5": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+      "latent_manifest": "d8e7dd2080edcf7dec20b57bccc929cc7a4a62691e4325244782ef414a9de2a7",
+      "transition_h5": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+      "transition_manifest": "cd9cc114942538c9af40f27f53cf7c77d42e62ff42282210c1b6b706953193ca"
+    },
+    "draw_sha256": {
+      "ids": "3d52784b4f141579537adc9ba8a15858dea328cd2035e7f6207c6c47ee310ac4",
+      "level_final": "571375f8ed55f3e9dda3f3b906e2df4e8f89c4a2fe176e83429568023b250550",
+      "noise_final": "bb4d1468355e6e509ca7d38693668b2fb6b67901534a7cb62601126633617323"
+    },
+    "elapsed_s": 712.770330829997,
+    "format_version": 1,
+    "gpu_name": "NVIDIA RTX A5000",
+    "initial_state_sha256": "5473d98955830d28d2c2ce2947a15b81709b6076cb0dc1e17dab1b8a52188c3b",
+    "latent_h5_sha256": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+    "model_config": {
+      "action_dim": 10,
+      "depth": 3,
+      "latent_dim": 192,
+      "noise_embedding_dim": 64,
+      "width": 384
+    },
+    "model_name": "residual_diffusion_x0",
+    "optimizer": "AdamW",
+    "parameter_count": 2026560,
+    "peak_allocated_bytes": 169224704,
+    "peak_lr": 0.0001,
+    "seed": 6101,
+    "smoke": false,
+    "split_sha256": {
+      "train": "2b6ec5b39aef5396a6ddd95859c7f355a2caa1604df0a15bbd0030b8a730c9f8",
+      "val": "d44d61b384a33c367c068110927b7c03810a52b73591b057ad746a294448dee8"
+    },
+    "stats_sha256": {
+      "latent_mean": "4da034a5b2c44cee311c0968361cee978ee2e87ddfc303778ec10f491d25e8d0",
+      "latent_std": "307a77ade87506b1a02f52c1a82863a1cceb24416dd4f4a56ba1f757d4796036",
+      "planner_primitive_action_mean": "f92a9df8eb12413302ce6d406930d4bf20b78a2b2296e38cc8ac3f70f587642c",
+      "planner_primitive_action_std": "a9316de351bab040e6add3a1968188397dfd9a8d211f5757310a1093d01126a1",
+      "residual_mean": "cdcbe227ad8033d6ebf29c0862d58fbbfc584de0a7151a8868fbf152efe4a387",
+      "residual_std": "9bba675debb354a1a0aca6c7ace11ad8e71b40b8ae7534e8258279ef6ba06f08"
+    },
+    "status": "ok",
+    "step": 100000,
+    "steps": 100000,
+    "task": "pusht",
+    "torch_version": "2.5.1+cu121",
+    "train_rows": 1419794,
+    "trainer_sha256": "b884e449976f46ac4c8c80b8ca22c598b4ab7312dc16fd6d7bb4f3708b58831d",
+    "training_design": {
+      "action_input": "recorded",
+      "batch_size": 512,
+      "change_input": "corrupted",
+      "condition_dropout": 0.0,
+      "condition_present": 0,
+      "contrastive_weight": 0.0,
+      "endpoint": "final",
+      "sigmas": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "target": "standardized_clean_change"
+    },
+    "transition_h5_sha256": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+    "validation": {
+      "absent_channels_checked": true,
+      "by_sigma": {
+        "0.25": 0.015409702884339497,
+        "1.0": 0.02170386906396423,
+        "4.0": 0.03406453946883383
+      },
+      "pairs": 100000,
+      "x0_mse": 0.023726037139045846
+    },
+    "validation_rows": 100000,
+    "weight_decay": 0.0001
+  },
+  "d_act_6102": {
+    "base_trainer_sha256": "871ebc12c4af778031155f78b060e017c7060775d3f2e32bb49dc986925a52ad",
+    "batch_size": 512,
+    "checkpoint": "final.pt",
+    "checkpoint_sha256": "01151e91840f6a90d14c33ed184000be686de0dac9c8b08abe1b955b147d0c68",
+    "condition": "d_act",
+    "device": "cuda",
+    "digests": {
+      "latent_h5": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+      "latent_manifest": "d8e7dd2080edcf7dec20b57bccc929cc7a4a62691e4325244782ef414a9de2a7",
+      "transition_h5": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+      "transition_manifest": "cd9cc114942538c9af40f27f53cf7c77d42e62ff42282210c1b6b706953193ca"
+    },
+    "draw_sha256": {
+      "ids": "05254c38f954d795400eaae0b3513b0a862a4761d5a5485b556f2a2619d47378",
+      "level_final": "78e968f0b9f6f058bb6b530b8a581316bf780cbd82cb21765519099e13836c4c",
+      "noise_final": "02731a1575aaab88ad132ca9339f1a7b8b521ed918bdb2c1ea6761f3eb870a81"
+    },
+    "elapsed_s": 611.638129496001,
+    "format_version": 1,
+    "gpu_name": "NVIDIA RTX A5000",
+    "initial_state_sha256": "d732d4e8310f57de58fecfd5ae57d7a1d67bb321a12c3c502477055103a02c03",
+    "latent_h5_sha256": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+    "model_config": {
+      "action_dim": 10,
+      "depth": 3,
+      "latent_dim": 192,
+      "noise_embedding_dim": 64,
+      "width": 384
+    },
+    "model_name": "residual_diffusion_x0",
+    "optimizer": "AdamW",
+    "parameter_count": 2026560,
+    "peak_allocated_bytes": 169224704,
+    "peak_lr": 0.0001,
+    "seed": 6102,
+    "smoke": false,
+    "split_sha256": {
+      "train": "2b6ec5b39aef5396a6ddd95859c7f355a2caa1604df0a15bbd0030b8a730c9f8",
+      "val": "d44d61b384a33c367c068110927b7c03810a52b73591b057ad746a294448dee8"
+    },
+    "stats_sha256": {
+      "latent_mean": "4da034a5b2c44cee311c0968361cee978ee2e87ddfc303778ec10f491d25e8d0",
+      "latent_std": "307a77ade87506b1a02f52c1a82863a1cceb24416dd4f4a56ba1f757d4796036",
+      "planner_primitive_action_mean": "f92a9df8eb12413302ce6d406930d4bf20b78a2b2296e38cc8ac3f70f587642c",
+      "planner_primitive_action_std": "a9316de351bab040e6add3a1968188397dfd9a8d211f5757310a1093d01126a1",
+      "residual_mean": "cdcbe227ad8033d6ebf29c0862d58fbbfc584de0a7151a8868fbf152efe4a387",
+      "residual_std": "9bba675debb354a1a0aca6c7ace11ad8e71b40b8ae7534e8258279ef6ba06f08"
+    },
+    "status": "ok",
+    "step": 100000,
+    "steps": 100000,
+    "task": "pusht",
+    "torch_version": "2.5.1+cu121",
+    "train_rows": 1419794,
+    "trainer_sha256": "b884e449976f46ac4c8c80b8ca22c598b4ab7312dc16fd6d7bb4f3708b58831d",
+    "training_design": {
+      "action_input": "recorded",
+      "batch_size": 512,
+      "change_input": "corrupted",
+      "condition_dropout": 0.0,
+      "condition_present": 0,
+      "contrastive_weight": 0.0,
+      "endpoint": "final",
+      "sigmas": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "target": "standardized_clean_change"
+    },
+    "transition_h5_sha256": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+    "validation": {
+      "absent_channels_checked": true,
+      "by_sigma": {
+        "0.25": 0.015351495812481736,
+        "1.0": 0.021598178869943953,
+        "4.0": 0.03391348072989844
+      },
+      "pairs": 100000,
+      "x0_mse": 0.023621051804108038
+    },
+    "validation_rows": 100000,
+    "weight_decay": 0.0001
+  },
+  "d_act_6103": {
+    "base_trainer_sha256": "871ebc12c4af778031155f78b060e017c7060775d3f2e32bb49dc986925a52ad",
+    "batch_size": 512,
+    "checkpoint": "final.pt",
+    "checkpoint_sha256": "dd38ec0246aa670e3d1039ac2b1413771a9aa283e9b84a4794f3bbbf8e71b341",
+    "condition": "d_act",
+    "device": "cuda",
+    "digests": {
+      "latent_h5": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+      "latent_manifest": "d8e7dd2080edcf7dec20b57bccc929cc7a4a62691e4325244782ef414a9de2a7",
+      "transition_h5": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+      "transition_manifest": "cd9cc114942538c9af40f27f53cf7c77d42e62ff42282210c1b6b706953193ca"
+    },
+    "draw_sha256": {
+      "ids": "8c991eb873282e418d2298ca1d03d8d0e4435520a6e7e5e65f1755e7022c07ec",
+      "level_final": "f29313b6ac59a26bb7633fb07bed4f3f5fb10852306baa1f14433e1381567a96",
+      "noise_final": "571375f8ed55f3e9dda3f3b906e2df4e8f89c4a2fe176e83429568023b250550"
+    },
+    "elapsed_s": 733.4786782870069,
+    "format_version": 1,
+    "gpu_name": "NVIDIA RTX A5000",
+    "initial_state_sha256": "46bfa932de21204b7ffa74fa3d12a6f651ae3afbeed9cb161e73c8bd7342f84a",
+    "latent_h5_sha256": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+    "model_config": {
+      "action_dim": 10,
+      "depth": 3,
+      "latent_dim": 192,
+      "noise_embedding_dim": 64,
+      "width": 384
+    },
+    "model_name": "residual_diffusion_x0",
+    "optimizer": "AdamW",
+    "parameter_count": 2026560,
+    "peak_allocated_bytes": 169224704,
+    "peak_lr": 0.0001,
+    "seed": 6103,
+    "smoke": false,
+    "split_sha256": {
+      "train": "2b6ec5b39aef5396a6ddd95859c7f355a2caa1604df0a15bbd0030b8a730c9f8",
+      "val": "d44d61b384a33c367c068110927b7c03810a52b73591b057ad746a294448dee8"
+    },
+    "stats_sha256": {
+      "latent_mean": "4da034a5b2c44cee311c0968361cee978ee2e87ddfc303778ec10f491d25e8d0",
+      "latent_std": "307a77ade87506b1a02f52c1a82863a1cceb24416dd4f4a56ba1f757d4796036",
+      "planner_primitive_action_mean": "f92a9df8eb12413302ce6d406930d4bf20b78a2b2296e38cc8ac3f70f587642c",
+      "planner_primitive_action_std": "a9316de351bab040e6add3a1968188397dfd9a8d211f5757310a1093d01126a1",
+      "residual_mean": "cdcbe227ad8033d6ebf29c0862d58fbbfc584de0a7151a8868fbf152efe4a387",
+      "residual_std": "9bba675debb354a1a0aca6c7ace11ad8e71b40b8ae7534e8258279ef6ba06f08"
+    },
+    "status": "ok",
+    "step": 100000,
+    "steps": 100000,
+    "task": "pusht",
+    "torch_version": "2.5.1+cu121",
+    "train_rows": 1419794,
+    "trainer_sha256": "b884e449976f46ac4c8c80b8ca22c598b4ab7312dc16fd6d7bb4f3708b58831d",
+    "training_design": {
+      "action_input": "recorded",
+      "batch_size": 512,
+      "change_input": "corrupted",
+      "condition_dropout": 0.0,
+      "condition_present": 0,
+      "contrastive_weight": 0.0,
+      "endpoint": "final",
+      "sigmas": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "target": "standardized_clean_change"
+    },
+    "transition_h5_sha256": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+    "validation": {
+      "absent_channels_checked": true,
+      "by_sigma": {
+        "0.25": 0.01546543231954449,
+        "1.0": 0.021531823627174602,
+        "4.0": 0.033867086164740615
+      },
+      "pairs": 100000,
+      "x0_mse": 0.023621447370486565
+    },
+    "validation_rows": 100000,
+    "weight_decay": 0.0001
+  },
+  "d_free_6101": {
+    "base_trainer_sha256": "871ebc12c4af778031155f78b060e017c7060775d3f2e32bb49dc986925a52ad",
+    "batch_size": 512,
+    "checkpoint": "final.pt",
+    "checkpoint_sha256": "62648fe8318ece73cc867cbb687fd48984242e8f430977d135ece1ca825625b5",
+    "condition": "d_free",
+    "device": "cuda",
+    "digests": {
+      "latent_h5": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+      "latent_manifest": "d8e7dd2080edcf7dec20b57bccc929cc7a4a62691e4325244782ef414a9de2a7",
+      "transition_h5": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+      "transition_manifest": "cd9cc114942538c9af40f27f53cf7c77d42e62ff42282210c1b6b706953193ca"
+    },
+    "draw_sha256": {
+      "ids": "3d52784b4f141579537adc9ba8a15858dea328cd2035e7f6207c6c47ee310ac4",
+      "level_final": "571375f8ed55f3e9dda3f3b906e2df4e8f89c4a2fe176e83429568023b250550",
+      "noise_final": "bb4d1468355e6e509ca7d38693668b2fb6b67901534a7cb62601126633617323"
+    },
+    "elapsed_s": 736.3990547720023,
+    "format_version": 1,
+    "gpu_name": "NVIDIA RTX A5000",
+    "initial_state_sha256": "5473d98955830d28d2c2ce2947a15b81709b6076cb0dc1e17dab1b8a52188c3b",
+    "latent_h5_sha256": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+    "model_config": {
+      "action_dim": 10,
+      "depth": 3,
+      "latent_dim": 192,
+      "noise_embedding_dim": 64,
+      "width": 384
+    },
+    "model_name": "residual_diffusion_x0",
+    "optimizer": "AdamW",
+    "parameter_count": 2026560,
+    "peak_allocated_bytes": 169536000,
+    "peak_lr": 0.0001,
+    "seed": 6101,
+    "smoke": false,
+    "split_sha256": {
+      "train": "2b6ec5b39aef5396a6ddd95859c7f355a2caa1604df0a15bbd0030b8a730c9f8",
+      "val": "d44d61b384a33c367c068110927b7c03810a52b73591b057ad746a294448dee8"
+    },
+    "stats_sha256": {
+      "latent_mean": "4da034a5b2c44cee311c0968361cee978ee2e87ddfc303778ec10f491d25e8d0",
+      "latent_std": "307a77ade87506b1a02f52c1a82863a1cceb24416dd4f4a56ba1f757d4796036",
+      "planner_primitive_action_mean": "f92a9df8eb12413302ce6d406930d4bf20b78a2b2296e38cc8ac3f70f587642c",
+      "planner_primitive_action_std": "a9316de351bab040e6add3a1968188397dfd9a8d211f5757310a1093d01126a1",
+      "residual_mean": "cdcbe227ad8033d6ebf29c0862d58fbbfc584de0a7151a8868fbf152efe4a387",
+      "residual_std": "9bba675debb354a1a0aca6c7ace11ad8e71b40b8ae7534e8258279ef6ba06f08"
+    },
+    "status": "ok",
+    "step": 100000,
+    "steps": 100000,
+    "task": "pusht",
+    "torch_version": "2.5.1+cu121",
+    "train_rows": 1419794,
+    "trainer_sha256": "b884e449976f46ac4c8c80b8ca22c598b4ab7312dc16fd6d7bb4f3708b58831d",
+    "training_design": {
+      "action_input": "zeros",
+      "batch_size": 512,
+      "change_input": "corrupted",
+      "condition_dropout": 0.0,
+      "condition_present": 0,
+      "contrastive_weight": 0.0,
+      "endpoint": "final",
+      "sigmas": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "target": "standardized_clean_change"
+    },
+    "transition_h5_sha256": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+    "validation": {
+      "absent_channels_checked": true,
+      "by_sigma": {
+        "0.25": 0.016157104774843903,
+        "1.0": 0.031800521725163566,
+        "4.0": 0.12051734698661604
+      },
+      "pairs": 100000,
+      "x0_mse": 0.056158324495541166
+    },
+    "validation_rows": 100000,
+    "weight_decay": 0.0001
+  },
+  "d_free_6102": {
+    "base_trainer_sha256": "871ebc12c4af778031155f78b060e017c7060775d3f2e32bb49dc986925a52ad",
+    "batch_size": 512,
+    "checkpoint": "final.pt",
+    "checkpoint_sha256": "fd2ba48e7492ef2a3b948a6a734d042c1b783f7aa4867e54f4bcf5c93d26fc9a",
+    "condition": "d_free",
+    "device": "cuda",
+    "digests": {
+      "latent_h5": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+      "latent_manifest": "d8e7dd2080edcf7dec20b57bccc929cc7a4a62691e4325244782ef414a9de2a7",
+      "transition_h5": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+      "transition_manifest": "cd9cc114942538c9af40f27f53cf7c77d42e62ff42282210c1b6b706953193ca"
+    },
+    "draw_sha256": {
+      "ids": "05254c38f954d795400eaae0b3513b0a862a4761d5a5485b556f2a2619d47378",
+      "level_final": "78e968f0b9f6f058bb6b530b8a581316bf780cbd82cb21765519099e13836c4c",
+      "noise_final": "02731a1575aaab88ad132ca9339f1a7b8b521ed918bdb2c1ea6761f3eb870a81"
+    },
+    "elapsed_s": 692.9059728959983,
+    "format_version": 1,
+    "gpu_name": "NVIDIA RTX A5000",
+    "initial_state_sha256": "d732d4e8310f57de58fecfd5ae57d7a1d67bb321a12c3c502477055103a02c03",
+    "latent_h5_sha256": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+    "model_config": {
+      "action_dim": 10,
+      "depth": 3,
+      "latent_dim": 192,
+      "noise_embedding_dim": 64,
+      "width": 384
+    },
+    "model_name": "residual_diffusion_x0",
+    "optimizer": "AdamW",
+    "parameter_count": 2026560,
+    "peak_allocated_bytes": 169536000,
+    "peak_lr": 0.0001,
+    "seed": 6102,
+    "smoke": false,
+    "split_sha256": {
+      "train": "2b6ec5b39aef5396a6ddd95859c7f355a2caa1604df0a15bbd0030b8a730c9f8",
+      "val": "d44d61b384a33c367c068110927b7c03810a52b73591b057ad746a294448dee8"
+    },
+    "stats_sha256": {
+      "latent_mean": "4da034a5b2c44cee311c0968361cee978ee2e87ddfc303778ec10f491d25e8d0",
+      "latent_std": "307a77ade87506b1a02f52c1a82863a1cceb24416dd4f4a56ba1f757d4796036",
+      "planner_primitive_action_mean": "f92a9df8eb12413302ce6d406930d4bf20b78a2b2296e38cc8ac3f70f587642c",
+      "planner_primitive_action_std": "a9316de351bab040e6add3a1968188397dfd9a8d211f5757310a1093d01126a1",
+      "residual_mean": "cdcbe227ad8033d6ebf29c0862d58fbbfc584de0a7151a8868fbf152efe4a387",
+      "residual_std": "9bba675debb354a1a0aca6c7ace11ad8e71b40b8ae7534e8258279ef6ba06f08"
+    },
+    "status": "ok",
+    "step": 100000,
+    "steps": 100000,
+    "task": "pusht",
+    "torch_version": "2.5.1+cu121",
+    "train_rows": 1419794,
+    "trainer_sha256": "b884e449976f46ac4c8c80b8ca22c598b4ab7312dc16fd6d7bb4f3708b58831d",
+    "training_design": {
+      "action_input": "zeros",
+      "batch_size": 512,
+      "change_input": "corrupted",
+      "condition_dropout": 0.0,
+      "condition_present": 0,
+      "contrastive_weight": 0.0,
+      "endpoint": "final",
+      "sigmas": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "target": "standardized_clean_change"
+    },
+    "transition_h5_sha256": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+    "validation": {
+      "absent_channels_checked": true,
+      "by_sigma": {
+        "0.25": 0.01606833792782389,
+        "1.0": 0.03174419260663795,
+        "4.0": 0.12083605397402543
+      },
+      "pairs": 100000,
+      "x0_mse": 0.056216194836162414
+    },
+    "validation_rows": 100000,
+    "weight_decay": 0.0001
+  },
+  "d_free_6103": {
+    "base_trainer_sha256": "871ebc12c4af778031155f78b060e017c7060775d3f2e32bb49dc986925a52ad",
+    "batch_size": 512,
+    "checkpoint": "final.pt",
+    "checkpoint_sha256": "3fef4d5479aadb1295fa3bf2df278e906d09307510f7dbc6ee8cf791d0b4a5c7",
+    "condition": "d_free",
+    "device": "cuda",
+    "digests": {
+      "latent_h5": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+      "latent_manifest": "d8e7dd2080edcf7dec20b57bccc929cc7a4a62691e4325244782ef414a9de2a7",
+      "transition_h5": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+      "transition_manifest": "cd9cc114942538c9af40f27f53cf7c77d42e62ff42282210c1b6b706953193ca"
+    },
+    "draw_sha256": {
+      "ids": "8c991eb873282e418d2298ca1d03d8d0e4435520a6e7e5e65f1755e7022c07ec",
+      "level_final": "f29313b6ac59a26bb7633fb07bed4f3f5fb10852306baa1f14433e1381567a96",
+      "noise_final": "571375f8ed55f3e9dda3f3b906e2df4e8f89c4a2fe176e83429568023b250550"
+    },
+    "elapsed_s": 749.8974353470257,
+    "format_version": 1,
+    "gpu_name": "NVIDIA RTX A5000",
+    "initial_state_sha256": "46bfa932de21204b7ffa74fa3d12a6f651ae3afbeed9cb161e73c8bd7342f84a",
+    "latent_h5_sha256": "5c8ad694712c202ce6114f68d8155a41e2cf88c1c86d1dd442f70e29dc90e7e8",
+    "model_config": {
+      "action_dim": 10,
+      "depth": 3,
+      "latent_dim": 192,
+      "noise_embedding_dim": 64,
+      "width": 384
+    },
+    "model_name": "residual_diffusion_x0",
+    "optimizer": "AdamW",
+    "parameter_count": 2026560,
+    "peak_allocated_bytes": 169536000,
+    "peak_lr": 0.0001,
+    "seed": 6103,
+    "smoke": false,
+    "split_sha256": {
+      "train": "2b6ec5b39aef5396a6ddd95859c7f355a2caa1604df0a15bbd0030b8a730c9f8",
+      "val": "d44d61b384a33c367c068110927b7c03810a52b73591b057ad746a294448dee8"
+    },
+    "stats_sha256": {
+      "latent_mean": "4da034a5b2c44cee311c0968361cee978ee2e87ddfc303778ec10f491d25e8d0",
+      "latent_std": "307a77ade87506b1a02f52c1a82863a1cceb24416dd4f4a56ba1f757d4796036",
+      "planner_primitive_action_mean": "f92a9df8eb12413302ce6d406930d4bf20b78a2b2296e38cc8ac3f70f587642c",
+      "planner_primitive_action_std": "a9316de351bab040e6add3a1968188397dfd9a8d211f5757310a1093d01126a1",
+      "residual_mean": "cdcbe227ad8033d6ebf29c0862d58fbbfc584de0a7151a8868fbf152efe4a387",
+      "residual_std": "9bba675debb354a1a0aca6c7ace11ad8e71b40b8ae7534e8258279ef6ba06f08"
+    },
+    "status": "ok",
+    "step": 100000,
+    "steps": 100000,
+    "task": "pusht",
+    "torch_version": "2.5.1+cu121",
+    "train_rows": 1419794,
+    "trainer_sha256": "b884e449976f46ac4c8c80b8ca22c598b4ab7312dc16fd6d7bb4f3708b58831d",
+    "training_design": {
+      "action_input": "zeros",
+      "batch_size": 512,
+      "change_input": "corrupted",
+      "condition_dropout": 0.0,
+      "condition_present": 0,
+      "contrastive_weight": 0.0,
+      "endpoint": "final",
+      "sigmas": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "target": "standardized_clean_change"
+    },
+    "transition_h5_sha256": "f21c7db64df174c73ab5f7c278c136590f378371ed668291dfecb59d6c6989f5",
+    "validation": {
+      "absent_channels_checked": true,
+      "by_sigma": {
+        "0.25": 0.0160084271243494,
+        "1.0": 0.031644826443663336,
+        "4.0": 0.1196066522540513
+      },
+      "pairs": 100000,
+      "x0_mse": 0.055753301940688005
+    },
+    "validation_rows": 100000,
+    "weight_decay": 0.0001
+  }
+}

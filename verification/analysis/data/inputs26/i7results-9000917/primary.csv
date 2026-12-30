@@ -1,0 +1,4 @@
+task,horizon,goal,seed,parents,kind,contrast,trials,successes,wins,losses,both,neither,count_difference,estimate,low95,high95,low_adj,high_adj,leading
+pusht,50,all,all,300,interaction,command_by_copy,1800,,,,,,29,1.611111111111111,-0.8333333333333333,4.0,-1.3888888888888888,4.555555555555555,1
+cube,50,F,all,300,pair,randomized - permuted,900,,127,87,322,364,40,4.444444444444445,1.0,7.888888888888888,0.2222222222222222,8.777777777777777,1
+cube,50,F,all,300,interaction,noise_high_minus_low,900,,,,,,52,5.777777777777778,3.1111111111111107,8.444444444444445,2.5555555555555554,9.11111111111111,1
