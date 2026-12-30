@@ -10,6 +10,14 @@ On 300 Cube starts outside the goal, plain search succeeded in 473 (52.56%) of 9
 
 The frozen LeWorldModel always received the intended commands. All four verifiers predicted the same standardized change and received the current state and noise level. **P0** saw neither the commands nor the noisy copy. **P+** saw the commands, **D0** the copy and **D+** both. The main four-way comparison used a common weight of 0.25. We count success on any of commands 1–50. The cross-entropy method (CEM) scores 300 candidates per round for 30 rounds. It may replan after command 25.
 
+## Additional checks on Cube and PushT
+
+On the same 300 initially unmet Cube goals, the copy-only verifier solved 714 of 900 trials. ACID solved 583, round trip 590 and Forward 688. The corresponding leads were **14.56 [9.44, 19.78]**, **13.78 [9.33, 18.44]** and **2.89 [0.44, 5.44]** points. These intervals adjust for three comparisons. We planned the three runs after seeing the earlier sample and the copy-only and plain CEM outcomes on this sample. The [paired analysis](followups/cube-comparisons/) gives the results for both samples, the [plan](followups/cube-comparisons/PLAN.md) and the [seed counts](followups/cube-comparisons/tables/cube-rates.csv).
+
+When a scripted controller supplied the Cube goals, the gain from the copy alone over plain search fell from 26.78 to 10.56 points. The drop was 16.22 [10.67, 21.78]. On recorded goals the tuned copy-only verifier beat a tuned state reconstruction penalty by 5.78 [2.78, 8.89] points. Both intervals use 97.5% coverage. See [goal construction, weight selection and results](followups/goal-state/RESULTS.md).
+
+On four shifted PushT sets at a common weight of 0.25, commands alone gained 7.89 points over a verifier given only the current state but just 0.31 over plain CEM. The copy alone lost 4.33 points against plain CEM and both inputs gained 1.00. This [exploratory summary](followups/cube-comparisons/tables/pusht.csv) gives equal weight to the two controller samples, Antigoal and StackT.
+
 ## Cube-Diagonal and PushT weight selection
 
 On Cube-Diagonal we kept all 231 windows outside the goal among the 400 from the rankings study. We used the same four verifier fits per seed as on standard Cube, each at weight 0.25. We repeated plain CEM with the same starting conditions and draws. We scored cube position alone. The arm need not repeat the demonstration's grasp. This test changes the episodes and the grasps together. Copy only gained +23.67 pp over CEM (97.5% interval [+18.61, +28.86]). Providing the commands as well added +3.17 pp (descriptive 95% interval [+0.43, +6.06]).
@@ -530,6 +538,8 @@ For each of 516 first decisions and 138 second decisions we examined four saved 
 The penalty changed at least one selection in 2,411 of the 2,616 sampled rounds. These are comparisons within a round of the matched search. Separate plain runs can visit different pools. The final binary outcomes of Matched differed from Masked, Permuted, Copy only and Plain in 19, 17, 20 and 21 trials respectively.
 
 ## Compute and provenance
+
+The [scripted goals and state reconstruction study](followups/goal-state/RESULTS.md#compute) used 30.34 GPU-hours and the [three additional Cube runs](followups/cube-comparisons/compute.csv) used 7.38. These add 37.72 GPU-hours to the earlier campaigns.
 
 The reported campaigns used **about 450 GPU-hours** through 29 December. The total through 27 December was about 438 hours, including 46.94 for the first transfer tests and 29.07 for Cube-Diagonal and PushT weight selection. The final Antigoal and StackT runs added 42,452 GPU-seconds (11.7922 GPU-hours) across 72 RTX A5000 allocations. The CPU-only collection job is excluded.
 

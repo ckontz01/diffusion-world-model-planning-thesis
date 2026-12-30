@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="508" viewBox="0 0 1060 508" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="565" viewBox="0 0 1060 565" role="img" aria-labelledby="title desc">
 <title id="title">Gain in planning success from showing commands to the verifier</title>
-<desc id="desc">The command gain is smaller with a noisy copy on both Cube tasks. On PushT the difference between gains is uncertain.</desc>
-<rect width="1060" height="508" fill="#ffffff"/>
+<desc id="desc">The command gain is smaller with a noisy copy on all three Cube goal sets. On PushT the difference between gains is uncertain.</desc>
+<rect width="1060" height="565" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="28" y="38" text-anchor="start" font-size="25" font-weight="700" fill="#142e45">What do the commands add?</text>
 <text x="28" y="66" text-anchor="start" font-size="17" font-weight="400" fill="#4b6376">Change in success after giving the verifier access to the proposed commands, in percentage points</text>
@@ -10,23 +10,23 @@
 <text x="865" y="106" text-anchor="end" font-size="17" font-weight="700" fill="#00699f">No copy</text>
 <rect x="888.5" y="94.5" width="11" height="11" fill="#ad430b"/>
 <text x="1000" y="106" text-anchor="end" font-size="17" font-weight="700" fill="#ad430b">With copy</text>
-<line x1="226" y1="122" x2="226" y2="408" stroke="#e4e9ec" stroke-width="1"/>
+<line x1="226" y1="122" x2="226" y2="465" stroke="#e4e9ec" stroke-width="1"/>
 <text x="226.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">−5</text>
-<line x1="289" y1="122" x2="289" y2="408" stroke="#9babb7" stroke-width="1.8"/>
+<line x1="289" y1="122" x2="289" y2="465" stroke="#9babb7" stroke-width="1.8"/>
 <text x="289.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">0</text>
-<line x1="352" y1="122" x2="352" y2="408" stroke="#e4e9ec" stroke-width="1"/>
+<line x1="352" y1="122" x2="352" y2="465" stroke="#e4e9ec" stroke-width="1"/>
 <text x="352.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">5</text>
-<line x1="415" y1="122" x2="415" y2="408" stroke="#e4e9ec" stroke-width="1"/>
+<line x1="415" y1="122" x2="415" y2="465" stroke="#e4e9ec" stroke-width="1"/>
 <text x="415.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">10</text>
-<line x1="478" y1="122" x2="478" y2="408" stroke="#e4e9ec" stroke-width="1"/>
+<line x1="478" y1="122" x2="478" y2="465" stroke="#e4e9ec" stroke-width="1"/>
 <text x="478.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">15</text>
-<line x1="541" y1="122" x2="541" y2="408" stroke="#e4e9ec" stroke-width="1"/>
+<line x1="541" y1="122" x2="541" y2="465" stroke="#e4e9ec" stroke-width="1"/>
 <text x="541.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">20</text>
-<line x1="604" y1="122" x2="604" y2="408" stroke="#e4e9ec" stroke-width="1"/>
+<line x1="604" y1="122" x2="604" y2="465" stroke="#e4e9ec" stroke-width="1"/>
 <text x="604.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">25</text>
-<line x1="667" y1="122" x2="667" y2="408" stroke="#e4e9ec" stroke-width="1"/>
+<line x1="667" y1="122" x2="667" y2="465" stroke="#e4e9ec" stroke-width="1"/>
 <text x="667.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">30</text>
-<line x1="730" y1="122" x2="730" y2="408" stroke="#e4e9ec" stroke-width="1"/>
+<line x1="730" y1="122" x2="730" y2="465" stroke="#e4e9ec" stroke-width="1"/>
 <text x="730.0" y="106" text-anchor="middle" font-size="15" font-weight="400" fill="#4b6376">35</text>
 <line x1="28" y1="121" x2="1032" y2="121" stroke="#bccad3" stroke-width="1"/>
 <text x="28" y="157" text-anchor="start" font-size="18" font-weight="700" fill="#142e45">Cube</text>
@@ -41,55 +41,67 @@
 <rect x="289.044" y="153.5" width="11" height="11" fill="#ad430b"/>
 <text x="1000" y="157" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">+0.44</text>
 <line x1="28" y1="179" x2="1032" y2="179" stroke="#dee6eb" stroke-width="1"/>
-<text x="28" y="214" text-anchor="start" font-size="18" font-weight="700" fill="#142e45">Cube-Diagonal</text>
-<line x1="521.722" y1="200" x2="628.948" y2="200" stroke="#00699f" stroke-width="2.6"/>
-<line x1="521.722" y1="196" x2="521.722" y2="204" stroke="#00699f" stroke-width="1.7"/>
-<line x1="628.948" y1="196" x2="628.948" y2="204" stroke="#00699f" stroke-width="1.7"/>
-<circle cx="574.516" cy="200" r="6" fill="#00699f"/>
-<text x="865" y="214" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+22.66</text>
-<line x1="294.418" y1="216" x2="365.356" y2="216" stroke="#ad430b" stroke-width="2.6"/>
-<line x1="294.418" y1="212" x2="294.418" y2="220" stroke="#ad430b" stroke-width="1.7"/>
-<line x1="365.356" y1="212" x2="365.356" y2="220" stroke="#ad430b" stroke-width="1.7"/>
-<rect x="323.442" y="210.5" width="11" height="11" fill="#ad430b"/>
-<text x="1000" y="214" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">+3.17</text>
+<text x="28" y="214" text-anchor="start" font-size="18" font-weight="700" fill="#142e45">Scripted Cube</text>
+<line x1="562.042" y1="200" x2="661.456" y2="200" stroke="#00699f" stroke-width="2.6"/>
+<line x1="562.042" y1="196" x2="562.042" y2="204" stroke="#00699f" stroke-width="1.7"/>
+<line x1="661.456" y1="196" x2="661.456" y2="204" stroke="#00699f" stroke-width="1.7"/>
+<circle cx="611.056" cy="200" r="6" fill="#00699f"/>
+<text x="865" y="214" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+25.56</text>
+<line x1="340.786" y1="216" x2="403.786" y2="216" stroke="#ad430b" stroke-width="2.6"/>
+<line x1="340.786" y1="212" x2="340.786" y2="220" stroke="#ad430b" stroke-width="1.7"/>
+<line x1="403.786" y1="212" x2="403.786" y2="220" stroke="#ad430b" stroke-width="1.7"/>
+<rect x="366.156" y="210.5" width="11" height="11" fill="#ad430b"/>
+<text x="1000" y="214" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">+6.56</text>
 <line x1="28" y1="236" x2="1032" y2="236" stroke="#dee6eb" stroke-width="1"/>
-<text x="28" y="271" text-anchor="start" font-size="18" font-weight="700" fill="#142e45">PushT, both goals</text>
-<line x1="330.328" y1="257" x2="380.728" y2="257" stroke="#00699f" stroke-width="2.6"/>
-<line x1="330.328" y1="253" x2="330.328" y2="261" stroke="#00699f" stroke-width="1.7"/>
-<line x1="380.728" y1="253" x2="380.728" y2="261" stroke="#00699f" stroke-width="1.7"/>
-<circle cx="355.528" cy="257" r="6" fill="#00699f"/>
-<text x="865" y="271" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+5.28</text>
-<line x1="312.814" y1="273" x2="358.3" y2="273" stroke="#ad430b" stroke-width="2.6"/>
-<line x1="312.814" y1="269" x2="312.814" y2="277" stroke="#ad430b" stroke-width="1.7"/>
-<line x1="358.3" y1="269" x2="358.3" y2="277" stroke="#ad430b" stroke-width="1.7"/>
-<rect x="329.742" y="267.5" width="11" height="11" fill="#ad430b"/>
-<text x="1000" y="271" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">+3.67</text>
+<text x="28" y="271" text-anchor="start" font-size="18" font-weight="700" fill="#142e45">Cube-Diagonal</text>
+<line x1="521.722" y1="257" x2="628.948" y2="257" stroke="#00699f" stroke-width="2.6"/>
+<line x1="521.722" y1="253" x2="521.722" y2="261" stroke="#00699f" stroke-width="1.7"/>
+<line x1="628.948" y1="253" x2="628.948" y2="261" stroke="#00699f" stroke-width="1.7"/>
+<circle cx="574.516" cy="257" r="6" fill="#00699f"/>
+<text x="865" y="271" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+22.66</text>
+<line x1="294.418" y1="273" x2="365.356" y2="273" stroke="#ad430b" stroke-width="2.6"/>
+<line x1="294.418" y1="269" x2="294.418" y2="277" stroke="#ad430b" stroke-width="1.7"/>
+<line x1="365.356" y1="269" x2="365.356" y2="277" stroke="#ad430b" stroke-width="1.7"/>
+<rect x="323.442" y="267.5" width="11" height="11" fill="#ad430b"/>
+<text x="1000" y="271" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">+3.17</text>
 <line x1="28" y1="293" x2="1032" y2="293" stroke="#dee6eb" stroke-width="1"/>
-<text x="45" y="328" text-anchor="start" font-size="17" font-weight="400" fill="#4b6376">Demonstrations</text>
-<line x1="272.242" y1="314" x2="316.972" y2="314" stroke="#00699f" stroke-width="2.6"/>
-<line x1="272.242" y1="310" x2="272.242" y2="318" stroke="#00699f" stroke-width="1.7"/>
-<line x1="316.972" y1="310" x2="316.972" y2="318" stroke="#00699f" stroke-width="1.7"/>
-<circle cx="294.544" cy="314" r="6" fill="#00699f"/>
-<text x="865" y="328" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+0.44</text>
-<line x1="256.744" y1="330" x2="301.6" y2="330" stroke="#ad430b" stroke-width="2.6"/>
-<line x1="256.744" y1="326" x2="256.744" y2="334" stroke="#ad430b" stroke-width="1.7"/>
-<line x1="301.6" y1="326" x2="301.6" y2="334" stroke="#ad430b" stroke-width="1.7"/>
-<rect x="273.672" y="324.5" width="11" height="11" fill="#ad430b"/>
-<text x="1000" y="328" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">−0.78</text>
+<text x="28" y="328" text-anchor="start" font-size="18" font-weight="700" fill="#142e45">PushT, both goals</text>
+<line x1="330.328" y1="314" x2="380.728" y2="314" stroke="#00699f" stroke-width="2.6"/>
+<line x1="330.328" y1="310" x2="330.328" y2="318" stroke="#00699f" stroke-width="1.7"/>
+<line x1="380.728" y1="310" x2="380.728" y2="318" stroke="#00699f" stroke-width="1.7"/>
+<circle cx="355.528" cy="314" r="6" fill="#00699f"/>
+<text x="865" y="328" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+5.28</text>
+<line x1="312.814" y1="330" x2="358.3" y2="330" stroke="#ad430b" stroke-width="2.6"/>
+<line x1="312.814" y1="326" x2="312.814" y2="334" stroke="#ad430b" stroke-width="1.7"/>
+<line x1="358.3" y1="326" x2="358.3" y2="334" stroke="#ad430b" stroke-width="1.7"/>
+<rect x="329.742" y="324.5" width="11" height="11" fill="#ad430b"/>
+<text x="1000" y="328" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">+3.67</text>
 <line x1="28" y1="350" x2="1032" y2="350" stroke="#dee6eb" stroke-width="1"/>
-<text x="45" y="385" text-anchor="start" font-size="17" font-weight="400" fill="#4b6376">Random controller</text>
-<line x1="371.656" y1="371" x2="461.242" y2="371" stroke="#00699f" stroke-width="2.6"/>
-<line x1="371.656" y1="367" x2="371.656" y2="375" stroke="#00699f" stroke-width="1.7"/>
-<line x1="461.242" y1="367" x2="461.242" y2="375" stroke="#00699f" stroke-width="1.7"/>
-<circle cx="416.386" cy="371" r="6" fill="#00699f"/>
-<text x="865" y="385" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+10.11</text>
-<line x1="352" y1="387" x2="431.758" y2="387" stroke="#ad430b" stroke-width="2.6"/>
-<line x1="352" y1="383" x2="352" y2="391" stroke="#ad430b" stroke-width="1.7"/>
-<line x1="431.758" y1="383" x2="431.758" y2="391" stroke="#ad430b" stroke-width="1.7"/>
-<rect x="385.686" y="381.5" width="11" height="11" fill="#ad430b"/>
-<text x="1000" y="385" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">+8.11</text>
+<text x="45" y="385" text-anchor="start" font-size="17" font-weight="400" fill="#4b6376">Demonstrations</text>
+<line x1="272.242" y1="371" x2="316.972" y2="371" stroke="#00699f" stroke-width="2.6"/>
+<line x1="272.242" y1="367" x2="272.242" y2="375" stroke="#00699f" stroke-width="1.7"/>
+<line x1="316.972" y1="367" x2="316.972" y2="375" stroke="#00699f" stroke-width="1.7"/>
+<circle cx="294.544" cy="371" r="6" fill="#00699f"/>
+<text x="865" y="385" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+0.44</text>
+<line x1="256.744" y1="387" x2="301.6" y2="387" stroke="#ad430b" stroke-width="2.6"/>
+<line x1="256.744" y1="383" x2="256.744" y2="391" stroke="#ad430b" stroke-width="1.7"/>
+<line x1="301.6" y1="383" x2="301.6" y2="391" stroke="#ad430b" stroke-width="1.7"/>
+<rect x="273.672" y="381.5" width="11" height="11" fill="#ad430b"/>
+<text x="1000" y="385" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">−0.78</text>
 <line x1="28" y1="407" x2="1032" y2="407" stroke="#dee6eb" stroke-width="1"/>
-<text x="28" y="448" text-anchor="start" font-size="16" font-weight="400" fill="#4b6376">The copy is a noisy version of the movement predicted by LeWorldModel. All verifiers receive the current state.</text>
-<text x="28" y="475" text-anchor="start" font-size="16" font-weight="400" fill="#4b6376">Paired 95% intervals over starts. The last two rows split the same PushT starts by goal. Penalty weight 0.25.</text>
+<text x="45" y="442" text-anchor="start" font-size="17" font-weight="400" fill="#4b6376">Random controller</text>
+<line x1="371.656" y1="428" x2="461.242" y2="428" stroke="#00699f" stroke-width="2.6"/>
+<line x1="371.656" y1="424" x2="371.656" y2="432" stroke="#00699f" stroke-width="1.7"/>
+<line x1="461.242" y1="424" x2="461.242" y2="432" stroke="#00699f" stroke-width="1.7"/>
+<circle cx="416.386" cy="428" r="6" fill="#00699f"/>
+<text x="865" y="442" text-anchor="end" font-size="18" font-weight="700" fill="#00699f">+10.11</text>
+<line x1="352" y1="444" x2="431.758" y2="444" stroke="#ad430b" stroke-width="2.6"/>
+<line x1="352" y1="440" x2="352" y2="448" stroke="#ad430b" stroke-width="1.7"/>
+<line x1="431.758" y1="440" x2="431.758" y2="448" stroke="#ad430b" stroke-width="1.7"/>
+<rect x="385.686" y="438.5" width="11" height="11" fill="#ad430b"/>
+<text x="1000" y="442" text-anchor="end" font-size="18" font-weight="700" fill="#ad430b">+8.11</text>
+<line x1="28" y1="464" x2="1032" y2="464" stroke="#dee6eb" stroke-width="1"/>
+<text x="28" y="505" text-anchor="start" font-size="16" font-weight="400" fill="#4b6376">The copy is a noisy version of the movement predicted by LeWorldModel. All verifiers receive the current state.</text>
+<text x="28" y="532" text-anchor="start" font-size="16" font-weight="400" fill="#4b6376">Paired 95% intervals over starts. The last two rows split the same PushT starts by goal. Penalty weight 0.25.</text>
 </g>
 </svg>

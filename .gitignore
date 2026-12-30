@@ -94,3 +94,8 @@ desktop.ini
 !verification/analysis/data/
 !verification/analysis/data/**
 verification/generated/
+
+# Paired follow-ups use a separate manifest and a common output directory.
+!verification/followups/goal-state/data/
+!verification/followups/goal-state/data/**
+verification/followups/goal-state/generated/

@@ -17,3 +17,5 @@ The [shared asset register](https://github.com/ckontz01/diffusion-world-model-pl
 ## Related methods
 
 The inverse-dynamics controls follow [ACID](https://arxiv.org/abs/2607.02403) and [Round-Trip Check](https://arxiv.org/abs/2611.27124). [Hooker, Mentch and Zhou](https://doi.org/10.1007/s11222-021-10057-z) examine permutation and refitting. [MEND](https://arxiv.org/abs/2609.39182) compares action inputs for detecting model errors. [Singh and Da Vitoria Lobo](https://arxiv.org/abs/2611.24840v1) compare replacing actions in driving forecasts with omitting them during training. Here we vary what a separate verifier sees during iterative search and measure goal attainment after execution.
+
+[WM-VAE](https://arxiv.org/abs/2508.06096) motivates the state-reconstruction comparison. We trained a separate variational autoencoder on the LeWorldModel frame embeddings. The architecture, latent coordinates and per-round penalty scaling belong to this implementation. See [training and scoring details](followups/goal-state/METHODS.md).

@@ -6,8 +6,8 @@ import io
 from html import escape
 
 BASE = Path(__file__).resolve().parent
-LABELS = ['Cube', 'Cube-Diagonal', 'PushT', 'Demonstration', 'Controller']
-TRIALS = [900, 693, 1800, 900, 900]
+LABELS = ['Cube', 'Scripted Cube', 'Cube-Diagonal', 'PushT', 'Demonstration', 'Controller']
+TRIALS = [900, 900, 693, 1800, 900, 900]
 
 
 def read_table(folder, filename):
@@ -21,8 +21,8 @@ def read_table(folder, filename):
 
 
 def overview(folder):
-    counts = read_table(folder, "factorplus10.tex")
-    gains = read_table(folder, "gainsplus10.tex")
+    counts = read_table(folder, "factor-all.tex")
+    gains = read_table(folder, "gains-all.tex")
     rows = []
     for total, row, gain in zip(TRIALS, counts, gains, strict=True):
         label, plain, state, actions, copy, both, difference, interval = row
@@ -40,7 +40,7 @@ def overview(folder):
             summary.extend([reported, f"{lo:.2f}", f"{hi:.2f}"])
         rows.append(summary)
     for i in range(1,7):
-        assert rows[2][i] == rows[3][i] + rows[4][i]
+        assert rows[3][i] == rows[4][i] + rows[5][i]
     return rows
 
 
@@ -56,14 +56,14 @@ def tabulate(rows):
 
 
 def chart(rows):
-    """The five estimates have paired 95% intervals. The last two split PushT."""
+    """The six estimates have paired 95% intervals. The last two split PushT."""
     blue, rust, ink, muted = '#00699f', '#ad430b', '#142e45', '#4b6376'
-    elements = ['<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="508" '
-                'viewBox="0 0 1060 508" role="img" aria-labelledby="title desc">',
+    elements = ['<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="565" '
+                'viewBox="0 0 1060 565" role="img" aria-labelledby="title desc">',
                 '<title id="title">Gain in planning success from showing commands to the verifier</title>',
-                '<desc id="desc">The command gain is smaller with a noisy copy on both Cube tasks. '
+                '<desc id="desc">The command gain is smaller with a noisy copy on all three Cube goal sets. '
                 'On PushT the difference between gains is uncertain.</desc>',
-                '<rect width="1060" height="508" fill="#ffffff"/>',
+                '<rect width="1060" height="565" fill="#ffffff"/>',
                 '<g font-family="Arial, Helvetica, sans-serif">']
     def text(x, y, value, size=17, color=ink, bold=False, align='start'):
         elements.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{size}" '
@@ -87,14 +87,14 @@ def chart(rows):
         text(x,106,label,17,(blue,rust)[i],True,"end")
     for tick in range(-5, 36, 5):
         x = scale(tick)
-        line(x,122,x,408,'#9babb7' if tick == 0 else '#e4e9ec',1.8 if tick == 0 else 1)
+        line(x,122,x,465,'#9babb7' if tick == 0 else '#e4e9ec',1.8 if tick == 0 else 1)
         text(x,106,str(tick).replace('-','−'),15,muted,False,'middle')
     line(28,121,1032,121,'#bccad3')
-    labels = ['Cube','Cube-Diagonal','PushT, both goals','Demonstrations','Random controller']
+    labels = ['Cube','Scripted Cube','Cube-Diagonal','PushT, both goals','Demonstrations','Random controller']
     for index, row in enumerate(rows):
         y = 151+57*index
-        text(28 if index < 3 else 45,y+6,labels[index],18 if index < 3 else 17,
-             ink if index < 3 else muted,index < 3)
+        text(28 if index < 4 else 45,y+6,labels[index],18 if index < 4 else 17,
+             ink if index < 4 else muted,index < 4)
         for i, color in enumerate([blue,rust]):
             point, lo, hi = row[7+3*i:10+3*i]
             yy = y-8 if i == 0 else y+8
@@ -104,8 +104,8 @@ def chart(rows):
             mark(scale(point),yy,i)
             text((865,1000)[i],y+6,point.replace('-','−'),18,color,True,'end')
         line(28,y+28,1032,y+28,'#dee6eb')
-    text(28,448,"The copy is a noisy version of the movement predicted by LeWorldModel. All verifiers receive the current state.",16,muted)
-    text(28,475,"Paired 95% intervals over starts. The last two rows split the same PushT starts by goal. Penalty weight 0.25.",16,muted)
+    text(28,505,"The copy is a noisy version of the movement predicted by LeWorldModel. All verifiers receive the current state.",16,muted)
+    text(28,532,"Paired 95% intervals over starts. The last two rows split the same PushT starts by goal. Penalty weight 0.25.",16,muted)
     return '\n'.join(elements + ['</g>', '</svg>', ''])
 
 

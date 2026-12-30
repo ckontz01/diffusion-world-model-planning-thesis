@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+import followups
 import os
 from pathlib import Path
 import shutil
@@ -40,6 +41,7 @@ def main():
     parser.add_argument("--checksums-only", action="store_true", help="Check input integrity without reanalysis.")
     args = parser.parse_args()
     paths = check_sources()
+    followups.check_sources()
     if args.checksums_only:
         return
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE", "0") not in ("0", ""):
@@ -66,6 +68,7 @@ def main():
         output.mkdir(exist_ok=True)
         for item in sorted(built.iterdir()):
             shutil.copyfile(item, output / item.name)
+        followups.run(output)
         print(f"Verified the analyses. Wrote {len(list(built.iterdir()))} files to {output}.")
 
 

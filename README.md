@@ -2,7 +2,7 @@
 
 **Christoforos Kontzias · University of Cyprus**
 
-[Release and downloads](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/tag/v1.8.0) · [Reproduce the results](#reproduce-the-results) · [Research archive](RESEARCH.md)
+[Releases and downloads](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases) · [Reproduce the results](#reproduce-the-results) · [Research archive](RESEARCH.md)
 
 ## How Goals and Planners Shape World Model Rankings
 
@@ -18,7 +18,7 @@ The [PushT distance analysis](docs/p1r1/analysis-supplement/geometry/) examines 
 
 ## Testing the Action Input to a Denoising Verifier for World Model Planning
 
-[Download ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.8.0/transition-verification-v1.8.0.zip) · [Code](verification/) · [Trials](verification/analysis/data/) · [Estimates](verification/command-gains.csv) · [Compute](verification/RESULTS.md#compute-and-provenance) · [Study plans](verification/README.md#study-plans-and-records)
+[Download ZIP](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.9.0/transition-verification-v1.9.0.zip) · [Code](verification/) · [Trials](verification/analysis/data/) · [Estimates](verification/command-gains.csv) · [Compute](verification/RESULTS.md#compute-and-provenance) · [Study plans](verification/README.md#study-plans-and-records)
 
 A world model predicts the movement a robot’s commands will produce. Does a second network need the commands to judge that prediction? We varied whether a verifier saw the commands and whether it saw a noisy copy of the predicted movement. The world model always received the intended commands. The verifier scored candidates in every round of CEM.
 
@@ -27,6 +27,8 @@ A world model predicts the movement a robot’s commands will produce. Does a se
 On 300 Cube starts outside the goal, plain CEM solved 473 of 900 trials. A denoiser trained without commands raised that count to 714. Training with commands as well raised it to 718. When we gave that network another plan’s commands, the count fell to 401.
 
 On Cube-Diagonal, access to the predicted movement again reduced the benefit of commands. On PushT, the benefit depended on the goals and the [difference between the two gains](verification/RESULTS.md#three-previously-planned-comparisons) remained uncertain.
+
+We also ran the same four verifiers with [scripted goals from the same Cube starts](verification/followups/goal-state/). The copy alone still helped, but its advantage over plain search fell from 26.78 to 10.56 points. The [paired comparisons](verification/followups/cube-comparisons/) use the same starting states and opening candidates to compare the denoiser with ACID, round trip and Forward.
 
 ## Reproduce the results
 
@@ -37,7 +39,7 @@ python -m pip install -r requirements.txt
 python verify.py
 ```
 
-Both analyses use recorded outcomes and run offline on a CPU after installation. The [release checksums](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.8.0/SHA256SUMS.txt) identify the two archives. Training and simulator runs need additional code, upstream data, weights and compute.
+Both analyses use recorded outcomes and run offline on a CPU after installation. Use the checksums for [world model rankings](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.8.0/SHA256SUMS.txt) or [transition verification](https://github.com/ckontz01/diffusion-world-model-planning-thesis/releases/download/v1.9.0/SHA256SUMS.txt) to check the downloaded ZIP. Training and simulator runs need additional code, upstream data, weights and compute.
 
 The [study overlap note](verification/README.md#shared-evaluation-data) identifies the tuning starts and external windows used by both studies. The [research archive](RESEARCH.md) preserves the earlier experiments, [branch index](RESEARCH.md#branches), protocols and unsuccessful replications.
 
