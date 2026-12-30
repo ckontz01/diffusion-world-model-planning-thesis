@@ -1,0 +1,39 @@
+Cross-checked 9,600 CEM model trials against 4,800 paired records.
+Also checked 4,800 shared D9k and 4,800 shared D+CEM trials in the second cohort.
+F block position <20 px: 379
+Of those, angle <20 degrees: 304
+Already within the full reset tolerance: 1
+Newly within tolerance if only the pusher position is set to its target: 303 of 800
+Of those, pusher position alone is at least 20 px off: 302
+Near starts outside angle tolerance: 75
+
+Visual DINO-WM minus Le-WM, in percentage points by action 50
+Group defined once by F block distance, even when evaluating M16
+Original   near n=189   F -16.402   M16 +14.286   shift +30.688   net successes (-93, +81)
+Original   far n=211   F  +2.370   M16  +8.057   shift  +5.687   net successes (+15, +51)
+Second     near n=190   F -18.596   M16 +11.930   shift +30.526   net successes (-106, +68)
+Second     far n=210   F  +3.651   M16 +12.381   shift  +8.730   net successes (+23, +78)
+Pooled     near n=379   F -17.502   M16 +13.105   shift +30.607   net successes (-199, +149)
+Pooled     far n=421   F  +3.009   M16 +10.214   shift  +7.205   net successes (+38, +129)
+
+Exploratory paired bootstrap, 100,000 draws, pointwise 95% intervals
+Pooled CEM shift from F to M16, seed 2026121617
+near              +30.607 [ +24.711,  +36.639]
+far                +7.205 [  +2.375,  +12.114]
+near minus far    +23.402 [ +15.707,  +31.096]
+Change in F margin from CEM to shared D9k, cohort 2, seed 2026121503
+near              +21.579 [ +15.018,  +28.205]
+far                -0.476 [  -6.319,   +5.470]
+near minus far    +22.055 [ +13.175,  +30.876]
+Change in F margin from CEM to shared D+CEM, cohort 2, seed 2026121503
+near              +23.860 [ +17.511,  +30.256]
+far                +6.190 [  +0.000,  +12.604]
+near minus far    +17.669 [  +8.657,  +26.629]
+CEM margin on F, same F groups
+near              -17.502 [ -21.802,  -13.280]
+far                +3.009 [  -0.877,   +6.853]
+near minus far    -20.511 [ -26.259,  -14.767]
+CEM margin on M16, same F groups
+near              +13.105 [  +8.864,  +17.348]
+far               +10.214 [  +6.590,  +13.849]
+near minus far     +2.891 [  -2.683,   +8.475]

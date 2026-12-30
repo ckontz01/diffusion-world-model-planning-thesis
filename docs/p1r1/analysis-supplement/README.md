@@ -1,8 +1,8 @@
 # How Goals and Planners Shape World Model Rankings
 
-**Christoforos Kontzias · University of Cyprus · Analysis supplement v1.7.0**
+**Christoforos Kontzias · University of Cyprus · Analysis supplement v1.8.0**
 
-[Hit counts](followup/counts.csv) · [Paired estimates](followup/estimates.csv) · [Trial records](followup/data/trials.csv) · [Methods](followup/README.md) · [Earlier studies](rankings/README.md)
+[Figure 5 and reset checks](geometry/README.md) · [Hit counts](followup/counts.csv) · [Paired estimates](followup/estimates.csv) · [Trial records](followup/data/trials.csv) · [Methods](followup/README.md) · [Earlier studies](rankings/README.md)
 
 On PushT, which model wins depends in part on what the planner rewards. With the PushT weights released by Zhou et al., DINO-WM led Le-WM on both goal sets under CEM. When CEM ranked sequences by the visual prediction alone, Le-WM led on demonstration goals and DINO-WM still led on controller goals. The model continued to receive the pusher’s position and velocity.
 
@@ -15,6 +15,12 @@ The broader question is how much a change of goals moves the success gap between
 | Reacher, DINO-WM versus Le-WM | +9.92 [2.83, 17.08] | +10.33 [3.00, 17.67] |
 
 Each row uses 400 paired starts. The 97.5% paired intervals quantify uncertainty over starts for each of two planned contrasts per row. The Reacher analysis followed an earlier comparison on 200 of these starts. [Results for each half](followup/README.md#reacher) show how the estimates vary across the two sets.
+
+## Which PushT starts account for the change in ranking?
+
+We grouped 800 starts by the initial distance from the block to its demonstration target. We kept each start in the same group when we switched to the random-controller goal. With standard CEM, the change in success rates favored visual DINO-WM over Le-WM by 30.61 percentage points in the 379 starts below 20 pixels, compared with 7.21 points in the other 421 starts. This post hoc comparison concerns the visual checkpoint from Oberweger et al. The table above reports separate comparisons.
+
+Version 1.8.0 adds the [paired analysis](geometry/README.md), [Figure 5 data](geometry/figure5.csv), [planner comparisons and reset checks](geometry/results.txt) and an independent check on the change in relative error reduction. All use existing outcomes. The compute totals are unchanged.
 
 ## Reproduce the analysis
 
@@ -29,7 +35,8 @@ After installation, all checks run offline on a CPU. The full command verifies t
 
 | To check | Command |
 | --- | --- |
-| The 36,000 new trials and their controls | `python verify.py --followup-only` |
+| Figure 5, planner contrasts, reset counts and relative error reduction | `python verify.py --geometry-only` |
+| The 36,000 follow-up trials and their controls | `python verify.py --followup-only` |
 | The v1.6.0 comparisons and supporting controls | `python verify.py --rankings-only` |
 | Counts for the earlier PushT comparisons, using only the standard library | `python rankings/overview.py` |
 | Save regenerated follow-up counts, estimates and compute totals in a new directory | `python followup/verify.py --output reproduced` |

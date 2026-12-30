@@ -39,7 +39,9 @@ def manifest():
     for folder in ("original","dino","cube","rankings","followup"):
         assert folder+"/verify.py" in seen and folder+"/SHA256SUMS.txt" in seen
     assert {"verify.py","table_rows.py","appendix_rows.py","ledger.py","compute.csv",
-            "switch-rows.tex","paired.py","README.md","requirements.txt"} <= seen
+            "switch-rows.tex","paired.py","README.md","requirements.txt",
+            "geometry/verify.py","geometry/results.txt","geometry/figure5.csv",
+            "geometry/plot_geometry.py","geometry/README.md","geometry/requirements-plot.txt"} <= seen
     assert checksum(OLD/"SHA256SUMS.txt")==ORIGINAL_MANIFEST
     # Four public records travel with the standalone archive so the earlier
     # verifier always performs the 30 block and 406 control comparisons.
@@ -192,9 +194,17 @@ def main():
                        help="verify the v1.6.0 comparisons and their supporting controls")
     group.add_argument("--followup-only", action="store_true",
                        help="verify the v1.7.0 comparisons, ablation and ledger")
+    group.add_argument("--geometry-only", action="store_true",
+                       help="verify the paired PushT geometry, reset and relative error analyses")
     args = parser.parse_args()
     print(f"Python {sys.version.split()[0]}, NumPy {np.__version__}",flush=True)
     manifest()
+    if not (args.rankings_only or args.followup_only):
+        print("Checking the post hoc PushT comparisons and Figure 5.", flush=True)
+        subprocess.run([sys.executable, "-I", "-B", str(ROOT / "geometry" / "verify.py")],
+                       cwd=ROOT / "geometry", check=True)
+    if args.geometry_only:
+        return
     if not args.rankings_only:
         print("Checking the two-task comparisons and terminal cost ablation.", flush=True)
         subprocess.run([sys.executable, "-I", "-B", str(ROOT / "followup" / "verify.py")],
